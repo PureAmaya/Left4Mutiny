@@ -1,0 +1,59 @@
+name: Release Left4Mutiny
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SourceMod 1.12 & Left 4 DHooks includes
+        run: bash scripts/setup_deps.sh
+
+      - name: Compile all plugins
+        run: bash scripts/compile.sh
+
+      - name: Package release archives
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          rm -rf /tmp/l4m_pkg
+          mkdir -p /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/plugins \
+                   /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/translations \
+                   /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/scripting \
+                   /tmp/l4m_pkg/Left4Mutiny/left4dead2/cfg/sourcemod
+          cp README.md LICENSE CHANGELOG.md /tmp/l4m_pkg/Left4Mutiny/
+          cp build/plugins/*.smx /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/plugins/
+          cp addons/sourcemod/translations/l4d2_mutiny.phrases.txt /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/translations/
+          cp -r addons/sourcemod/scripting/* /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/scripting/
+          cp cfg/sourcemod/l4d2_mutiny_*.cfg /tmp/l4m_pkg/Left4Mutiny/left4dead2/cfg/sourcemod/
+          (cd /tmp/l4m_pkg && zip -qr "${GITHUB_WORKSPACE}/build/Left4Mutiny-${TAG}.zip" Left4Mutiny)
+          rm -rf /tmp/l4m_pkg/Left4Mutiny/left4dead2/cfg
+          (cd /tmp/l4m_pkg && zip -qr "${GITHUB_WORKSPACE}/build/Left4Mutiny-${TAG}-nocfg.zip" Left4Mutiny)
+          rm -rf /tmp/l4m_pkg
+
+      - name: Determine prerelease flag
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Left4Mutiny ${{ github.ref_name }}"
+          body_path: CHANGELOG.md
+          prerelease: ${{ steps.meta.outputs.prerelease }}
+          files: |
+            build/Left4Mutiny-${{ github.ref_name }}.zip
+            build/Left4Mutiny-${{ github.ref_name }}-nocfg.zip

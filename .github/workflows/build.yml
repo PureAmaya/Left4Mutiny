@@ -1,0 +1,25 @@
+name: Build Left4Mutiny Plugins
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SourceMod 1.12 & Left 4 DHooks includes
+        run: bash scripts/setup_deps.sh
+
+      - name: Compile all plugins
+        run: bash scripts/compile.sh
+
+      - name: Upload compiled .smx artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: left4mutiny-plugins
+          path: build/plugins/*.smx

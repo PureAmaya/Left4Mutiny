@@ -1,0 +1,24 @@
+# Local toolchain (downloaded by scripts/setup_deps.sh)
+.toolchain/
+
+# Compiled binaries & release archives
+build/
+addons/sourcemod/plugins/*.smx
+*.zip
+
+# Server-specific MOTD & hostname files
+motd.txt
+host.txt
+
+# Logs & temporary files
+*.log
+*.bak
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
