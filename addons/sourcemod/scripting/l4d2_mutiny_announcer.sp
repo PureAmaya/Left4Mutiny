@@ -125,7 +125,7 @@ public void Event_MapTransition(Event event, const char[] name, bool dontBroadca
     g_hDamagedWitches.Clear();
     if (g_cvChapterStats.BoolValue && HasAnyMutinyActivity())
     {
-        BroadcastCampaignStats("本关累计反水娱乐战报");
+        BroadcastCampaignStats("Ann_Title_Chapter");
     }
 }
 
@@ -146,7 +146,7 @@ public void Event_FinaleWin(Event event, const char[] name, bool dontBroadcast)
 
 public Action Timer_ShowFinaleStats(Handle timer)
 {
-    BroadcastCampaignStats("救援成功！本战役反水娱乐结算");
+    BroadcastCampaignStats("Ann_Title_Finale");
     ResetAllCampaignStats();
     return Plugin_Stop;
 }
@@ -155,20 +155,20 @@ public Action Cmd_ShowStats(int client, int args)
 {
     if (client == 0 || GetCmdReplySource() == SM_REPLY_TO_CONSOLE)
     {
-        PrintStatsTableToConsole(client, "当前战役反水娱乐统计");
+        PrintStatsTableToConsole(client, "Ann_Title_CurrentTable");
         return Plugin_Handled;
     }
     if (!Mutiny_IsValidHuman(client)) return Plugin_Handled;
 
     if (!HasAnyMutinyActivity())
     {
-        PrintToChat(client, "%T 本战役还没有产生反水记录，快输入 \x04!mutiny\x01 整点活吧！", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Ann_NoActivity");
         return Plugin_Handled;
     }
 
-    PrintStatsSummaryToClient(client, "当前战役反水娱乐战绩");
-    PrintStatsTableToConsole(client, "当前战役反水娱乐统计");
-    PrintToChat(client, "%T 详细战绩已输出至控制台（按 ~ 查看）。", "Tag", client);
+    PrintStatsSummaryToClient(client, "Ann_Title_Current");
+    PrintStatsTableToConsole(client, "Ann_Title_CurrentTable");
+    Mutiny_PrintToChatTag(client, "%t", "Ann_ConsoleHint");
     return Plugin_Handled;
 }
 
@@ -249,7 +249,7 @@ bool IsStatKeyOnline(const char[] key)
     return false;
 }
 
-void FormatStatDisplayName(const char[] key, const char[] name, char[] out, int maxlen)
+void FormatStatDisplayName(int langClient, const char[] key, const char[] name, char[] out, int maxlen)
 {
     if (IsStatKeyOnline(key))
     {
@@ -257,7 +257,7 @@ void FormatStatDisplayName(const char[] key, const char[] name, char[] out, int 
     }
     else
     {
-        FormatEx(out, maxlen, "%s(已退出)", name);
+        FormatEx(out, maxlen, "%T", "Status_NameLeft", langClient, name);
     }
 }
 
@@ -274,15 +274,15 @@ public void Mutiny_OnPreAnnounce(int client, MutinyReason reason, int zombieClas
 
     if (secs > 0)
     {
-        PrintToChatAll("\x04[反水娱乐]\x01 \x03[警告] 叛变预警！\x01 \x05%N\x01 将在 \x04%d 秒后\x01成为 \x03%s\x01，全员注意背后！", client, secs, zName);
-        PrintCenterTextAll("[警告] 叛变预警！%N 将在 %d 秒后成为 %s！", client, secs, zName);
-        PrintHintTextToAll("[警告] 叛变预警！%N 即将变身为 %s (%d秒)...", client, zName, secs);
+        Mutiny_PrintToChatAllTag("%t", "PreAnnounce_Voluntary", client, zName, secs);
+        Mutiny_PrintCenterTextAll("%t", "Ann_PreWarn_DelayCenter", client, secs, zName);
+        Mutiny_PrintHintTextToAll("%t", "Ann_PreWarn_DelayHint", client, zName, secs);
     }
     else
     {
-        PrintToChatAll("\x04[反水娱乐]\x01 \x03[警告] 叛变预警！\x01 \x05%N\x01 即将成为 \x03%s\x01，全员注意背后！", client, zName);
-        PrintCenterTextAll("[警告] 叛变预警！%N 即将成为 %s！", client, zName);
-        PrintHintTextToAll("[警告] 叛变预警！%N 即将变身为 %s！", client, zName);
+        Mutiny_PrintToChatAllTag("%t", "Ann_PreWarn_NowChat", client, zName);
+        Mutiny_PrintCenterTextAll("%t", "Ann_PreWarn_NowCenter", client, zName);
+        Mutiny_PrintHintTextToAll("%t", "Ann_PreWarn_NowHint", client, zName);
     }
     PlayFunSound(SOUND_WARN);
 }
@@ -313,43 +313,43 @@ public void Mutiny_OnStartPost(int client, MutinyReason reason, int zombieClass,
     {
         case MutinyReason_Voluntary:
         {
-            PrintToChatAll("\x04[反水娱乐]\x01 \x03[警告] 叛变反水！\x01 \x05%N\x01 已成为 \x03%s\x01，全员注意防范！", client, zName);
-            PrintCenterTextAll("[警告] 叛变反水！%N 已成为 %s！", client, zName);
-            PrintHintTextToAll("[警告] 叛变反水！%N 已变身为 %s，注意防范！", client, zName);
+            Mutiny_PrintToChatAllTag("%t", "Start_Voluntary", client, zName);
+            Mutiny_PrintCenterTextAll("%t", "Ann_Start_VolCenter", client, zName);
+            Mutiny_PrintHintTextToAll("%t", "Ann_Start_VolHint", client, zName);
         }
         case MutinyReason_TankTakeOver:
         {
-            PrintToChatAll("\x04[反水娱乐]\x01 \x03[警告] Tank 来袭！\x01 \x05%N\x01 已接管 \x03Tank\x01，全员注意迎战！", client);
-            PrintCenterTextAll("[警告] Tank 来袭！%N 已接管 Tank！", client);
-            PrintHintTextToAll("[警告] Tank 来袭！%N 已接管 Tank，注意迎战！", client);
+            Mutiny_PrintToChatAllTag("%t", "Start_Tank", client);
+            Mutiny_PrintCenterTextAll("%t", "Ann_Start_TankCenter", client);
+            Mutiny_PrintHintTextToAll("%t", "Ann_Start_TankHint", client);
         }
         case MutinyReason_DeathRevenge:
         {
             int killer = GetClientOfUserId(Mutiny_GetKillerUserId(client));
             if (Mutiny_IsValidHuman(killer))
             {
-                PrintToChatAll("\x04[反水娱乐]\x01 冤有头债有主！被 \x05%N\x01 误杀的 \x05%N\x01 已化身复仇 \x03%s\x01 降临！", killer, client, zName);
-                PrintCenterTextAll("[警告] 复仇反水！%N 已成为 %s！", client, zName);
-                PrintHintTextToAll("[警告] 复仇反水！%N 已变身为 %s，注意防范！", client, zName);
+                Mutiny_PrintToChatAllTag("%t", "Start_Revenge_TK", client, killer, zName);
+                Mutiny_PrintCenterTextAll("%t", "Ann_Start_RevTKCenter", client, zName);
+                Mutiny_PrintHintTextToAll("%t", "Ann_Start_RevTKHint", client, zName);
             }
             else
             {
-                PrintToChatAll("\x04[反水娱乐]\x01 \x05%N\x01 阵亡客串，已化身为 \x03%s\x01 捣乱！", client, zName);
-                PrintCenterTextAll("[警告] 阵亡客串！%N 已成为 %s！", client, zName);
-                PrintHintTextToAll("[警告] 阵亡客串！%N 已变身为 %s，注意防范！", client, zName);
+                Mutiny_PrintToChatAllTag("%t", "Start_Revenge_Any", client, zName);
+                Mutiny_PrintCenterTextAll("%t", "Ann_Start_RevAnyCenter", client, zName);
+                Mutiny_PrintHintTextToAll("%t", "Ann_Start_RevAnyHint", client, zName);
             }
         }
         case MutinyReason_FFKing:
         {
-            PrintToChatAll("\x04[反水娱乐]\x01 全队最惨黑枪受害者 \x05%N\x01 忍无可忍，已黑化为 \x03%s\x01 展开反击！", client, zName);
-            PrintCenterTextAll("[警告] 黑化反水！%N 已成为 %s！", client, zName);
-            PrintHintTextToAll("[警告] 黑化反水！%N 已变身为 %s，注意防范！", client, zName);
+            Mutiny_PrintToChatAllTag("%t", "Start_FFKing", client, zName);
+            Mutiny_PrintCenterTextAll("%t", "Ann_Start_FFCenter", client, zName);
+            Mutiny_PrintHintTextToAll("%t", "Ann_Start_FFHint", client, zName);
         }
         default:
         {
-            PrintToChatAll("\x04[反水娱乐]\x01 \x05%N\x01 已临时加入感染者阵营 (\x03%s\x01)！", client, zName);
-            PrintCenterTextAll("[警告] 叛变反水！%N 已成为 %s！", client, zName);
-            PrintHintTextToAll("[警告] 叛变反水！%N 已变身为 %s，注意防范！", client, zName);
+            Mutiny_PrintToChatAllTag("%t", "Ann_Start_DefaultChat", client, zName);
+            Mutiny_PrintCenterTextAll("%t", "Ann_Start_VolCenter", client, zName);
+            Mutiny_PrintHintTextToAll("%t", "Ann_Start_VolHint", client, zName);
         }
     }
 
@@ -363,11 +363,11 @@ public void Mutiny_OnEnd(int client, MutinyReason reason, MutinyReturnReason ret
 
     if (returnReason == MutinyReturn_SafeRoomAllIn)
     {
-        PrintToChatAll("%T %T", "Tag", LANG_SERVER, "Return_SafeRoom", LANG_SERVER, client);
+        Mutiny_PrintToChatAllTag("%t", "Return_SafeRoom", client);
     }
     else
     {
-        PrintToChatAll("%T %T", "Tag", LANG_SERVER, "Return_Normal", LANG_SERVER, client);
+        Mutiny_PrintToChatAllTag("%t", "Return_Normal", client);
     }
 }
 
@@ -539,7 +539,7 @@ public void Event_PlayerDeath(Event event, const char[] name, bool dontBroadcast
             rec.instaDeaths++;
             g_hStatList.SetArray(vIdx, rec);
         }
-        PrintToChatAll("%T [瞬间阵亡] \x05%N\x01 刚变身特感仅存活 \x03%.1f 秒\x01就被 \x05%N\x01 击杀！", "Tag", LANG_SERVER, victim, aliveSec, attacker);
+        Mutiny_PrintToChatAllTag("%t", "Ann_Easter_InstaDeath", victim, aliveSec, attacker);
     }
 }
 
@@ -575,7 +575,7 @@ public void Event_SpecialPin(Event event, const char[] name, bool dontBroadcast)
             rec.revengeHits++;
             g_hStatList.SetArray(aIdx, rec);
         }
-        PrintToChatAll("%T \x04[复仇成功]\x01 \x05%N\x01 精准控住了此前误杀自己的 \x05%N\x01！", "Tag", LANG_SERVER, attacker, victim);
+        Mutiny_PrintToChatAllTag("%t", "Ann_Easter_RevengeHit", attacker, victim);
         PlayFunSound(SOUND_CHEER);
         return;
     }
@@ -584,7 +584,7 @@ public void Event_SpecialPin(Event event, const char[] name, bool dontBroadcast)
     if ((now - g_fLastPinMsgTime) >= g_cvPinCooldown.FloatValue)
     {
         g_fLastPinMsgTime = now;
-        PrintToChatAll("%T [控人提示] \x05%N\x01 控住了 \x05%N\x01，大家快去支援！", "Tag", LANG_SERVER, attacker, victim);
+        Mutiny_PrintToChatAllTag("%t", "Ann_Easter_Pin", attacker, victim);
     }
 }
 
@@ -639,7 +639,7 @@ int FindTopStatIndex(MutinyStatField field)
     return best;
 }
 
-void BroadcastCampaignStats(const char[] title)
+void BroadcastCampaignStats(const char[] titlePhrase)
 {
     int topTraitor = FindTopStatIndex(StatField_Turns);
     int topDmg     = FindTopStatIndex(StatField_SIDmg);
@@ -650,61 +650,63 @@ void BroadcastCampaignStats(const char[] title)
     int topWitch   = FindTopStatIndex(StatField_WitchCleanKills);
 
     MutinyStatRecord rec;
-    char dispName[80];
-    PrintToChatAll("\x04================ %s ================\x01", title);
-    if (topTraitor != -1)
-    {
-        g_hStatList.GetArray(topTraitor, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04头号大叛徒\x01: \x05%s\x01 (累计反水 \x03%d 次\x01)", dispName, rec.turns);
-    }
-    if (topDmg != -1)
-    {
-        g_hStatList.GetArray(topDmg, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04最佳折磨王\x01: \x05%s\x01 (特感输出 \x03%d 伤害\x01, 控人 %d 次)", dispName, rec.siDmg, rec.pins);
-    }
-    else if (topPins != -1)
-    {
-        g_hStatList.GetArray(topPins, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04控人大师\x01: \x05%s\x01 (精准控住队友 \x03%d 次\x01)", dispName, rec.pins);
-    }
-    if (topHero != -1)
-    {
-        g_hStatList.GetArray(topHero, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04反内鬼英雄\x01: \x05%s\x01 (击杀人类特感 \x03%d 次\x01)", dispName, rec.humanSIKills);
-    }
-    if (topTank != -1)
-    {
-        g_hStatList.GetArray(topTank, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04坦克老司机\x01: \x05%s\x01 (驾驶 Tank \x03%d 次\x01)", dispName, rec.tankTurns);
-    }
-    if (topFeeder != -1)
-    {
-        g_hStatList.GetArray(topFeeder, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04落地成盒王\x01: \x05%s\x01 (瞬间被秒 \x03%d 次\x01)", dispName, rec.instaDeaths);
-    }
-    if (topWitch != -1)
-    {
-        g_hStatList.GetArray(topWitch, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04秒妹高手\x01: \x05%s\x01 (无伤击杀 Witch \x03%d 次\x01)", dispName, rec.witchCleanKills);
-    }
-    PrintToChatAll("\x04====================================================\x01");
+    char dispName[80], title[96];
 
     for (int i = 1; i <= MaxClients; i++)
     {
         if (!Mutiny_IsValidHuman(i)) continue;
-        PrintStatsTableToConsole(i, title);
+
+        FormatEx(title, sizeof(title), "%T", titlePhrase, i);
+        Mutiny_PrintToChat(i, "{green}================ %s ================{default}", title);
+        if (topTraitor != -1)
+        {
+            g_hStatList.GetArray(topTraitor, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_Traitor", dispName, rec.turns);
+        }
+        if (topDmg != -1)
+        {
+            g_hStatList.GetArray(topDmg, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_Dmg", dispName, rec.siDmg, rec.pins);
+        }
+        else if (topPins != -1)
+        {
+            g_hStatList.GetArray(topPins, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_Pins", dispName, rec.pins);
+        }
+        if (topHero != -1)
+        {
+            g_hStatList.GetArray(topHero, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_Hero", dispName, rec.humanSIKills);
+        }
+        if (topTank != -1)
+        {
+            g_hStatList.GetArray(topTank, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_Tank", dispName, rec.tankTurns);
+        }
+        if (topFeeder != -1)
+        {
+            g_hStatList.GetArray(topFeeder, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_InstaDeath", dispName, rec.instaDeaths);
+        }
+        if (topWitch != -1)
+        {
+            g_hStatList.GetArray(topWitch, rec);
+            FormatStatDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Ann_Award_Witch", dispName, rec.witchCleanKills);
+        }
+        Mutiny_PrintToChat(i, "{green}===================================================={default}");
+        PrintStatsTableToConsole(i, titlePhrase);
     }
     PlayFunSound(SOUND_CHEER);
 }
 
-void PrintStatsSummaryToClient(int client, const char[] title)
+void PrintStatsSummaryToClient(int client, const char[] titlePhrase)
 {
     int topTraitor = FindTopStatIndex(StatField_Turns);
     int topDmg     = FindTopStatIndex(StatField_SIDmg);
@@ -715,69 +717,77 @@ void PrintStatsSummaryToClient(int client, const char[] title)
     int topWitch   = FindTopStatIndex(StatField_WitchCleanKills);
 
     MutinyStatRecord rec;
-    char dispName[80];
-    PrintToChat(client, "\x04=== %s ===\x01", title);
+    char dispName[80], title[96];
+    FormatEx(title, sizeof(title), "%T", titlePhrase, client);
+    Mutiny_PrintToChat(client, "{green}=== %s ==={default}", title);
     if (topTraitor != -1)
     {
         g_hStatList.GetArray(topTraitor, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04头号大叛徒\x01: \x05%s\x01 (%d次反水)", dispName, rec.turns);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_Traitor", dispName, rec.turns);
     }
     if (topDmg != -1)
     {
         g_hStatList.GetArray(topDmg, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04最佳折磨王\x01: \x05%s\x01 (%d伤害 / %d次控人)", dispName, rec.siDmg, rec.pins);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_Dmg", dispName, rec.siDmg, rec.pins);
     }
     if (topHero != -1)
     {
         g_hStatList.GetArray(topHero, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04反内鬼英雄\x01: \x05%s\x01 (击杀%d次人类特感)", dispName, rec.humanSIKills);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_Hero", dispName, rec.humanSIKills);
     }
     if (topTank != -1)
     {
         g_hStatList.GetArray(topTank, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04坦克老司机\x01: \x05%s\x01 (驾驶 Tank %d次)", dispName, rec.tankTurns);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_Tank", dispName, rec.tankTurns);
     }
     if (topFeeder != -1)
     {
         g_hStatList.GetArray(topFeeder, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04落地成盒王\x01: \x05%s\x01 (%d次秒躺)", dispName, rec.instaDeaths);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_InstaDeath", dispName, rec.instaDeaths);
     }
     if (topOOB != -1)
     {
         g_hStatList.GetArray(topOOB, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04命大天选者\x01: \x05%s\x01 (%d次撞飞出界获救)", dispName, rec.oobSaved);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_OOB", dispName, rec.oobSaved);
     }
     if (topWitch != -1)
     {
         g_hStatList.GetArray(topWitch, rec);
-        FormatStatDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04秒妹高手\x01: \x05%s\x01 (无伤击杀 Witch %d次)", dispName, rec.witchCleanKills);
+        FormatStatDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Ann_Short_Witch", dispName, rec.witchCleanKills);
     }
 
     int myIdx = GetOrCreateStatIndex(client, false);
     if (myIdx != -1)
     {
         g_hStatList.GetArray(myIdx, rec);
-        PrintToChat(client, " * 你的战绩: 反水 \x03%d\x01 次 | 特感伤 \x03%d\x01 | 控人 \x03%d\x01 | 杀内鬼 \x03%d\x01",
+        Mutiny_PrintToChat(client, "%t", "Ann_SelfStats",
             rec.turns, rec.siDmg, rec.pins, rec.humanSIKills);
     }
     else
     {
-        PrintToChat(client, " * 你的战绩: 反水 \x030\x01 次 | 特感伤 \x030\x01 | 控人 \x030\x01 | 杀内鬼 \x030\x01");
+        Mutiny_PrintToChat(client, "%t", "Ann_SelfStats", 0, 0, 0, 0);
     }
 }
 
-void PrintStatsTableToConsole(int client, const char[] title)
+void PrintStatsTableToConsole(int client, const char[] titlePhrase)
 {
+    int lang = (client > 0) ? client : LANG_SERVER;
+    char title[96], header[128], stOnline[24], stLeft[24];
+    FormatEx(title, sizeof(title), "%T", titlePhrase, lang);
+    FormatEx(header, sizeof(header), "%T", "Ann_Console_Header", lang);
+    FormatEx(stOnline, sizeof(stOnline), "%T", "Status_Online", lang);
+    FormatEx(stLeft, sizeof(stLeft), "%T", "Status_Left", lang);
+
     PrintLine(client, "=====================================================================================");
     PrintLine(client, " %s", title);
-    PrintLine(client, " 玩家名                  | 状态   | 反水 | 坦克 | 特感伤 | 控人 | 秒躺 | 杀内鬼 | 秒妹");
+    PrintLine(client, " %s", header);
     PrintLine(client, "-------------------------------------------------------------------------------------");
     int len = g_hStatList.Length;
     MutinyStatRecord rec;
@@ -787,7 +797,7 @@ void PrintStatsTableToConsole(int client, const char[] title)
         if (rec.name[0] == '\0') continue;
         if (rec.turns == 0 && rec.humanSIKills == 0 && rec.oobSaved == 0 && rec.witchCleanKills == 0) continue;
         PrintLine(client, " %-22s | %-6s | %4d | %4d | %6d | %4d | %4d | %6d | %4d",
-            rec.name, IsStatKeyOnline(rec.key) ? "在线" : "已退出",
+            rec.name, IsStatKeyOnline(rec.key) ? stOnline : stLeft,
             rec.turns, rec.tankTurns, rec.siDmg,
             rec.pins, rec.instaDeaths, rec.humanSIKills, rec.witchCleanKills);
     }

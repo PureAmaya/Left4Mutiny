@@ -3,7 +3,7 @@
 #endif
 #define _l4d2_mutiny_included
 
-#define L4D2_MUTINY_VERSION "1.0.0-pre"
+#define L4D2_MUTINY_VERSION "1.0.0-pre.2"
 
 // Team constants
 #define MUTINY_TEAM_SPECTATOR 1
@@ -252,6 +252,126 @@ stock bool Mutiny_IsValidHuman(int client)
 stock bool Mutiny_IsCoreAvailable()
 {
     return (LibraryExists("l4d2_mutiny_core") && Mutiny_IsEnabled());
+}
+
+stock void Mutiny_ApplyColors(char[] buffer, int maxlen)
+{
+    ReplaceString(buffer, maxlen, "{default}", "\x01");
+    ReplaceString(buffer, maxlen, "{team}",    "\x03");
+    ReplaceString(buffer, maxlen, "{green}",   "\x04");
+    ReplaceString(buffer, maxlen, "{olive}",   "\x05");
+}
+
+stock void Mutiny_PrintToChat(int client, const char[] format, any ...)
+{
+    if (!Mutiny_IsValidHuman(client))
+    {
+        return;
+    }
+    char buffer[512];
+    SetGlobalTransTarget(client);
+    VFormat(buffer, sizeof(buffer), format, 3);
+    Mutiny_ApplyColors(buffer, sizeof(buffer));
+    PrintToChat(client, "%s", buffer);
+}
+
+stock void Mutiny_PrintToChatTag(int client, const char[] format, any ...)
+{
+    if (!Mutiny_IsValidHuman(client))
+    {
+        return;
+    }
+    char tag[64], body[448], out[512];
+    FormatEx(tag, sizeof(tag), "%T", "Tag", client);
+    SetGlobalTransTarget(client);
+    VFormat(body, sizeof(body), format, 3);
+    FormatEx(out, sizeof(out), "%s %s", tag, body);
+    Mutiny_ApplyColors(out, sizeof(out));
+    PrintToChat(client, "%s", out);
+}
+
+stock void Mutiny_PrintToChatAll(const char[] format, any ...)
+{
+    char buffer[512];
+    for (int i = 1; i <= MaxClients; i++)
+    {
+        if (!Mutiny_IsValidHuman(i))
+        {
+            continue;
+        }
+        SetGlobalTransTarget(i);
+        VFormat(buffer, sizeof(buffer), format, 2);
+        Mutiny_ApplyColors(buffer, sizeof(buffer));
+        PrintToChat(i, "%s", buffer);
+    }
+}
+
+stock void Mutiny_PrintToChatAllTag(const char[] format, any ...)
+{
+    char tag[64], body[448], out[512];
+    for (int i = 1; i <= MaxClients; i++)
+    {
+        if (!Mutiny_IsValidHuman(i))
+        {
+            continue;
+        }
+        FormatEx(tag, sizeof(tag), "%T", "Tag", i);
+        SetGlobalTransTarget(i);
+        VFormat(body, sizeof(body), format, 2);
+        FormatEx(out, sizeof(out), "%s %s", tag, body);
+        Mutiny_ApplyColors(out, sizeof(out));
+        PrintToChat(i, "%s", out);
+    }
+}
+
+stock void Mutiny_PrintHintText(int client, const char[] format, any ...)
+{
+    if (!Mutiny_IsValidHuman(client))
+    {
+        return;
+    }
+    char buffer[512];
+    SetGlobalTransTarget(client);
+    VFormat(buffer, sizeof(buffer), format, 3);
+    PrintHintText(client, "%s", buffer);
+}
+
+stock void Mutiny_PrintHintTextToAll(const char[] format, any ...)
+{
+    char buffer[512];
+    for (int i = 1; i <= MaxClients; i++)
+    {
+        if (!Mutiny_IsValidHuman(i))
+        {
+            continue;
+        }
+        SetGlobalTransTarget(i);
+        VFormat(buffer, sizeof(buffer), format, 2);
+        PrintHintText(i, "%s", buffer);
+    }
+}
+
+stock void Mutiny_PrintCenterTextAll(const char[] format, any ...)
+{
+    char buffer[512];
+    for (int i = 1; i <= MaxClients; i++)
+    {
+        if (!Mutiny_IsValidHuman(i))
+        {
+            continue;
+        }
+        SetGlobalTransTarget(i);
+        VFormat(buffer, sizeof(buffer), format, 2);
+        PrintCenterText(i, "%s", buffer);
+    }
+}
+
+stock void Mutiny_AddMenuItemT(Menu menu, const char[] info, int client, const char[] phrase, any ...)
+{
+    char label[128];
+    SetGlobalTransTarget(client);
+    VFormat(label, sizeof(label), phrase, 5);
+    menu.AddItem(info, label);
 }
 
 stock void Mutiny_GetZombieName(int zombieClass, char[] buffer, int maxlen)

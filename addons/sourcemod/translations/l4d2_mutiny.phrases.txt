@@ -2,90 +2,2506 @@
 {
     "Tag"
     {
-        "zho"       " [反水娱乐] "
-        "chi"       " [反水娱乐] "
-        "en"        " [反水娱乐] "
+        "chi"       "{green}[反水娱乐]{default}"
+        "zho"       "{green}[反水娛樂]{default}"
+        "en"        "{green}[Left4Mutiny]{default}"
     }
-    "OptIn_Enabled"
+    "Tag_Self"
     {
-        "zho"       "你已 开启 反水娱乐参与意愿，将正常接收 Tank/复仇 等趣味邀请。"
-        "chi"       "你已 开启 反水娱乐参与意愿，将正常接收 Tank/复仇 等趣味邀请。"
-        "en"        "你已 开启 反水娱乐参与意愿，将正常接收 Tank/复仇 等趣味邀请。"
+        "chi"       " [自己]"
+        "zho"       " [自己]"
+        "en"        " [You]"
     }
-    "OptIn_Disabled"
+    "Menu_Back"
     {
-        "zho"       "你已关闭反水娱乐参与意愿，不会再收到被动邀请（输入 !mpref 可随时重新开启）。"
-        "chi"       "你已关闭反水娱乐参与意愿，不会再收到被动邀请（输入 !mpref 可随时重新开启）。"
-        "en"        "你已关闭反水娱乐参与意愿，不会再收到被动邀请（输入 !mpref 可随时重新开启）。"
+        "chi"       "返回上一级"
+        "zho"       "返回上一級"
+        "en"        "Back"
+    }
+    "Menu_BackMain"
+    {
+        "chi"       "返回功能菜单"
+        "zho"       "返回功能選單"
+        "en"        "Back to Main Menu"
+    }
+    "State_On"
+    {
+        "chi"       "开启"
+        "zho"       "開啟"
+        "en"        "ON"
+    }
+    "State_Off"
+    {
+        "chi"       "关闭"
+        "zho"       "關閉"
+        "en"        "OFF"
+    }
+    "State_ShortOn"
+    {
+        "chi"       "开"
+        "zho"       "開"
+        "en"        "ON"
+    }
+    "State_ShortOff"
+    {
+        "chi"       "关"
+        "zho"       "關"
+        "en"        "OFF"
+    }
+    "State_Enabled"
+    {
+        "chi"       "已开启"
+        "zho"       "已開啟"
+        "en"        "Enabled"
+    }
+    "State_Disabled"
+    {
+        "chi"       "已关闭"
+        "zho"       "已關閉"
+        "en"        "Disabled"
+    }
+    "State_OnColor"
+    {
+        "chi"       "{green}[开启]{default}"
+        "zho"       "{green}[開啟]{default}"
+        "en"        "{green}[ON]{default}"
+    }
+    "State_OffColor"
+    {
+        "chi"       "{team}[关闭]{default}"
+        "zho"       "{team}[關閉]{default}"
+        "en"        "{team}[OFF]{default}"
+    }
+    "State_OnColorPlain"
+    {
+        "chi"       "{green}开启{default}"
+        "zho"       "{green}開啟{default}"
+        "en"        "{green}ON{default}"
+    }
+    "State_OffColorPlain"
+    {
+        "chi"       "{team}关闭{default}"
+        "zho"       "{team}關閉{default}"
+        "en"        "{team}OFF{default}"
+    }
+    "State_Infected"
+    {
+        "chi"       "特感中"
+        "zho"       "特感中"
+        "en"        "Infected"
+    }
+    "State_Alive"
+    {
+        "chi"       "存活"
+        "zho"       "存活"
+        "en"        "Alive"
+    }
+    "State_Dead"
+    {
+        "chi"       "已阵亡"
+        "zho"       "已陣亡"
+        "en"        "Dead"
+    }
+    "Status_Online"
+    {
+        "chi"       "在线"
+        "zho"       "在線"
+        "en"        "Online"
+    }
+    "Status_Left"
+    {
+        "chi"       "已退出"
+        "zho"       "已離線"
+        "en"        "Left"
+    }
+    "Status_NameLeft"
+    {
+        "#format"   "{1:s}"
+        "chi"       "{1}(已退出)"
+        "zho"       "{1}(已離線)"
+        "en"        "{1} (Left)"
+    }
+    "Class_Tank"
+    {
+        "chi"       "Tank"
+        "zho"       "Tank"
+        "en"        "Tank"
+    }
+    "Class_Hunter"
+    {
+        "chi"       "Hunter"
+        "zho"       "Hunter"
+        "en"        "Hunter"
+    }
+    "Class_Charger"
+    {
+        "chi"       "Charger"
+        "zho"       "Charger"
+        "en"        "Charger"
+    }
+    "Class_Jockey"
+    {
+        "chi"       "Jockey"
+        "zho"       "Jockey"
+        "en"        "Jockey"
+    }
+    "Class_Smoker"
+    {
+        "chi"       "Smoker"
+        "zho"       "Smoker"
+        "en"        "Smoker"
+    }
+    "Class_Boomer"
+    {
+        "chi"       "Boomer"
+        "zho"       "Boomer"
+        "en"        "Boomer"
+    }
+    "Class_Spitter"
+    {
+        "chi"       "Spitter"
+        "zho"       "Spitter"
+        "en"        "Spitter"
+    }
+    "Class_Random"
+    {
+        "chi"       "随机普通特感"
+        "zho"       "隨機普通特感"
+        "en"        "Random Special Infected"
+    }
+    "Core_JoinPrefNotice"
+    {
+        "#format"   "{1:s},{2:s}"
+        "chi"       "当前个人意愿：普通特感 {1} | 坦克 {2}（输入 {green}!mpref{default} 可随时修改）。"
+        "zho"       "目前個人意願：普通特感 {1} | 坦克 {2}（輸入 {green}!mpref{default} 可隨時修改）。"
+        "en"        "Your opt-in status: Special Infected {1} | Tank {2} (type {green}!mpref{default} to change)."
+    }
+    "Core_JoinHelpHint"
+    {
+        "chi"       "输入 {green}!mmenu{default} 打开功能菜单，{green}!mhelp{default} 查看玩法说明。"
+        "zho"       "輸入 {green}!mmenu{default} 開啟功能選單，{green}!mhelp{default} 查看玩法說明。"
+        "en"        "Type {green}!mmenu{default} to open the menu, or {green}!mhelp{default} for help."
+    }
+    "Core_NotMutinied"
+    {
+        "chi"       "你当前并未处于反水状态。"
+        "zho"       "你目前並未處於反水狀態。"
+        "en"        "You are not currently playing as an Infected."
+    }
+    "Core_GhostTimeoutSpawned"
+    {
+        "chi"       "灵魂状态超时，已自动为你复活！"
+        "zho"       "靈魂狀態逾時，已自動為你復活！"
+        "en"        "Ghost time expired; you have been spawned automatically."
+    }
+    "Core_GhostTimeoutReturned"
+    {
+        "chi"       "灵魂状态超时未复活，已自动返回幸存者阵营。"
+        "zho"       "靈魂狀態逾時未復活，已自動返回倖存者陣營。"
+        "en"        "Ghost time expired; returning you to the Survivor team."
+    }
+    "Core_ReturnedDeadToSpec"
+    {
+        "chi"       "你原本的生还者已阵亡，已为你切换至观战状态。"
+        "zho"       "你原本的生還者已陣亡，已為你切換至觀戰狀態。"
+        "en"        "Your Survivor is dead; moved you to Spectators until rescued."
+    }
+    "Core_AutoRecoveredSurvivor"
+    {
+        "chi"       "已自动为你切回幸存者阵营。"
+        "zho"       "已自動為你切回倖存者陣營。"
+        "en"        "You have been automatically returned to the Survivor team."
+    }
+    "Core_RespawnCenterDead"
+    {
+        "#format"   "{1:d},{2:d}"
+        "chi"       "特感重生倒计时: {1} 秒 (已阵亡 {2} 次)"
+        "zho"       "特感重生倒數: {1} 秒 (已陣亡 {2} 次)"
+        "en"        "Respawning in {1}s (Deaths: {2})"
+    }
+    "Core_RespawnHintDead"
+    {
+        "#format"   "{1:d}"
+        "chi"       "尚未被队友救活，{1} 秒后可继续扮演特感"
+        "zho"       "尚未被隊友救活，{1} 秒後可繼續扮演特感"
+        "en"        "Still waiting for rescue; respawning as Infected in {1}s"
+    }
+    "Core_RespawnCenterLeft"
+    {
+        "#format"   "{1:d},{2:d}"
+        "chi"       "特感重生倒计时: {1} 秒 (剩余 {2} 次)"
+        "zho"       "特感重生倒數: {1} 秒 (剩餘 {2} 次)"
+        "en"        "Respawning in {1}s ({2} left)"
+    }
+    "Core_RespawnHintLeft"
+    {
+        "#format"   "{1:d},{2:d},{3:d}"
+        "chi"       "特感阵亡 ({1}/{2})，{3} 秒后重生..."
+        "zho"       "特感陣亡 ({1}/{2})，{3} 秒後重生..."
+        "en"        "Infected death ({1}/{2}), respawning in {3}s..."
+    }
+    "Core_GhostControlHint"
+    {
+        "#format"   "{1:s}"
+        "chi"       "当前特感 [{1}]：左键复活 | E 传送至附近 | R 换特感 | !mcancel 回归"
+        "zho"       "目前特感 [{1}]：左鍵復活 | E 傳送至附近 | R 換特感 | !mcancel 回歸"
+        "en"        "Current SI [{1}]: LMB Spawn | E Warp Near | R Switch Class | !mcancel Return"
+    }
+    "Core_TankSpawnMovedHint"
+    {
+        "chi"       "Tank 出生位置受阻，已自动传送至附近开阔位置！"
+        "zho"       "Tank 出生位置受阻，已自動傳送至附近開闊位置！"
+        "en"        "Tank spawn was blocked; moved you to an open spot nearby."
+    }
+    "Core_GhostTooClose"
+    {
+        "chi"       "距离幸存者过近，无法在此复活！请远离或按 E 传送至安全点"
+        "zho"       "距離倖存者過近，無法在此復活！請遠離或按 E 傳送至安全點"
+        "en"        "Too close to Survivors to spawn! Move away or press E to warp."
+    }
+    "Core_GhostInSight"
+    {
+        "chi"       "正处于幸存者视线内！请躲到掩体后或视野盲区，或按 E 传送至隐藏点再复活"
+        "zho"       "正處於倖存者視線內！請躲到掩體後或視野盲區，或按 E 傳送至隱藏點再復活"
+        "en"        "In Survivors' line of sight! Move behind cover or press E to warp."
+    }
+    "Core_GhostNoRoom"
+    {
+        "chi"       "当前位置空间不足，请移动或按 E 传送至安全点再复活！"
+        "zho"       "目前位置空間不足，請移動或按 E 傳送至安全點再復活！"
+        "en"        "Not enough space to spawn here! Move or press E to warp."
+    }
+    "Core_GhostSpawnFail"
+    {
+        "chi"       "复活失败，请移动位置或按 E 传送至附近后重试！"
+        "zho"       "復活失敗，請移動位置或按 E 傳送至附近後重試！"
+        "en"        "Failed to spawn! Move or press E to warp and try again."
+    }
+    "Core_WarpNoSpot"
+    {
+        "chi"       "暂未找到合适落点，请移动位置或稍后再按 E 重试！"
+        "zho"       "暫未找到合適落點，請移動位置或稍後再按 E 重試！"
+        "en"        "No valid warp spot found; move and press E again."
+    }
+    "Core_WarpInSight"
+    {
+        "chi"       "当前仍在生还者视线内，请先躲到掩体后再按 E 传送至生还者附近！"
+        "zho"       "目前仍在生還者視線內，請先躲到掩體後再按 E 傳送至生還者附近！"
+        "en"        "Still visible to Survivors! Break line of sight before pressing E to warp."
+    }
+    "Core_WarpNoHiddenSpot"
+    {
+        "chi"       "暂时未找到生还者附近的隐藏落点，请稍后再按 E 重试！"
+        "zho"       "暫時未找到生還者附近的隱藏落點，請稍後再按 E 重試！"
+        "en"        "No hidden spot found near Survivors; press E again shortly."
+    }
+    "Core_FarWarpAutoGhost"
+    {
+        "chi"       "距离生还者过远，已自动传送至生还者附近（按左键复活）！"
+        "zho"       "距離生還者過遠，已自動傳送至生還者附近（按左鍵復活）！"
+        "en"        "Too far from Survivors; auto-warped nearby (LMB to spawn)."
+    }
+    "Core_FarWarpAutoLive"
+    {
+        "chi"       "距离生还者过远，已自动传送至生还者附近！"
+        "zho"       "距離生還者過遠，已自動傳送至生還者附近！"
+        "en"        "Too far from Survivors; auto-warped nearby."
+    }
+    "Core_FarWarpManualGhost"
+    {
+        "chi"       "已传送至生还者附近，按左键复活！"
+        "zho"       "已傳送至生還者附近，按左鍵復活！"
+        "en"        "Warped near Survivors; press LMB to spawn."
+    }
+    "Core_FarWarpManualLive"
+    {
+        "chi"       "已传送至生还者附近！"
+        "zho"       "已傳送至生還者附近！"
+        "en"        "Warped near Survivors."
+    }
+    "Core_GhostClassSwitched"
+    {
+        "#format"   "{1:s}"
+        "chi"       "已切换特感：[{1}]（左键复活 | E 传送 | R 换特感）"
+        "zho"       "已切換特感：[{1}]（左鍵復活 | E 傳送 | R 換特感）"
+        "en"        "Switched class: [{1}] (LMB Spawn | E Warp | R Switch)"
+    }
+    "Core_RescuedLastLifeHint"
+    {
+        "chi"       "队友已将你救活！本条特感生命结束后将自动回归幸存者。"
+        "zho"       "隊友已將你救活！本條特感生命結束後將自動回歸倖存者。"
+        "en"        "Your teammates rescued you! You will return to Survivor after this life."
+    }
+    "Core_FarWarpCountdownHint"
+    {
+        "#format"   "{1:d}"
+        "chi"       "距离生还者过远，按 E 立即传送至附近（{1} 秒后自动传送）"
+        "zho"       "距離生還者過遠，按 E 立即傳送至附近（{1} 秒後自動傳送）"
+        "en"        "Too far from Survivors; press E to warp now (auto-warp in {1}s)"
+    }
+    "Core_FarWarpPromptHint"
+    {
+        "chi"       "距离生还者过远，按 E 键可传送至生还者附近！"
+        "zho"       "距離生還者過遠，按 E 鍵可傳送至生還者附近！"
+        "en"        "Too far from Survivors; press E to warp nearby."
+    }
+    "Help_Chat_Title"
+    {
+        "chi"       "{green}=== 反水娱乐玩法说明 ==={default}"
+        "zho"       "{green}=== 反水娛樂玩法說明 ==={default}"
+        "en"        "{green}=== Left4Mutiny Help ==={default}"
+    }
+    "Help_Chat_Line1"
+    {
+        "chi"       " * 输入 {green}!mmenu{default} 打开功能菜单（变特感、管坦克、甩锅、查战绩等）。"
+        "zho"       " * 輸入 {green}!mmenu{default} 開啟功能選單（變特感、管坦克、甩鍋、查戰績等）。"
+        "en"        " * Type {green}!mmenu{default} to open the main menu (mutiny, Tank, blame, stats)."
+    }
+    "Help_Chat_Line2"
+    {
+        "chi"       " * 输入 {green}!mpref{default} 设置个人意愿（分别开关普通特感与坦克）。"
+        "zho"       " * 輸入 {green}!mpref{default} 設定個人意願（分別開關普通特感與坦克）。"
+        "en"        " * Type {green}!mpref{default} to toggle personal opt-in for SI and Tank."
+    }
+    "Help_Chat_Line3"
+    {
+        "chi"       " * 灵魂状态：{green}左键{default} 复活 | {green}E{default} 传送至附近 | {green}R{default} 换特感 | {green}!mcancel / !mback{default} 提前回归。"
+        "zho"       " * 靈魂狀態：{green}左鍵{default} 復活 | {green}E{default} 傳送至附近 | {green}R{default} 換特感 | {green}!mcancel / !mback{default} 提前回歸。"
+        "en"        " * Ghost controls: {green}LMB{default} Spawn | {green}E{default} Warp | {green}R{default} Switch Class | {green}!mcancel / !mback{default} Return."
+    }
+    "Help_Chat_Line4"
+    {
+        "chi"       " * 完整指令列表已输出至控制台（按 {green}~{default} 查看）。"
+        "zho"       " * 完整指令列表已輸出至主控台（按 {green}~{default} 查看）。"
+        "en"        " * Full command list printed to your console (press {green}~{default})."
+    }
+    "Help_Con_Title"
+    {
+        "chi"       "Left4Mutiny 反水娱乐 - 玩法与指令说明"
+        "zho"       "Left4Mutiny 反水娛樂 - 玩法與指令說明"
+        "en"        "Left4Mutiny - Gameplay & Commands"
+    }
+    "Help_Con_Status"
+    {
+        "#format"   "{1:s},{2:d},{3:d},{4:d}"
+        "chi"       "当前状态: {1} | 在线玩家: {2} | 特感名额: {3}/{4}"
+        "zho"       "目前狀態: {1} | 線上玩家: {2} | 特感名額: {3}/{4}"
+        "en"        "Status: {1} | Players: {2} | SI Slots: {3}/{4}"
+    }
+    "Help_Con_MenuTip"
+    {
+        "chi"       "推荐输入 !mmenu 直接使用菜单操作大部分功能"
+        "zho"       "推薦輸入 !mmenu 直接使用選單操作大部分功能"
+        "en"        "Tip: Type !mmenu to access most features via menu"
+    }
+    "Help_Con_PlayerSec"
+    {
+        "chi"       "[玩家指令]"
+        "zho"       "[玩家指令]"
+        "en"        "[Player Commands]"
+    }
+    "Help_Cmd_Menu"
+    {
+        "chi"       "打开功能菜单"
+        "zho"       "開啟功能選單"
+        "en"        "Open main menu"
+    }
+    "Help_Cmd_Pref"
+    {
+        "chi"       "设置个人意愿（分别开关普通特感与坦克）"
+        "zho"       "設定個人意願（分別開關普通特感與坦克）"
+        "en"        "Toggle SI / Tank opt-in preferences"
+    }
+    "Help_Cmd_Mutiny"
+    {
+        "chi"       "存活时主动申请反水变身特感"
+        "zho"       "存活時主動申請反水變身特感"
+        "en"        "Voluntarily turn into a Special Infected"
+    }
+    "Help_Cmd_Cancel"
+    {
+        "chi"       "取消反水倒计时，或提前返回幸存者阵营"
+        "zho"       "取消反水倒數，或提前返回倖存者陣營"
+        "en"        "Cancel countdown or return to Survivor early"
+    }
+    "Help_Cmd_Back"
+    {
+        "chi"       "提前结束反水，返回幸存者阵营"
+        "zho"       "提前結束反水，返回倖存者陣營"
+        "en"        "End mutiny early and return to Survivor"
+    }
+    "Help_Cmd_Tank"
+    {
+        "chi"       "控制坦克时打开转交菜单"
+        "zho"       "控制坦克時開啟轉交選單"
+        "en"        "Open Tank transfer menu or apply for Tank"
+    }
+    "Help_Cmd_PassTank"
+    {
+        "chi"       "打开坦克转交菜单（指定玩家 / 随机玩家 / 交给 AI）"
+        "zho"       "開啟坦克轉交選單（指定玩家 / 隨機玩家 / 交給 AI）"
+        "en"        "Open Tank transfer menu (pick / random / hand to AI)"
+    }
+    "Help_Cmd_Revenge"
+    {
+        "chi"       "阵亡后申请客串特感"
+        "zho"       "陣亡後申請客串特感"
+        "en"        "Play as Special Infected while dead"
+    }
+    "Help_Cmd_FFStats"
+    {
+        "chi"       "查看黑枪战绩排行"
+        "zho"       "查看黑槍戰績排行"
+        "en"        "View friendly fire stats"
+    }
+    "Help_Cmd_Blame"
+    {
+        "chi"       "查看甩锅榜单，或向指定队友甩锅"
+        "zho"       "查看甩鍋榜單，或向指定隊友甩鍋"
+        "en"        "View blame board or blame a teammate"
+    }
+    "Help_Cmd_Stats"
+    {
+        "chi"       "查看本局反水战绩"
+        "zho"       "查看本局反水戰績"
+        "en"        "View campaign mutiny stats"
+    }
+    "Help_Cmd_Help"
+    {
+        "chi"       "查看本帮助说明"
+        "zho"       "查看本幫助說明"
+        "en"        "Show this help"
+    }
+    "Help_Con_RulesSec"
+    {
+        "chi"       "[基本规则]"
+        "zho"       "[基本規則]"
+        "en"        "[Rules]"
+    }
+    "Help_Rule_1"
+    {
+        "#format"   "{1:.0f},{2:.0f},{3:.0f},{4:.0f}"
+        "chi"       "1. 数值倍率: 普通特感 {1}% 血量 / {2}% 伤害，坦克 {3}% 血量 / {4}% 伤害"
+        "zho"       "1. 數值倍率: 普通特感 {1}% 血量 / {2}% 傷害，坦克 {3}% 血量 / {4}% 傷害"
+        "en"        "1. Scaling: SI {1}% HP / {2}% DMG, Tank {3}% HP / {4}% DMG"
+    }
+    "Help_Rule_2"
+    {
+        "#format"   "{1:d}"
+        "chi"       "2. 生命次数: 单次反水最多阵亡 {1} 次后回归（阵亡客串在被救活前不限次数）"
+        "zho"       "2. 生命次數: 單次反水最多陣亡 {1} 次後回歸（陣亡客串在被救活前不限次數）"
+        "en"        "2. Lives: Up to {1} Infected deaths per turn (unlimited while dead until rescued)"
+    }
+    "Help_Rule_3"
+    {
+        "#format"   "{1:d}"
+        "chi"       "3. 坦克接管: 满 {1} 人时随机分配给生还者，可随时输入 !mpasstank 转交队友或交给 AI"
+        "zho"       "3. 坦克接管: 滿 {1} 人時隨機分配給生還者，可隨時輸入 !mpasstank 轉交隊友或交給 AI"
+        "en"        "3. Tank: Assigned at {1}+ players; use !mpasstank to pass or hand back to AI"
+    }
+    "Help_Rule_4"
+    {
+        "chi"       "4. 过关保护: 全员进入终点安全屋时自动召回所有特感"
+        "zho"       "4. 過關保護: 全員進入終點安全屋時自動召回所有特感"
+        "en"        "4. Saferoom: All mutinied players return automatically once everyone reaches the end saferoom"
+    }
+    "Help_Con_AdminSec"
+    {
+        "chi"       "[管理员指令] (均可在 !mmenu 菜单中直接操作)"
+        "zho"       "[管理員指令] (均可在 !mmenu 選單中直接操作)"
+        "en"        "[Admin Commands] (also available in !mmenu)"
+    }
+    "Help_Cmd_ForceTurn"
+    {
+        "chi"       "强制将玩家变为指定特感或坦克"
+        "zho"       "強制將玩家變為指定特感或坦克"
+        "en"        "Force a player into a Special Infected or Tank"
+    }
+    "Help_Cmd_ForceBack"
+    {
+        "chi"       "强制召回指定或全部反水玩家"
+        "zho"       "強制召回指定或全部反水玩家"
+        "en"        "Force return a player or all mutinied players"
+    }
+    "Help_Cmd_Toggle"
+    {
+        "chi"       "开启或关闭反水娱乐插件"
+        "zho"       "開啟或關閉反水娛樂外掛"
+        "en"        "Enable or disable Left4Mutiny"
+    }
+    "Help_Cmd_Reload"
+    {
+        "chi"       "重载反水娱乐插件与配置"
+        "zho"       "重載反水娛樂外掛與設定"
+        "en"        "Reload Left4Mutiny plugins and configs"
+    }
+    "Pref_Menu_Title"
+    {
+        "chi"       "个人意愿设置（自动保存）\n点击切换开关："
+        "zho"       "個人意願設定（自動儲存）\n點擊切換開關："
+        "en"        "Personal Preferences (Auto-Saved)\nSelect to toggle:"
+    }
+    "Pref_Menu_SI"
+    {
+        "#format"   "{1:s}"
+        "chi"       "普通特感参与意愿: [{1}]"
+        "zho"       "普通特感參與意願: [{1}]"
+        "en"        "Special Infected Opt-In: [{1}]"
+    }
+    "Pref_Menu_Tank"
+    {
+        "#format"   "{1:s}"
+        "chi"       "坦克接管意愿: [{1}]"
+        "zho"       "坦克接管意願: [{1}]"
+        "en"        "Tank Takeover Opt-In: [{1}]"
+    }
+    "Pref_SI_Set"
+    {
+        "#format"   "{1:s}"
+        "chi"       "普通特感参与意愿已设为：{1}。"
+        "zho"       "普通特感參與意願已設為：{1}。"
+        "en"        "Special Infected opt-in set to: {1}."
+    }
+    "Pref_Tank_Set"
+    {
+        "#format"   "{1:s}"
+        "chi"       "坦克接管意愿已设为：{1}。"
+        "zho"       "坦克接管意願已設為：{1}。"
+        "en"        "Tank takeover opt-in set to: {1}."
+    }
+    "MainMenu_Title"
+    {
+        "chi"       "反水娱乐菜单"
+        "zho"       "反水娛樂選單"
+        "en"        "Left4Mutiny Menu"
+    }
+    "MainMenu_PassTank"
+    {
+        "chi"       "[坦克] 转交队友 / 交给 AI (!mpasstank)"
+        "zho"       "[坦克] 轉交隊友 / 交給 AI (!mpasstank)"
+        "en"        "[Tank] Pass / Hand to AI (!mpasstank)"
+    }
+    "MainMenu_Return"
+    {
+        "chi"       "[回归] 提前返回幸存者 (!mcancel)"
+        "zho"       "[回歸] 提前返回倖存者 (!mcancel)"
+        "en"        "[Return] Back to Survivor (!mcancel)"
+    }
+    "MainMenu_Voluntary"
+    {
+        "chi"       "[反水] 主动变身特感 (!mutiny)"
+        "zho"       "[反水] 主動變身特感 (!mutiny)"
+        "en"        "[Mutiny] Play as Infected (!mutiny)"
+    }
+    "MainMenu_Cancel"
+    {
+        "chi"       "[取消] 取消反水倒计时 (!mcancel)"
+        "zho"       "[取消] 取消反水倒數 (!mcancel)"
+        "en"        "[Cancel] Cancel Countdown (!mcancel)"
+    }
+    "MainMenu_Revenge"
+    {
+        "chi"       "[客串] 阵亡客串特感 (!mrevenge)"
+        "zho"       "[客串] 陣亡客串特感 (!mrevenge)"
+        "en"        "[Revenge] Play SI While Dead (!mrevenge)"
+    }
+    "MainMenu_Pref"
+    {
+        "#format"   "{1:s},{2:s}"
+        "chi"       "[意愿] 个人设置：特感[{1}] / 坦克[{2}]"
+        "zho"       "[意願] 個人設定：特感[{1}] / 坦克[{2}]"
+        "en"        "[Prefs] Opt-In: SI[{1}] / Tank[{2}]"
+    }
+    "MainMenu_BlameTarget"
+    {
+        "chi"       "[甩锅] 选择队友甩锅 (!mblame)"
+        "zho"       "[甩鍋] 選擇隊友甩鍋 (!mblame)"
+        "en"        "[Blame] Blame a Teammate (!mblame)"
+    }
+    "MainMenu_Stats"
+    {
+        "chi"       "[战绩] 查看反水战绩 (!mstats)"
+        "zho"       "[戰績] 查看反水戰績 (!mstats)"
+        "en"        "[Stats] Mutiny Stats (!mstats)"
+    }
+    "MainMenu_FFStats"
+    {
+        "chi"       "[黑枪] 查看黑枪排行 (!mffstats)"
+        "zho"       "[黑槍] 查看黑槍排行 (!mffstats)"
+        "en"        "[FF] Friendly Fire Stats (!mffstats)"
+    }
+    "MainMenu_BlameList"
+    {
+        "chi"       "[甩锅] 查看甩锅榜单 (!mblame)"
+        "zho"       "[甩鍋] 查看甩鍋榜單 (!mblame)"
+        "en"        "[Blame] Blame Leaderboard (!mblame)"
+    }
+    "MainMenu_Help"
+    {
+        "chi"       "[帮助] 查看玩法说明 (!mhelp)"
+        "zho"       "[幫助] 查看玩法說明 (!mhelp)"
+        "en"        "[Help] Commands & Rules (!mhelp)"
+    }
+    "MainMenu_AdminForceTurn"
+    {
+        "chi"       "[管理] 指定玩家变身特感/坦克"
+        "zho"       "[管理] 指定玩家變身特感/坦克"
+        "en"        "[Admin] Force Turn Player"
+    }
+    "MainMenu_AdminRecallOne"
+    {
+        "chi"       "[管理] 召回指定反水玩家"
+        "zho"       "[管理] 召回指定反水玩家"
+        "en"        "[Admin] Recall One Player"
+    }
+    "MainMenu_AdminRecallAll"
+    {
+        "chi"       "[管理] 召回全部反水玩家"
+        "zho"       "[管理] 召回全部反水玩家"
+        "en"        "[Admin] Recall All Players"
+    }
+    "MainMenu_AdminToggle"
+    {
+        "#format"   "{1:s}"
+        "chi"       "[管理] 插件开关：[{1}]"
+        "zho"       "[管理] 外掛開關：[{1}]"
+        "en"        "[Admin] Plugin: [{1}]"
+    }
+    "MainMenu_AdminReload"
+    {
+        "chi"       "[管理] 重载插件与配置"
+        "zho"       "[管理] 重載外掛與設定"
+        "en"        "[Admin] Reload Plugins & Configs"
+    }
+    "BlameTarget_Menu_Title"
+    {
+        "chi"       "选择要扣黑锅的玩家"
+        "zho"       "選擇要扣黑鍋的玩家"
+        "en"        "Select a player to blame"
+    }
+    "Admin_NoAccess"
+    {
+        "chi"       "你没有管理员权限执行此操作。"
+        "zho"       "你沒有管理員權限執行此操作。"
+        "en"        "You do not have admin access for this action."
+    }
+    "Admin_NoMutiniedPlayers"
+    {
+        "chi"       "当前没有处于反水状态的玩家。"
+        "zho"       "目前沒有處於反水狀態的玩家。"
+        "en"        "There are no mutinied players right now."
+    }
+    "Admin_RecalledAll"
+    {
+        "#format"   "{1:N}"
+        "chi"       "管理员 {olive}{1}{default} 已将所有反水玩家召回幸存者阵营。"
+        "zho"       "管理員 {olive}{1}{default} 已將所有反水玩家召回倖存者陣營。"
+        "en"        "Admin {olive}{1}{default} recalled all mutinied players to Survivor."
+    }
+    "Admin_RecalledOne"
+    {
+        "#format"   "{1:N},{2:N}"
+        "chi"       "管理员 {olive}{1}{default} 已强制将 {olive}{2}{default} 恢复为幸存者。"
+        "zho"       "管理員 {olive}{1}{default} 已強制將 {olive}{2}{default} 恢復為倖存者。"
+        "en"        "Admin {olive}{1}{default} forced {olive}{2}{default} back to Survivor."
+    }
+    "Admin_RecallMenu_Title"
+    {
+        "chi"       "选择要恢复为幸存者的反水玩家"
+        "zho"       "選擇要恢復為倖存者的反水玩家"
+        "en"        "Select a mutinied player to recall"
+    }
+    "Admin_PickPlayer_Title"
+    {
+        "chi"       "选择要变身特感/坦克的玩家"
+        "zho"       "選擇要變身特感/坦克的玩家"
+        "en"        "Select a player to turn into Infected/Tank"
+    }
+    "Admin_PickClass_Title"
+    {
+        "#format"   "{1:N}"
+        "chi"       "选择要将 {1} 变成的特感"
+        "zho"       "選擇要將 {1} 變成的特感"
+        "en"        "Select Infected class for {1}"
+    }
+    "Admin_NoSelectablePlayers"
+    {
+        "chi"       "当前没有可选择的真人玩家。"
+        "zho"       "目前沒有可選擇的真人玩家。"
+        "en"        "No eligible human players found."
+    }
+    "Admin_MenuDisplayFailed"
+    {
+        "chi"       "菜单未能弹出，可直接使用 {green}!mforceturn <玩家> [特感]{default}。"
+        "zho"       "選單未能彈出，可直接使用 {green}!mforceturn <玩家> [特感]{default}。"
+        "en"        "Menu could not be displayed; use {green}!mforceturn <player> [class]{default}."
+    }
+    "Admin_TargetOffline"
+    {
+        "chi"       "该玩家已离线。"
+        "zho"       "該玩家已離線。"
+        "en"        "That player has disconnected."
+    }
+    "Admin_RoundNotReady"
+    {
+        "chi"       "当前回合尚未就绪，请稍后再试。"
+        "zho"       "目前回合尚未就緒，請稍後再試。"
+        "en"        "The round is not ready yet; please try again shortly."
+    }
+    "Admin_SwitchedClass"
+    {
+        "#format"   "{1:N},{2:N},{3:s}"
+        "chi"       "管理员 {olive}{1}{default} 将 {olive}{2}{default} 的特感强制切换为了 {team}{3}{default}！"
+        "zho"       "管理員 {olive}{1}{default} 將 {olive}{2}{default} 的特感強制切換為了 {team}{3}{default}！"
+        "en"        "Admin {olive}{1}{default} switched {olive}{2}{default} to {team}{3}{default}!"
+    }
+    "Console_SwitchedClass"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "控制台将 {olive}{1}{default} 的特感强制切换为了 {team}{2}{default}！"
+        "zho"       "主控台將 {olive}{1}{default} 的特感強制切換為了 {team}{2}{default}！"
+        "en"        "Console switched {olive}{1}{default} to {team}{2}{default}!"
+    }
+    "Admin_AlreadyMutiniedForTank"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{1} 当前已经在反水状态中，请先将其恢复为幸存者再强制变坦克。"
+        "zho"       "{1} 目前已經在反水狀態中，請先將其恢復為倖存者再強制變坦克。"
+        "en"        "{1} is already mutinied; recall them to Survivor before forcing Tank."
+    }
+    "Admin_SurvivorOnly"
+    {
+        "chi"       "只能对幸存者阵营的玩家执行强制变身。"
+        "zho"       "只能對倖存者陣營的玩家執行強制變身。"
+        "en"        "Target must be on the Survivor team."
+    }
+    "Admin_TankSpawnFailed"
+    {
+        "chi"       "坦克生成失败，请换个位置重试。"
+        "zho"       "坦克生成失敗，請換個位置重試。"
+        "en"        "Failed to spawn a Tank; try again from another spot."
+    }
+    "Admin_ForcedTank"
+    {
+        "#format"   "{1:N},{2:N}"
+        "chi"       "管理员 {olive}{1}{default} 已将 {olive}{2}{default} 变成了 {team}Tank{default}！"
+        "zho"       "管理員 {olive}{1}{default} 已將 {olive}{2}{default} 變成了 {team}Tank{default}！"
+        "en"        "Admin {olive}{1}{default} turned {olive}{2}{default} into a {team}Tank{default}!"
+    }
+    "Console_ForcedTank"
+    {
+        "#format"   "{1:N}"
+        "chi"       "控制台已将 {olive}{1}{default} 变成了 {team}Tank{default}！"
+        "zho"       "主控台已將 {olive}{1}{default} 變成了 {team}Tank{default}！"
+        "en"        "Console turned {olive}{1}{default} into a {team}Tank{default}!"
+    }
+    "Admin_ForcedSI"
+    {
+        "#format"   "{1:N},{2:N},{3:s}"
+        "chi"       "管理员 {olive}{1}{default} 强制将 {olive}{2}{default} 变成了 {team}{3}{default}！"
+        "zho"       "管理員 {olive}{1}{default} 強制將 {olive}{2}{default} 變成了 {team}{3}{default}！"
+        "en"        "Admin {olive}{1}{default} forced {olive}{2}{default} to become {team}{3}{default}!"
+    }
+    "Console_ForcedSI"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "控制台强制将 {olive}{1}{default} 变成了 {team}{2}{default}！"
+        "zho"       "主控台強制將 {olive}{1}{default} 變成了 {team}{2}{default}！"
+        "en"        "Console forced {olive}{1}{default} to become {team}{2}{default}!"
+    }
+    "Admin_Usage_ForceTurn"
+    {
+        "chi"       "用法: sm_mforceturn <玩家> [tank/hunter/charger/jockey/smoker/boomer/spitter]"
+        "zho"       "用法: sm_mforceturn <玩家> [tank/hunter/charger/jockey/smoker/boomer/spitter]"
+        "en"        "Usage: sm_mforceturn <player> [tank/hunter/charger/jockey/smoker/boomer/spitter]"
+    }
+    "Admin_ForceBackAllDone"
+    {
+        "chi"       "已召回所有反水玩家。"
+        "zho"       "已召回所有反水玩家。"
+        "en"        "Recalled all mutinied players."
+    }
+    "Admin_TargetNotMutinied"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{olive}{1}{default} 当前不在反水状态。"
+        "zho"       "{olive}{1}{default} 目前不在反水狀態。"
+        "en"        "{olive}{1}{default} is not currently mutinied."
+    }
+    "Admin_TargetNotMutiniedPlain"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{1} 当前不在反水状态。"
+        "zho"       "{1} 目前不在反水狀態。"
+        "en"        "{1} is not currently mutinied."
+    }
+    "Admin_ForceBackOneDone"
+    {
+        "#format"   "{1:N}"
+        "chi"       "已强制将 {olive}{1}{default} 召回幸存者阵营。"
+        "zho"       "已強制將 {olive}{1}{default} 召回倖存者陣營。"
+        "en"        "Forced {olive}{1}{default} back to the Survivor team."
+    }
+    "Admin_ForceBackOneDonePlain"
+    {
+        "#format"   "{1:N}"
+        "chi"       "已强制将 {1} 召回幸存者阵营。"
+        "zho"       "已強制將 {1} 召回倖存者陣營。"
+        "en"        "Forced {1} back to the Survivor team."
+    }
+    "Admin_PluginDisabledAll"
+    {
+        "chi"       "管理员已关闭反水娱乐插件，所有反水玩家已安全归位。"
+        "zho"       "管理員已關閉反水娛樂外掛，所有反水玩家已安全歸位。"
+        "en"        "Admin disabled Left4Mutiny; all mutinied players have been returned."
+    }
+    "Admin_PluginEnabledAll"
+    {
+        "chi"       "反水娱乐插件已重新开启！"
+        "zho"       "反水娛樂外掛已重新開啟！"
+        "en"        "Left4Mutiny has been re-enabled!"
+    }
+    "Admin_ToggledOn"
+    {
+        "chi"       "插件已开启。"
+        "zho"       "外掛已開啟。"
+        "en"        "Plugin enabled."
+    }
+    "Admin_ToggledOff"
+    {
+        "chi"       "插件已关闭。"
+        "zho"       "外掛已關閉。"
+        "en"        "Plugin disabled."
+    }
+    "Admin_Reloading"
+    {
+        "chi"       "正在召回反水玩家并重载插件..."
+        "zho"       "正在召回反水玩家並重載外掛..."
+        "en"        "Recalling mutinied players and reloading plugins..."
+    }
+    "Deny_Disabled"
+    {
+        "chi"       "反水娱乐功能当前未开启。"
+        "zho"       "反水娛樂功能目前未開啟。"
+        "en"        "Left4Mutiny is currently disabled."
+    }
+    "Deny_ModeOnly"
+    {
+        "chi"       "本插件仅在纯战役/写实模式下生效。"
+        "zho"       "本外掛僅在純戰役/寫實模式下生效。"
+        "en"        "Left4Mutiny is only active in Co-op and Realism modes."
+    }
+    "Deny_RealismDisabled"
+    {
+        "chi"       "当前写实模式未开启反水娱乐功能。"
+        "zho"       "目前寫實模式未開啟反水娛樂功能。"
+        "en"        "Left4Mutiny is disabled in Realism mode."
+    }
+    "Deny_CoopDisabled"
+    {
+        "chi"       "当前普通战役模式未开启反水娱乐功能。"
+        "zho"       "目前普通戰役模式未開啟反水娛樂功能。"
+        "en"        "Left4Mutiny is disabled in Co-op mode."
+    }
+    "Deny_RoundNotActive"
+    {
+        "chi"       "当前回合尚未开始或已进入结算阶段。"
+        "zho"       "目前回合尚未開始或已進入結算階段。"
+        "en"        "Round is not active right now."
+    }
+    "Deny_InvalidClient"
+    {
+        "chi"       "当前无法执行此操作。"
+        "zho"       "目前無法執行此操作。"
+        "en"        "Unable to perform this action right now."
+    }
+    "Deny_AlreadyMutinied"
+    {
+        "chi"       "你当前已经在反水状态中。"
+        "zho"       "你目前已經在反水狀態中。"
+        "en"        "You are already playing as an Infected."
+    }
+    "Deny_SurvivorOnly"
+    {
+        "chi"       "只有幸存者阵营的玩家可以发起反水。"
+        "zho"       "只有倖存者陣營的玩家可以發起反水。"
+        "en"        "Only Survivor players can start a mutiny."
+    }
+    "Deny_Dead"
+    {
+        "chi"       "你当前已阵亡，无法使用此方式变身。"
+        "zho"       "你目前已陣亡，無法使用此方式變身。"
+        "en"        "You are dead and cannot use this option."
+    }
+    "Deny_TankOptOut"
+    {
+        "chi"       "你已关闭坦克接管意愿，输入 !mpref 可重新开启。"
+        "zho"       "你已關閉坦克接管意願，輸入 !mpref 可重新開啟。"
+        "en"        "You opted out of Tank takeover (type !mpref to enable)."
+    }
+    "Deny_SIOptOut"
+    {
+        "chi"       "你已关闭特感参与意愿，输入 !mpref 可重新开启。"
+        "zho"       "你已關閉特感參與意願，輸入 !mpref 可重新開啟。"
+        "en"        "You opted out of Special Infected (type !mpref to enable)."
+    }
+    "Deny_InStartSafeRoom"
+    {
+        "chi"       "队伍尚未离开起点安全屋，暂时不能反水。"
+        "zho"       "隊伍尚未離開起點安全屋，暫時不能反水。"
+        "en"        "Cannot mutiny before the team leaves the starting saferoom."
+    }
+    "Deny_NearEndSafeRoom"
+    {
+        "chi"       "队伍已接近终点安全屋，暂时不能反水。"
+        "zho"       "隊伍已接近終點安全屋，暫時不能反水。"
+        "en"        "Too close to the end saferoom to start a mutiny."
+    }
+    "Deny_TankDisabled"
+    {
+        "chi"       "当前已关闭玩家接管坦克。"
+        "zho"       "目前已關閉玩家接管坦克。"
+        "en"        "Player Tank takeover is currently disabled."
+    }
+    "Deny_TankCap"
+    {
+        "#format"   "{1:d},{2:d}"
+        "chi"       "当前玩家控制的坦克数量已达上限 ({1}/{2})。"
+        "zho"       "目前玩家控制的坦克數量已達上限 ({1}/{2})。"
+        "en"        "Player-controlled Tank limit reached ({1}/{2})."
+    }
+    "Deny_TankMinPlayers"
+    {
+        "#format"   "{1:d}"
+        "chi"       "当前人数不足 {1} 人，无法接管坦克。"
+        "zho"       "目前人數不足 {1} 人，無法接管坦克。"
+        "en"        "At least {1} players are required for Tank takeover."
+    }
+    "Deny_SlotsFull"
+    {
+        "#format"   "{1:d},{2:d}"
+        "chi"       "当前特感名额已满 ({1}/{2})。"
+        "zho"       "目前特感名額已滿 ({1}/{2})。"
+        "en"        "Special Infected slots are full ({1}/{2})."
+    }
+    "Deny_Cooldown"
+    {
+        "#format"   "{1:d}"
+        "chi"       "反水冷却中，还需等待 {1} 秒。"
+        "zho"       "反水冷卻中，還需等待 {1} 秒。"
+        "en"        "Mutiny is on cooldown ({1}s remaining)."
     }
     "PreAnnounce_Voluntary"
     {
         "#format"   "{1:N},{2:s},{3:d}"
-        "zho"       " [警告] 叛变预警！ {1} 将在 {3} 秒后成为 {2}，大家小心背后！"
-        "chi"       " [警告] 叛变预警！ {1} 将在 {3} 秒后成为 {2}，大家小心背后！"
-        "en"        " [警告] 叛变预警！ {1} 将在 {3} 秒后成为 {2}，大家小心背后！"
+        "chi"       "{team}[警告] 叛变预警！{default} {olive}{1}{default} 将在 {green}{3} 秒后{default}成为 {team}{2}{default}，全员注意背后！"
+        "zho"       "{team}[警告] 叛變預警！{default} {olive}{1}{default} 將在 {green}{3} 秒後{default}成為 {team}{2}{default}，全員注意背後！"
+        "en"        "{team}[Warning]{default} {olive}{1}{default} will turn into a {team}{2}{default} in {green}{3}s{default}! Watch your back!"
     }
     "Start_Voluntary"
     {
         "#format"   "{1:N},{2:s}"
-        "zho"       " {1} 已化身 {2} 加入感染者阵营，大家小心应对！"
-        "chi"       " {1} 已化身 {2} 加入感染者阵营，大家小心应对！"
-        "en"        " {1} 已化身 {2} 加入感染者阵营，大家小心应对！"
+        "chi"       "{team}[警告] 叛变反水！{default} {olive}{1}{default} 已成为 {team}{2}{default}，全员注意防范！"
+        "zho"       "{team}[警告] 叛變反水！{default} {olive}{1}{default} 已成為 {team}{2}{default}，全員注意防範！"
+        "en"        "{team}[Mutiny]{default} {olive}{1}{default} has turned into a {team}{2}{default}! Stay alert!"
     }
     "Start_Tank"
     {
         "#format"   "{1:N}"
-        "zho"       " [警告] Tank 来袭！ {1} 已接管 Tank 方向盘，全员注意迎战！"
-        "chi"       " [警告] Tank 来袭！ {1} 已接管 Tank 方向盘，全员注意迎战！"
-        "en"        " [警告] Tank 来袭！ {1} 已接管 Tank 方向盘，全员注意迎战！"
+        "chi"       "{team}[警告] Tank 来袭！{default} {olive}{1}{default} 已接管 {team}Tank{default}，全员注意迎战！"
+        "zho"       "{team}[警告] Tank 來襲！{default} {olive}{1}{default} 已接管 {team}Tank{default}，全員注意迎戰！"
+        "en"        "{team}[Tank]{default} {olive}{1}{default} has taken control of the {team}Tank{default}! Get ready!"
     }
     "Start_Revenge_Any"
     {
         "#format"   "{1:N},{2:s}"
-        "zho"       " {1} 阵亡后闲不住，化作 {2} 客串捣乱！在被救活前可无限续命~"
-        "chi"       " {1} 阵亡后闲不住，化作 {2} 客串捣乱！在被救活前可无限续命~"
-        "en"        " {1} 阵亡后闲不住，化作 {2} 客串捣乱！在被救活前可无限续命~"
+        "chi"       "{olive}{1}{default} 阵亡客串，已化身为 {team}{2}{default}！"
+        "zho"       "{olive}{1}{default} 陣亡客串，已化身為 {team}{2}{default}！"
+        "en"        "{olive}{1}{default} jumped in as a {team}{2}{default} while waiting for rescue!"
     }
     "Start_Revenge_TK"
     {
         "#format"   "{1:N},{2:N},{3:s}"
-        "zho"       "冤有头债有主！被 {2} 误杀的 {1} 化作复仇 {3} 降临！"
-        "chi"       "冤有头债有主！被 {2} 误杀的 {1} 化作复仇 {3} 降临！"
-        "en"        "冤有头债有主！被 {2} 误杀的 {1} 化作复仇 {3} 降临！"
+        "chi"       "被 {olive}{2}{default} 误杀的 {olive}{1}{default} 已化身复仇 {team}{3}{default} 降临！"
+        "zho"       "被 {olive}{2}{default} 誤殺的 {olive}{1}{default} 已化身復仇 {team}{3}{default} 降臨！"
+        "en"        "Team-killed by {olive}{2}{default}, {olive}{1}{default} returned for revenge as a {team}{3}{default}!"
     }
     "Start_FFKing"
     {
         "#format"   "{1:N},{2:s}"
-        "zho"       "全队最惨黑枪受害者 {1} 忍无可忍，黑化为 {2} 展开反击！"
-        "chi"       "全队最惨黑枪受害者 {1} 忍无可忍，黑化为 {2} 展开反击！"
-        "en"        "全队最惨黑枪受害者 {1} 忍无可忍，黑化为 {2} 展开反击！"
+        "chi"       "{olive}{1}{default} 已化身为 {team}{2}{default} 展开反击！"
+        "zho"       "{olive}{1}{default} 已化身為 {team}{2}{default} 展開反擊！"
+        "en"        "{olive}{1}{default} snapped and turned into a {team}{2}{default}!"
     }
     "Return_Normal"
     {
         "#format"   "{1:N}"
-        "zho"       "反水结束， {1} 已返回幸存者阵营！"
-        "chi"       "反水结束， {1} 已返回幸存者阵营！"
-        "en"        "反水结束， {1} 已返回幸存者阵营！"
+        "chi"       "反水结束，{olive}{1}{default} 已返回幸存者阵营！"
+        "zho"       "反水結束，{olive}{1}{default} 已返回倖存者陣營！"
+        "en"        "Mutiny ended — {olive}{1}{default} is back on the Survivor team!"
     }
     "Return_SafeRoom"
     {
         "#format"   "{1:N}"
-        "zho"       "全员已进安全屋， {1} 已回归幸存者阵营！"
-        "chi"       "全员已进安全屋， {1} 已回归幸存者阵营！"
-        "en"        "全员已进安全屋， {1} 已回归幸存者阵营！"
+        "chi"       "全员已进安全屋，{olive}{1}{default} 已回归幸存者阵营！"
+        "zho"       "全員已進安全屋，{olive}{1}{default} 已回歸倖存者陣營！"
+        "en"        "Everyone reached the saferoom — {olive}{1}{default} returned to Survivor!"
     }
     "Rescued_While_Mutiny"
     {
         "#format"   "{1:N},{2:d},{3:d}"
-        "zho"       " {1} 已被队友救活！当前特感阵亡 {2}/{3} 次，用尽后将自动回归。"
-        "chi"       " {1} 已被队友救活！当前特感阵亡 {2}/{3} 次，用尽后将自动回归。"
-        "en"        " {1} 已被队友救活！当前特感阵亡 {2}/{3} 次，用尽后将自动回归。"
+        "chi"       "{olive}{1}{default} 已被队友救活！当前特感阵亡 {2}/{3} 次，用尽后将自动回归。"
+        "zho"       "{olive}{1}{default} 已被隊友救活！目前特感陣亡 {2}/{3} 次，用盡後將自動回歸。"
+        "en"        "{olive}{1}{default} was rescued! Infected deaths: {2}/{3}; will return when out of lives."
     }
     "Charger_OOB_Saved"
     {
         "#format"   "{1:N}"
-        "zho"       "惊险一幕！ {1} 差点被 Charger 撞飞出地图，幸好一把抓住了边缘，正躺在安全处喊救命！"
-        "chi"       "惊险一幕！ {1} 差点被 Charger 撞飞出地图，幸好一把抓住了边缘，正躺在安全处喊救命！"
-        "en"        "惊险一幕！ {1} 差点被 Charger 撞飞出地图，幸好一把抓住了边缘，正躺在安全处喊救命！"
+        "chi"       "惊险一幕！{olive}{1}{default} 差点被 Charger 撞飞出地图，已被拉回安全处倒地等待救援！"
+        "zho"       "驚險一幕！{olive}{1}{default} 差點被 Charger 撞飛出地圖，已被拉回安全處倒地等待救援！"
+        "en"        "Close call! {olive}{1}{default} was saved from a Charger ring-out and is incapped nearby!"
+    }
+    "Vol_CancelledAll"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{olive}{1}{default} 取消了反水计划！"
+        "zho"       "{olive}{1}{default} 取消了反水計畫！"
+        "en"        "{olive}{1}{default} cancelled their mutiny!"
+    }
+    "Vol_NotInMutiny"
+    {
+        "chi"       "你当前不在反水状态或倒计时中。"
+        "zho"       "你目前不在反水狀態或倒數中。"
+        "en"        "You are not in a mutiny or countdown."
+    }
+    "Vol_Disabled"
+    {
+        "chi"       "主动反水功能当前已关闭。"
+        "zho"       "主動反水功能目前已關閉。"
+        "en"        "Voluntary mutiny is currently disabled."
+    }
+    "Vol_AlreadyPending"
+    {
+        "chi"       "你已经在反水倒计时中，请稍候（输入 !mcancel 可取消）。"
+        "zho"       "你已經在反水倒數中，請稍候（輸入 !mcancel 可取消）。"
+        "en"        "Your mutiny countdown is already active (type !mcancel to cancel)."
+    }
+    "Vol_Cooldown"
+    {
+        "#format"   "{1:d}"
+        "chi"       "主动反水冷却中，还需等待 {1} 秒。"
+        "zho"       "主動反水冷卻中，還需等待 {1} 秒。"
+        "en"        "Voluntary mutiny is on cooldown ({1}s remaining)."
+    }
+    "Vol_Menu_Title"
+    {
+        "chi"       "选择你要扮演的特感（申请后将全房预警）："
+        "zho"       "選擇你要扮演的特感（申請後將全房預警）："
+        "en"        "Choose your Special Infected (team will be warned):"
+    }
+    "Vol_Menu_Random"
+    {
+        "chi"       "[随机] 随机盲盒特感"
+        "zho"       "[隨機] 隨機盲盒特感"
+        "en"        "[Random] Random Special Infected"
+    }
+    "Vol_CountdownHint"
+    {
+        "#format"   "{1:d},{2:s}"
+        "chi"       "反水已启动！{1} 秒后你将化身 {2}（输入 !mcancel 可取消）"
+        "zho"       "反水已啟動！{1} 秒後你將化身 {2}（輸入 !mcancel 可取消）"
+        "en"        "Mutiny started! Turning into {2} in {1}s (type !mcancel to cancel)"
+    }
+    "Vol_CancelledSafeOrDead"
+    {
+        "chi"       "队伍已接近终点安全屋或你已阵亡，本次反水已取消。"
+        "zho"       "隊伍已接近終點安全屋或你已陣亡，本次反水已取消。"
+        "en"        "Mutiny cancelled (near saferoom or you died)."
+    }
+    "Vol_CountdownCancelledHint"
+    {
+        "chi"       "你的反水倒计时已取消。"
+        "zho"       "你的反水倒數已取消。"
+        "en"        "Your mutiny countdown was cancelled."
+    }
+    "Rev_SlotOpenMenu"
+    {
+        "chi"       "{green}特感名额已空出！{default}已为你弹出客串菜单，也可直接输入 {green}!mrevenge{default} 补位！"
+        "zho"       "{green}特感名額已空出！{default}已為你彈出客串選單，也可直接輸入 {green}!mrevenge{default} 補位！"
+        "en"        "{green}An Infected slot opened up!{default} Menu opened, or type {green}!mrevenge{default} to join."
+    }
+    "Rev_SlotOpenCmd"
+    {
+        "chi"       "{green}特感名额已空出！{default}输入 {green}!mrevenge{default} 即可补位客串特感！"
+        "zho"       "{green}特感名額已空出！{default}輸入 {green}!mrevenge{default} 即可補位客串特感！"
+        "en"        "{green}An Infected slot opened up!{default} Type {green}!mrevenge{default} to play as Infected."
+    }
+    "Rev_DeadPrompt"
+    {
+        "chi"       "你已阵亡！在被队友救活前可输入 {green}!mrevenge{default} 客串特感玩耍！"
+        "zho"       "你已陣亡！在被隊友救活前可輸入 {green}!mrevenge{default} 客串特感玩耍！"
+        "en"        "You died! Type {green}!mrevenge{default} to play as Infected until rescued."
+    }
+    "Rev_WaitingForSlot"
+    {
+        "#format"   "{1:s}"
+        "chi"       "{1}（有空位时将自动提醒，也可随时输入 !mrevenge 重试）"
+        "zho"       "{1}（有空位時將自動提醒，也可隨時輸入 !mrevenge 重試）"
+        "en"        "{1} (you will be notified when a slot opens, or retry !mrevenge)."
+    }
+    "Rev_Menu_TitleTK"
+    {
+        "#format"   "{1:N}"
+        "chi"       "你被 {1} 误杀/致死了！\n是否化身特感客串复仇？"
+        "zho"       "你被 {1} 誤殺/致死了！\n是否化身特感客串復仇？"
+        "en"        "You were team-killed by {1}!\nPlay as Special Infected for revenge?"
+    }
+    "Rev_Menu_TitleAny"
+    {
+        "chi"       "你已阵亡，是否客串特感参与娱乐？\n（被救活前可继续游玩）"
+        "zho"       "你已陣亡，是否客串特感參與娛樂？\n（被救活前可繼續遊玩）"
+        "en"        "You are dead. Play as Special Infected\nuntil your teammates rescue you?"
+    }
+    "Rev_Menu_Random"
+    {
+        "chi"       "[随机] 随机特感立即客串"
+        "zho"       "[隨機] 隨機特感立即客串"
+        "en"        "[Random] Join as Random SI"
+    }
+    "Rev_Menu_Decline"
+    {
+        "chi"       "不了，安静等待救援"
+        "zho"       "不了，安靜等待救援"
+        "en"        "No thanks, wait for rescue"
+    }
+    "Rev_Disabled"
+    {
+        "chi"       "阵亡客串特感功能当前已关闭。"
+        "zho"       "陣亡客串特感功能目前已關閉。"
+        "en"        "Death Infected feature is currently disabled."
+    }
+    "Rev_DeadOnly"
+    {
+        "chi"       "只有已阵亡的幸存者可以使用 !mrevenge 客串特感。"
+        "zho"       "只有已陣亡的倖存者可以使用 !mrevenge 客串特感。"
+        "en"        "Only dead Survivors can use !mrevenge."
+    }
+    "Rev_TkOnly"
+    {
+        "chi"       "当前仅限被队友误杀后使用客串功能。"
+        "zho"       "目前僅限被隊友誤殺後使用客串功能。"
+        "en"        "Currently only available after being team-killed."
+    }
+    "Tank_FrustCenter"
+    {
+        "#format"   "{1:d}"
+        "chi"       "坦克控制权即将丢失: {1} 秒 (攻击生还者可重置)"
+        "zho"       "坦克控制權即將失去: {1} 秒 (攻擊生還者可重置)"
+        "en"        "Losing Tank control in {1}s (hit Survivors to reset)"
+    }
+    "Tank_FrustHint"
+    {
+        "#format"   "{1:d}"
+        "chi"       "警告：请尽快攻击生还者！还有 {1} 秒未命中将自动交还坦克给 AI！"
+        "zho"       "警告：請盡快攻擊生還者！還有 {1} 秒未命中將自動交還坦克給 AI！"
+        "en"        "Warning: Attack Survivors soon! Tank returns to AI in {1}s."
+    }
+    "Tank_ControlChat"
+    {
+        "chi"       "你正在控制 {team}Tank{default}！输入 {green}!mpasstank{default} 可转交给队友或交给 AI。"
+        "zho"       "你正在控制 {team}Tank{default}！輸入 {green}!mpasstank{default} 可轉交給隊友或交給 AI。"
+        "en"        "You control the {team}Tank{default}! Type {green}!mpasstank{default} to pass or hand to AI."
+    }
+    "Tank_ControlHint"
+    {
+        "chi"       "你正在控制 Tank！输入 !mpasstank 可转交队友或交给 AI"
+        "zho"       "你正在控制 Tank！輸入 !mpasstank 可轉交隊友或交給 AI"
+        "en"        "You control the Tank! Type !mpasstank to pass or hand to AI"
+    }
+    "Tank_OfferBroadcast"
+    {
+        "chi"       "场上出现了一只 {team}Tank{default}！输入 {green}!mtank{default} 申请接管！"
+        "zho"       "場上出現了一隻 {team}Tank{default}！輸入 {green}!mtank{default} 申請接管！"
+        "en"        "A {team}Tank{default} has spawned! Type {green}!mtank{default} to take control!"
+    }
+    "Tank_WarnDelayChat"
+    {
+        "#format"   "{1:N},{2:d}"
+        "chi"       "{team}[警告] Tank 来袭！{default} {olive}{1}{default} 将在 {green}{2} 秒后{default}成为 {team}Tank{default}，全员注意迎战！"
+        "zho"       "{team}[警告] Tank 來襲！{default} {olive}{1}{default} 將在 {green}{2} 秒後{default}成為 {team}Tank{default}，全員注意迎戰！"
+        "en"        "{team}[Tank Incoming]{default} {olive}{1}{default} will become the {team}Tank{default} in {green}{2}s{default}!"
+    }
+    "Tank_WarnDelayCenter"
+    {
+        "#format"   "{1:N},{2:d}"
+        "chi"       "[警告] Tank 来袭！{1} 将在 {2} 秒后成为 Tank！"
+        "zho"       "[警告] Tank 來襲！{1} 將在 {2} 秒後成為 Tank！"
+        "en"        "[Tank Incoming] {1} will become Tank in {2}s!"
+    }
+    "Tank_WarnDelayHint"
+    {
+        "#format"   "{1:N},{2:d}"
+        "chi"       "[警告] Tank 即将到来！{1} 即将变身为 Tank ({2}秒)..."
+        "zho"       "[警告] Tank 即將到來！{1} 即將變身為 Tank ({2}秒)..."
+        "en"        "[Tank Incoming] {1} is becoming Tank ({2}s)..."
+    }
+    "Tank_WarnNowChat"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{team}[警告] Tank 来袭！{default} {olive}{1}{default} 即将驾驶 {team}Tank{default} 登场，全员注意迎战！"
+        "zho"       "{team}[警告] Tank 來襲！{default} {olive}{1}{default} 即將駕駛 {team}Tank{default} 登場，全員注意迎戰！"
+        "en"        "{team}[Tank Incoming]{default} {olive}{1}{default} is taking over the {team}Tank{default}!"
+    }
+    "Tank_WarnNowCenter"
+    {
+        "#format"   "{1:N}"
+        "chi"       "[警告] Tank 来袭！{1} 即将成为 Tank！"
+        "zho"       "[警告] Tank 來襲！{1} 即將成為 Tank！"
+        "en"        "[Tank Incoming] {1} is becoming the Tank!"
+    }
+    "Tank_WarnNowHint"
+    {
+        "#format"   "{1:N}"
+        "chi"       "[警告] Tank 即将到来！{1} 即将变身为 Tank！"
+        "zho"       "[警告] Tank 即將到來！{1} 即將變身為 Tank！"
+        "en"        "[Tank Incoming] {1} is becoming the Tank!"
+    }
+    "Tank_WarnGenericChat"
+    {
+        "chi"       "{team}[警告] Tank 来袭！{default} 前方检测到 {team}Tank{default} 正在接近，全员做好战斗准备！"
+        "zho"       "{team}[警告] Tank 來襲！{default} 前方偵測到 {team}Tank{default} 正在接近，全員做好戰鬥準備！"
+        "en"        "{team}[Tank Incoming]{default} A {team}Tank{default} is approaching! Prepare to fight!"
+    }
+    "Tank_WarnGenericCenter"
+    {
+        "chi"       "[警告] Tank 来袭！全员做好战斗准备！"
+        "zho"       "[警告] Tank 來襲！全員做好戰鬥準備！"
+        "en"        "[Tank Incoming] Get ready to fight!"
+    }
+    "Tank_WarnGenericHint"
+    {
+        "chi"       "[警告] 前方出现 Tank，注意走位与集火！"
+        "zho"       "[警告] 前方出現 Tank，注意走位與集火！"
+        "en"        "[Tank Incoming] Watch your positioning and focus fire!"
+    }
+    "Tank_Disabled"
+    {
+        "chi"       "接管坦克功能当前已关闭。"
+        "zho"       "接管坦克功能目前已關閉。"
+        "en"        "Tank takeover is currently disabled."
+    }
+    "Tank_PassDisabled"
+    {
+        "chi"       "当前未开启坦克转交功能。"
+        "zho"       "目前未開啟坦克轉交功能。"
+        "en"        "Tank transfer is currently disabled."
+    }
+    "Tank_OfferUnavailable"
+    {
+        "chi"       "这只坦克已无法接管。"
+        "zho"       "這隻坦克已無法接管。"
+        "en"        "This Tank is no longer available."
+    }
+    "Tank_NoActiveTank"
+    {
+        "chi"       "当前没有可操作的坦克（控制坦克时可输入 !mpasstank 转交队友或交给 AI）。"
+        "zho"       "目前沒有可操作的坦克（控制坦克時可輸入 !mpasstank 轉交隊友或交給 AI）。"
+        "en"        "No active Tank right now (use !mpasstank while controlling a Tank)."
+    }
+    "Tank_NotControlling"
+    {
+        "chi"       "只有正在控制 Tank 的玩家才能使用 !mpasstank。"
+        "zho"       "只有正在控制 Tank 的玩家才能使用 !mpasstank。"
+        "en"        "Only the player controlling the Tank can use !mpasstank."
+    }
+    "Tank_Menu_AutoTitle"
+    {
+        "#format"   "{1:d}"
+        "chi"       "你已成为 Tank！请选择转交方式（{1}秒无操作自动关闭）："
+        "zho"       "你已成為 Tank！請選擇轉交方式（{1}秒無操作自動關閉）："
+        "en"        "You are the Tank! Transfer options (closes in {1}s):"
+    }
+    "Tank_Menu_Title"
+    {
+        "chi"       "Tank 控制权转交（!mpasstank）："
+        "zho"       "Tank 控制權轉交（!mpasstank）："
+        "en"        "Tank Transfer (!mpasstank):"
+    }
+    "Tank_Menu_PickPlayer"
+    {
+        "chi"       "指定玩家 — 选择一名队友转交"
+        "zho"       "指定玩家 — 選擇一名隊友轉交"
+        "en"        "Pick Player — Choose a teammate"
+    }
+    "Tank_Menu_RandomPlayer"
+    {
+        "chi"       "随机玩家 — 随机转交给一名队友"
+        "zho"       "隨機玩家 — 隨機轉交給一名隊友"
+        "en"        "Random Player — Pass to a random teammate"
+    }
+    "Tank_Menu_HandAI"
+    {
+        "chi"       "交给 AI — 交还给 AI 并返回幸存者"
+        "zho"       "交給 AI — 交還給 AI 並返回倖存者"
+        "en"        "Hand to AI — Give Tank to AI and return"
+    }
+    "Tank_Menu_Keep"
+    {
+        "chi"       "继续驾驶 — 关闭菜单"
+        "zho"       "繼續駕駛 — 關閉選單"
+        "en"        "Keep Playing — Close menu"
+    }
+    "Tank_PassLowHp"
+    {
+        "chi"       "当前 Tank 血量过低，无法转交给队友（可输入 !mpasstank 选择交给 AI）。"
+        "zho"       "目前 Tank 血量過低，無法轉交給隊友（可輸入 !mpasstank 選擇交給 AI）。"
+        "en"        "Tank HP is too low to pass (use !mpasstank to hand to AI)."
+    }
+    "Tank_PassSafeRoom"
+    {
+        "chi"       "队伍已接近终点安全屋，无法转交给队友（可输入 !mpasstank 选择交给 AI）。"
+        "zho"       "隊伍已接近終點安全屋，無法轉交給隊友（可輸入 !mpasstank 選擇交給 AI）。"
+        "en"        "Too close to the saferoom to pass Tank (use !mpasstank to hand to AI)."
+    }
+    "Tank_Menu_PickTitle"
+    {
+        "chi"       "选择要转交坦克的队友："
+        "zho"       "選擇要轉交坦克的隊友："
+        "en"        "Choose a teammate to receive the Tank:"
+    }
+    "Tank_PassNoTarget"
+    {
+        "chi"       "当前没有其他可转交的队友（可输入 !mpasstank 选择交给 AI）。"
+        "zho"       "目前沒有其他可轉交的隊友（可輸入 !mpasstank 選擇交給 AI）。"
+        "en"        "No eligible teammates to pass the Tank to (use !mpasstank to hand to AI)."
+    }
+    "Tank_PassTargetInvalid"
+    {
+        "chi"       "当前无法转交给该玩家，请重新选择或输入 !mpasstank 选择交给 AI。"
+        "zho"       "目前無法轉交給該玩家，請重新選擇或輸入 !mpasstank 選擇交給 AI。"
+        "en"        "Cannot pass Tank to that player right now; pick another or hand to AI."
+    }
+    "Tank_FrustLostAll"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{olive}{1}{default} 长时间未攻击到生还者，坦克控制权已自动交还给 {team}AI{default}！"
+        "zho"       "{olive}{1}{default} 長時間未攻擊到生還者，坦克控制權已自動交還給 {team}AI{default}！"
+        "en"        "{olive}{1}{default} lost Tank control from inactivity — handed back to {team}AI{default}!"
+    }
+    "Tank_FrustLostHint"
+    {
+        "chi"       "你长时间未攻击生还者，坦克已自动交还给 AI，你已回归幸存者！"
+        "zho"       "你長時間未攻擊生還者，坦克已自動交還給 AI，你已回歸倖存者！"
+        "en"        "Lost Tank control from inactivity; returned to Survivor."
+    }
+    "Tank_HandedToAIAll"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{olive}{1}{default} 已将坦克交还给 {team}AI{default}！"
+        "zho"       "{olive}{1}{default} 已將坦克交還給 {team}AI{default}！"
+        "en"        "{olive}{1}{default} handed the Tank back to {team}AI{default}!"
+    }
+    "Tank_PassedAll"
+    {
+        "#format"   "{1:N},{2:N}"
+        "chi"       "{olive}{1}{default} 将 {team}Tank{default} 控制权转交给了 {olive}{2}{default}！"
+        "zho"       "{olive}{1}{default} 將 {team}Tank{default} 控制權轉交給了 {olive}{2}{default}！"
+        "en"        "{olive}{1}{default} passed the {team}Tank{default} to {olive}{2}{default}!"
+    }
+    "Tank_ReceivedPassHint"
+    {
+        "chi"       "你接过了转交的 Tank！输入 !mpasstank 可转交队友或交给 AI"
+        "zho"       "你接過了轉交的 Tank！輸入 !mpasstank 可轉交隊友或交給 AI"
+        "en"        "You received the Tank! Type !mpasstank to pass or hand to AI"
+    }
+    "Tank_AssignedHint"
+    {
+        "chi"       "你已被选中控制 Tank！输入 !mpasstank 可转交队友或交给 AI"
+        "zho"       "你已被選中控制 Tank！輸入 !mpasstank 可轉交隊友或交給 AI"
+        "en"        "You were chosen to play Tank! Type !mpasstank to pass or hand to AI"
+    }
+    "Tank_OfferMenu_Title"
+    {
+        "chi"       "场上出现了一只 Tank，是否申请接管？"
+        "zho"       "場上出現了一隻 Tank，是否申請接管？"
+        "en"        "A Tank has spawned! Take control?"
+    }
+    "Tank_OfferMenu_Yes"
+    {
+        "chi"       "[接管] 申请接管坦克！"
+        "zho"       "[接管] 申請接管坦克！"
+        "en"        "[Take Over] Play as Tank!"
+    }
+    "Tank_OfferMenu_No"
+    {
+        "chi"       "不了，我专心当幸存者"
+        "zho"       "不了，我專心當倖存者"
+        "en"        "No thanks, stay Survivor"
+    }
+    "Blame_Disabled"
+    {
+        "chi"       "甩锅功能当前已关闭。"
+        "zho"       "甩鍋功能目前已關閉。"
+        "en"        "Blame module is currently disabled."
+    }
+    "Blame_Cooldown"
+    {
+        "#format"   "{1:d}"
+        "chi"       "甩锅太快啦，请 {1} 秒后再试！"
+        "zho"       "甩鍋太快啦，請 {1} 秒後再試！"
+        "en"        "Blame is on cooldown ({1}s remaining)."
+    }
+    "Blame_TossSelf"
+    {
+        "#format"   "{1:N},{2:d}"
+        "chi"       "{green}[甩锅大会]{default} {olive}{1}{default} 主动把黑锅背在了自己身上！（当前锅值: {team}{2}{default}）"
+        "zho"       "{green}[甩鍋大會]{default} {olive}{1}{default} 主動把黑鍋背在了自己身上！（目前鍋值: {team}{2}{default}）"
+        "en"        "{green}[Blame]{default} {olive}{1}{default} took the blame on themselves! (Score: {team}{2}{default})"
+    }
+    "Blame_TossOther"
+    {
+        "#format"   "{1:N},{2:N},{3:N},{4:d}"
+        "chi"       "{green}[甩锅大会]{default} {olive}{1}{default} 把一口大黑锅扣在了 {olive}{2}{default} 头上！（{3} 当前锅值: {team}{4}{default}）"
+        "zho"       "{green}[甩鍋大會]{default} {olive}{1}{default} 把一口大黑鍋扣在了 {olive}{2}{default} 頭上！（{3} 目前鍋值: {team}{4}{default}）"
+        "en"        "{green}[Blame]{default} {olive}{1}{default} blamed {olive}{2}{default}! ({3}'s score: {team}{4}{default})"
+    }
+    "Blame_NoActivity"
+    {
+        "chi"       "本局大家表现都还很稳健，暂时没人需要背锅！"
+        "zho"       "本局大家表現都還很穩健，暫時沒人需要背鍋！"
+        "en"        "Everyone is playing cleanly so far — no blame recorded yet!"
+    }
+    "Blame_ConsoleHint"
+    {
+        "chi"       "详细锅值表已输出至控制台（输入 {green}!mblame 玩家名{default} 或 {green}!mmenu{default} 可向队友甩锅）。"
+        "zho"       "詳細鍋值表已輸出至主控台（輸入 {green}!mblame 玩家名{default} 或 {green}!mmenu{default} 可向隊友甩鍋）。"
+        "en"        "Full blame table printed to console (use {green}!mblame <name>{default} or {green}!mmenu{default} to blame)."
+    }
+    "Blame_Title_Wipe"
+    {
+        "chi"       "团灭甩锅大会：本局回顾"
+        "zho"       "團滅甩鍋大會：本局回顧"
+        "en"        "Wipe Blame Ceremony: Round Recap"
+    }
+    "Blame_Title_Current"
+    {
+        "chi"       "当前本局甩锅大会榜单"
+        "zho"       "目前本局甩鍋大會榜單"
+        "en"        "Current Round Blame Board"
+    }
+    "Blame_Title_Table"
+    {
+        "chi"       "本局甩锅大会详细锅值表"
+        "zho"       "本局甩鍋大會詳細鍋值表"
+        "en"        "Round Blame Score Table"
+    }
+    "Blame_Award_Top"
+    {
+        "#format"   "{1:s},{2:d},{3:s}"
+        "chi"       " * {team}头号背锅侠{default}: {olive}{1}{default} (锅值 {team}{2}{default} | {3})"
+        "zho"       " * {team}頭號背鍋俠{default}: {olive}{1}{default} (鍋值 {team}{2}{default} | {3})"
+        "en"        " * {team}Top Scapegoat{default}: {olive}{1}{default} (Score {team}{2}{default} | {3})"
+    }
+    "Blame_Award_Traitor"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}团灭推进器(内鬼){default}: {olive}{1}{default} (反水造成 {team}{2}{default} 伤 / 击倒 {3} 人)"
+        "zho"       " * {green}團滅推進器(內鬼){default}: {olive}{1}{default} (反水造成 {team}{2}{default} 傷 / 擊倒 {3} 人)"
+        "en"        " * {green}MVP Traitor{default}: {olive}{1}{default} ({team}{2}{default} SI dmg / {3} incaps)"
+    }
+    "Blame_Award_FFWithTK"
+    {
+        "chi"       "，含误杀！"
+        "zho"       "，含誤殺！"
+        "en"        " incl. TK!"
+    }
+    "Blame_Award_FF"
+    {
+        "#format"   "{1:s},{2:d},{3:s}"
+        "chi"       " * {green}友军刺客{default}: {olive}{1}{default} (本局黑枪 {team}{2}{default} 伤{3})"
+        "zho"       " * {green}友軍刺客{default}: {olive}{1}{default} (本局黑槍 {team}{2}{default} 傷{3})"
+        "en"        " * {green}Friendly Fire King{default}: {olive}{1}{default} ({team}{2}{default} FF dmg{3})"
+    }
+    "Blame_Award_Trouble"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}天选惹事精{default}: {olive}{1}{default} (惊扰女巫 {team}{2}{default} 次 / 警报车 {team}{3}{default} 次)"
+        "zho"       " * {green}天選惹事精{default}: {olive}{1}{default} (驚擾女巫 {team}{2}{default} 次 / 警報車 {team}{3}{default} 次)"
+        "en"        " * {green}Troublemaker{default}: {olive}{1}{default} (Witches {team}{2}{default} / Car Alarms {team}{3}{default})"
+    }
+    "Blame_Award_Saint"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}孤勇大善人{default}: {olive}{1}{default} (扶人 {2} 次 / 帮打包 {3} 次，这局真不怪 Ta！)"
+        "zho"       " * {green}孤勇大善人{default}: {olive}{1}{default} (扶人 {2} 次 / 幫打包 {3} 次，這局真不怪 Ta！)"
+        "en"        " * {green}Team Saint{default}: {olive}{1}{default} ({2} revives / {3} heals — not their fault!)"
+    }
+    "Blame_Short_Top"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {team}头号背锅侠{default}: {olive}{1}{default} (锅值 {team}{2}{default})"
+        "zho"       " * {team}頭號背鍋俠{default}: {olive}{1}{default} (鍋值 {team}{2}{default})"
+        "en"        " * {team}Top Scapegoat{default}: {olive}{1}{default} (Score {team}{2}{default})"
+    }
+    "Blame_Short_Traitor"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}团灭内鬼{default}: {olive}{1}{default} (反水{2}伤/{3}击倒)"
+        "zho"       " * {green}團滅內鬼{default}: {olive}{1}{default} (反水{2}傷/{3}擊倒)"
+        "en"        " * {green}Top Traitor{default}: {olive}{1}{default} ({2} SI dmg / {3} incaps)"
+    }
+    "Blame_Short_FF"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}友军刺客{default}: {olive}{1}{default} (黑枪{2}伤)"
+        "zho"       " * {green}友軍刺客{default}: {olive}{1}{default} (黑槍{2}傷)"
+        "en"        " * {green}Friendly Fire{default}: {olive}{1}{default} ({2} FF dmg)"
+    }
+    "Blame_Short_Trouble"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}惹事精{default}: {olive}{1}{default} (女巫{2}/警报{3})"
+        "zho"       " * {green}惹事精{default}: {olive}{1}{default} (女巫{2}/警報{3})"
+        "en"        " * {green}Troublemaker{default}: {olive}{1}{default} (Witch {2} / Alarm {3})"
+    }
+    "Blame_Short_Saint"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}孤勇大善人{default}: {olive}{1}{default} (扶{2}/打包{3})"
+        "zho"       " * {green}孤勇大善人{default}: {olive}{1}{default} (扶{2}/打包{3})"
+        "en"        " * {green}Team Saint{default}: {olive}{1}{default} (Rev {2} / Heal {3})"
+    }
+    "Blame_SelfScore"
+    {
+        "#format"   "{1:d},{2:d},{3:d},{4:d},{5:d}"
+        "chi"       " * 你的锅值: {team}{1}{default} (倒{2} 死{3} 黑枪{4} 扶{5})"
+        "zho"       " * 你的鍋值: {team}{1}{default} (倒{2} 死{3} 黑槍{4} 扶{5})"
+        "en"        " * Your Score: {team}{1}{default} (Incap {2} / Dead {3} / FF {4} / Rev {5})"
+    }
+    "Blame_Console_Header"
+    {
+        "chi"       "玩家名                  | 状态   | 锅值 | 倒地 | 阵亡 | 黑枪 | 惹事 | 内鬼伤 | 扶/包"
+        "zho"       "玩家名                  | 狀態   | 鍋值 | 倒地 | 陣亡 | 黑槍 | 惹事 | 內鬼傷 | 扶/包"
+        "en"        "Player                  | Status | Score| Incap| Dead |   FF | Trbl | SI Dmg | Rev/Heal"
+    }
+    "Blame_HL_Incap"
+    {
+        "#format"   "{1:d}"
+        "chi"       "倒地{1}次"
+        "zho"       "倒地{1}次"
+        "en"        "{1} incaps"
+    }
+    "Blame_HL_Death"
+    {
+        "#format"   "{1:d}"
+        "chi"       "阵亡{1}次"
+        "zho"       "陣亡{1}次"
+        "en"        "{1} deaths"
+    }
+    "Blame_HL_FF"
+    {
+        "#format"   "{1:d}"
+        "chi"       "黑枪{1}伤"
+        "zho"       "黑槍{1}傷"
+        "en"        "{1} FF"
+    }
+    "Blame_HL_Witch"
+    {
+        "#format"   "{1:d}"
+        "chi"       "惊女巫{1}次"
+        "zho"       "驚女巫{1}次"
+        "en"        "{1} Witch"
+    }
+    "Blame_HL_Alarm"
+    {
+        "#format"   "{1:d}"
+        "chi"       "警报车{1}次"
+        "zho"       "警報車{1}次"
+        "en"        "{1} alarm"
+    }
+    "Blame_HL_Mutiny"
+    {
+        "#format"   "{1:d}"
+        "chi"       "内鬼{1}伤"
+        "zho"       "內鬼{1}傷"
+        "en"        "{1} SI dmg"
+    }
+    "Blame_HL_None"
+    {
+        "chi"       "凭缘分背锅"
+        "zho"       "憑緣分背鍋"
+        "en"        "Pure luck"
+    }
+    "Ann_Title_Chapter"
+    {
+        "chi"       "本关累计反水娱乐战报"
+        "zho"       "本關累計反水娛樂戰報"
+        "en"        "Chapter Mutiny Recap"
+    }
+    "Ann_Title_Finale"
+    {
+        "chi"       "救援成功！本战役反水娱乐结算"
+        "zho"       "救援成功！本戰役反水娛樂結算"
+        "en"        "Campaign Complete! Mutiny Awards"
+    }
+    "Ann_Title_Current"
+    {
+        "chi"       "当前战役反水娱乐战绩"
+        "zho"       "目前戰役反水娛樂戰績"
+        "en"        "Current Campaign Mutiny Stats"
+    }
+    "Ann_Title_CurrentTable"
+    {
+        "chi"       "当前战役反水娱乐统计"
+        "zho"       "目前戰役反水娛樂統計"
+        "en"        "Campaign Mutiny Statistics"
+    }
+    "Ann_NoActivity"
+    {
+        "chi"       "本战役还没有产生反水记录，输入 {green}!mutiny{default} 开始体验吧！"
+        "zho"       "本戰役還沒有產生反水紀錄，輸入 {green}!mutiny{default} 開始體驗吧！"
+        "en"        "No mutiny records yet this campaign — type {green}!mutiny{default} to start!"
+    }
+    "Ann_ConsoleHint"
+    {
+        "chi"       "详细战绩已输出至控制台（按 ~ 查看）。"
+        "zho"       "詳細戰績已輸出至主控台（按 ~ 查看）。"
+        "en"        "Detailed stats printed to console (press ~)."
+    }
+    "Ann_PreWarn_DelayCenter"
+    {
+        "#format"   "{1:N},{2:d},{3:s}"
+        "chi"       "[警告] 叛变预警！{1} 将在 {2} 秒后成为 {3}！"
+        "zho"       "[警告] 叛變預警！{1} 將在 {2} 秒後成為 {3}！"
+        "en"        "[Warning] {1} will become {3} in {2}s!"
+    }
+    "Ann_PreWarn_DelayHint"
+    {
+        "#format"   "{1:N},{2:s},{3:d}"
+        "chi"       "[警告] 叛变预警！{1} 即将变身为 {2} ({3}秒)..."
+        "zho"       "[警告] 叛變預警！{1} 即將變身為 {2} ({3}秒)..."
+        "en"        "[Warning] {1} is turning into {2} ({3}s)..."
+    }
+    "Ann_PreWarn_NowChat"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "{team}[警告] 叛变预警！{default} {olive}{1}{default} 即将成为 {team}{2}{default}，全员注意背后！"
+        "zho"       "{team}[警告] 叛變預警！{default} {olive}{1}{default} 即將成為 {team}{2}{default}，全員注意背後！"
+        "en"        "{team}[Warning]{default} {olive}{1}{default} is about to become {team}{2}{default}!"
+    }
+    "Ann_PreWarn_NowCenter"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 叛变预警！{1} 即将成为 {2}！"
+        "zho"       "[警告] 叛變預警！{1} 即將成為 {2}！"
+        "en"        "[Warning] {1} is becoming {2}!"
+    }
+    "Ann_PreWarn_NowHint"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 叛变预警！{1} 即将变身为 {2}！"
+        "zho"       "[警告] 叛變預警！{1} 即將變身為 {2}！"
+        "en"        "[Warning] {1} is turning into {2}!"
+    }
+    "Ann_Start_VolCenter"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 叛变反水！{1} 已成为 {2}！"
+        "zho"       "[警告] 叛變反水！{1} 已成為 {2}！"
+        "en"        "[Mutiny] {1} is now a {2}!"
+    }
+    "Ann_Start_VolHint"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 叛变反水！{1} 已变身为 {2}，注意防范！"
+        "zho"       "[警告] 叛變反水！{1} 已變身為 {2}，注意防範！"
+        "en"        "[Mutiny] {1} turned into a {2}! Watch out!"
+    }
+    "Ann_Start_TankCenter"
+    {
+        "#format"   "{1:N}"
+        "chi"       "[警告] Tank 来袭！{1} 已接管 Tank！"
+        "zho"       "[警告] Tank 來襲！{1} 已接管 Tank！"
+        "en"        "[Tank] {1} took over the Tank!"
+    }
+    "Ann_Start_TankHint"
+    {
+        "#format"   "{1:N}"
+        "chi"       "[警告] Tank 来袭！{1} 已接管 Tank，注意迎战！"
+        "zho"       "[警告] Tank 來襲！{1} 已接管 Tank，注意迎戰！"
+        "en"        "[Tank] {1} controls the Tank! Get ready!"
+    }
+    "Ann_Start_RevTKCenter"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 复仇反水！{1} 已成为 {2}！"
+        "zho"       "[警告] 復仇反水！{1} 已成為 {2}！"
+        "en"        "[Revenge] {1} is now a {2}!"
+    }
+    "Ann_Start_RevTKHint"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 复仇反水！{1} 已变身为 {2}，注意防范！"
+        "zho"       "[警告] 復仇反水！{1} 已變身為 {2}，注意防範！"
+        "en"        "[Revenge] {1} turned into a {2}! Watch out!"
+    }
+    "Ann_Start_RevAnyCenter"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 阵亡客串！{1} 已成为 {2}！"
+        "zho"       "[警告] 陣亡客串！{1} 已成為 {2}！"
+        "en"        "[Infected] {1} joined as {2}!"
+    }
+    "Ann_Start_RevAnyHint"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 阵亡客串！{1} 已变身为 {2}，注意防范！"
+        "zho"       "[警告] 陣亡客串！{1} 已變身為 {2}，注意防範！"
+        "en"        "[Infected] {1} joined as {2}! Watch out!"
+    }
+    "Ann_Start_FFCenter"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 反击反水！{1} 已成为 {2}！"
+        "zho"       "[警告] 反擊反水！{1} 已成為 {2}！"
+        "en"        "[Mutiny] {1} is now a {2}!"
+    }
+    "Ann_Start_FFHint"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "[警告] 反击反水！{1} 已变身为 {2}，注意防范！"
+        "zho"       "[警告] 反擊反水！{1} 已變身為 {2}，注意防範！"
+        "en"        "[Mutiny] {1} turned into a {2}! Watch out!"
+    }
+    "Ann_Start_DefaultChat"
+    {
+        "#format"   "{1:N},{2:s}"
+        "chi"       "{olive}{1}{default} 已临时加入感染者阵营 ({team}{2}{default})！"
+        "zho"       "{olive}{1}{default} 已臨時加入感染者陣營 ({team}{2}{default})！"
+        "en"        "{olive}{1}{default} joined the Infected team as {team}{2}{default}!"
+    }
+    "Ann_Easter_InstaDeath"
+    {
+        "#format"   "{1:N},{2:.1f},{3:N}"
+        "chi"       "[瞬间阵亡] {olive}{1}{default} 刚变身特感仅存活 {team}{2} 秒{default}就被 {olive}{3}{default} 击杀！"
+        "zho"       "[瞬間陣亡] {olive}{1}{default} 剛變身特感僅存活 {team}{2} 秒{default}就被 {olive}{3}{default} 擊殺！"
+        "en"        "[Instant KO] {olive}{1}{default} survived only {team}{2}s{default} before being killed by {olive}{3}{default}!"
+    }
+    "Ann_Easter_RevengeHit"
+    {
+        "#format"   "{1:N},{2:N}"
+        "chi"       "{green}[复仇成功]{default} {olive}{1}{default} 精准控住了此前误杀自己的 {olive}{2}{default}！"
+        "zho"       "{green}[復仇成功]{default} {olive}{1}{default} 精準控住了先前誤殺自己的 {olive}{2}{default}！"
+        "en"        "{green}[Revenge]{default} {olive}{1}{default} pinned {olive}{2}{default} for payback!"
+    }
+    "Ann_Easter_Pin"
+    {
+        "#format"   "{1:N},{2:N}"
+        "chi"       "[控人提示] {olive}{1}{default} 控住了 {olive}{2}{default}，大家快去支援！"
+        "zho"       "[控人提示] {olive}{1}{default} 控住了 {olive}{2}{default}，大家快去支援！"
+        "en"        "[Pinned] {olive}{1}{default} pinned {olive}{2}{default}! Help them out!"
+    }
+    "Ann_Award_Traitor"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}头号大叛徒{default}: {olive}{1}{default} (累计反水 {team}{2} 次{default})"
+        "zho"       " * {green}頭號大叛徒{default}: {olive}{1}{default} (累計反水 {team}{2} 次{default})"
+        "en"        " * {green}Top Traitor{default}: {olive}{1}{default} ({team}{2}{default} mutinies)"
+    }
+    "Ann_Award_Dmg"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}最佳特感输出{default}: {olive}{1}{default} (特感输出 {team}{2} 伤害{default}, 控人 {3} 次)"
+        "zho"       " * {green}最佳特感輸出{default}: {olive}{1}{default} (特感輸出 {team}{2} 傷害{default}, 控人 {3} 次)"
+        "en"        " * {green}Top SI Damage{default}: {olive}{1}{default} ({team}{2}{default} dmg, {3} pins)"
+    }
+    "Ann_Award_Pins"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}控人大师{default}: {olive}{1}{default} (精准控住队友 {team}{2} 次{default})"
+        "zho"       " * {green}控人大師{default}: {olive}{1}{default} (精準控住隊友 {team}{2} 次{default})"
+        "en"        " * {green}Pin Master{default}: {olive}{1}{default} ({team}{2}{default} pins)"
+    }
+    "Ann_Award_Hero"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}反内鬼英雄{default}: {olive}{1}{default} (击杀人类特感 {team}{2} 次{default})"
+        "zho"       " * {green}反內鬼英雄{default}: {olive}{1}{default} (擊殺人類特感 {team}{2} 次{default})"
+        "en"        " * {green}Traitor Hunter{default}: {olive}{1}{default} ({team}{2}{default} human SI kills)"
+    }
+    "Ann_Award_Tank"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}坦克老司机{default}: {olive}{1}{default} (驾驶 Tank {team}{2} 次{default})"
+        "zho"       " * {green}坦克老司機{default}: {olive}{1}{default} (駕駛 Tank {team}{2} 次{default})"
+        "en"        " * {green}Tank Driver{default}: {olive}{1}{default} ({team}{2}{default} Tanks)"
+    }
+    "Ann_Award_InstaDeath"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}落地成盒王{default}: {olive}{1}{default} (瞬间被秒 {team}{2} 次{default})"
+        "zho"       " * {green}落地成盒王{default}: {olive}{1}{default} (瞬間被秒 {team}{2} 次{default})"
+        "en"        " * {green}Fastest KO{default}: {olive}{1}{default} ({team}{2}{default} instant deaths)"
+    }
+    "Ann_Award_Witch"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}秒妹高手{default}: {olive}{1}{default} (无伤击杀 Witch {team}{2} 次{default})"
+        "zho"       " * {green}秒妹高手{default}: {olive}{1}{default} (無傷擊殺 Witch {team}{2} 次{default})"
+        "en"        " * {green}Witch Crowner{default}: {olive}{1}{default} ({team}{2}{default} clean Witch kills)"
+    }
+    "Ann_Short_Traitor"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}头号大叛徒{default}: {olive}{1}{default} ({2}次反水)"
+        "zho"       " * {green}頭號大叛徒{default}: {olive}{1}{default} ({2}次反水)"
+        "en"        " * {green}Top Traitor{default}: {olive}{1}{default} ({2} mutinies)"
+    }
+    "Ann_Short_Dmg"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}最佳特感输出{default}: {olive}{1}{default} ({2}伤害 / {3}次控人)"
+        "zho"       " * {green}最佳特感輸出{default}: {olive}{1}{default} ({2}傷害 / {3}次控人)"
+        "en"        " * {green}Top SI Damage{default}: {olive}{1}{default} ({2} dmg / {3} pins)"
+    }
+    "Ann_Short_Hero"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}反内鬼英雄{default}: {olive}{1}{default} (击杀{2}次人类特感)"
+        "zho"       " * {green}反內鬼英雄{default}: {olive}{1}{default} (擊殺{2}次人類特感)"
+        "en"        " * {green}Traitor Hunter{default}: {olive}{1}{default} ({2} kills)"
+    }
+    "Ann_Short_Tank"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}坦克老司机{default}: {olive}{1}{default} (驾驶 Tank {2}次)"
+        "zho"       " * {green}坦克老司機{default}: {olive}{1}{default} (駕駛 Tank {2}次)"
+        "en"        " * {green}Tank Driver{default}: {olive}{1}{default} ({2} Tanks)"
+    }
+    "Ann_Short_InstaDeath"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}落地成盒王{default}: {olive}{1}{default} ({2}次被秒)"
+        "zho"       " * {green}落地成盒王{default}: {olive}{1}{default} ({2}次被秒)"
+        "en"        " * {green}Fastest KO{default}: {olive}{1}{default} ({2} instant KOs)"
+    }
+    "Ann_Short_OOB"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}命大天选者{default}: {olive}{1}{default} ({2}次撞飞出界获救)"
+        "zho"       " * {green}命大天選者{default}: {olive}{1}{default} ({2}次撞飛出界獲救)"
+        "en"        " * {green}Lucky Survivor{default}: {olive}{1}{default} ({2} OOB saves)"
+    }
+    "Ann_Short_Witch"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}秒妹高手{default}: {olive}{1}{default} (无伤击杀 Witch {2}次)"
+        "zho"       " * {green}秒妹高手{default}: {olive}{1}{default} (無傷擊殺 Witch {2}次)"
+        "en"        " * {green}Witch Crowner{default}: {olive}{1}{default} ({2} clean Witches)"
+    }
+    "Ann_SelfStats"
+    {
+        "#format"   "{1:d},{2:d},{3:d},{4:d}"
+        "chi"       " * 你的战绩: 反水 {team}{1}{default} 次 | 特感伤 {team}{2}{default} | 控人 {team}{3}{default} | 杀内鬼 {team}{4}{default}"
+        "zho"       " * 你的戰績: 反水 {team}{1}{default} 次 | 特感傷 {team}{2}{default} | 控人 {team}{3}{default} | 殺內鬼 {team}{4}{default}"
+        "en"        " * Your Stats: Mutiny {team}{1}{default} | SI Dmg {team}{2}{default} | Pins {team}{3}{default} | Kills {team}{4}{default}"
+    }
+    "Ann_Console_Header"
+    {
+        "chi"       "玩家名                  | 状态   | 反水 | 坦克 | 特感伤 | 控人 | 秒躺 | 杀内鬼 | 秒妹"
+        "zho"       "玩家名                  | 狀態   | 反水 | 坦克 | 特感傷 | 控人 | 秒躺 | 殺內鬼 | 秒妹"
+        "en"        "Player                  | Status | Turn | Tank | SI Dmg | Pins | KO   | Kills  | Witch"
+    }
+    "FF_Title_Chapter"
+    {
+        "chi"       "本关黑枪战报"
+        "zho"       "本關黑槍戰報"
+        "en"        "Chapter Friendly Fire Report"
+    }
+    "FF_Title_Campaign"
+    {
+        "chi"       "本战役累计黑枪战报"
+        "zho"       "本戰役累計黑槍戰報"
+        "en"        "Campaign Friendly Fire Report"
+    }
+    "FF_Title_Finale"
+    {
+        "chi"       "本战役黑枪总战报"
+        "zho"       "本戰役黑槍總戰報"
+        "en"        "Final Campaign Friendly Fire Report"
+    }
+    "FF_Title_Rank"
+    {
+        "chi"       "本战役黑枪战绩排行"
+        "zho"       "本戰役黑槍戰績排行"
+        "en"        "Campaign Friendly Fire Leaderboard"
+    }
+    "FF_Title_Table"
+    {
+        "chi"       "本战役黑枪战绩统计"
+        "zho"       "本戰役黑槍戰績統計"
+        "en"        "Campaign Friendly Fire Stats"
+    }
+    "FF_TeamKill"
+    {
+        "#format"   "{1:N},{2:N}"
+        "chi"       "{team}[误杀提示]{default} {olive}{1}{default} 误杀了队友 {olive}{2}{default}！"
+        "zho"       "{team}[誤殺提示]{default} {olive}{1}{default} 誤殺了隊友 {olive}{2}{default}！"
+        "en"        "{team}[Team Kill]{default} {olive}{1}{default} killed teammate {olive}{2}{default}!"
+    }
+    "FF_HitWithPart"
+    {
+        "#format"   "{1:N},{2:s},{3:N},{4:s},{5:d}"
+        "chi"       "{green}[黑枪播报]{default} {olive}{1}{default} 用 {green}[{2}]{default} 击中了 {olive}{3}{default} 的 {team}[{4}]{default}，造成 {team}{5}{default} 点伤害！"
+        "zho"       "{green}[黑槍播報]{default} {olive}{1}{default} 用 {green}[{2}]{default} 擊中了 {olive}{3}{default} 的 {team}[{4}]{default}，造成 {team}{5}{default} 點傷害！"
+        "en"        "{green}[FF]{default} {olive}{1}{default} hit {olive}{3}{default}'s {team}[{4}]{default} with {green}[{2}]{default} for {team}{5}{default} dmg!"
+    }
+    "FF_HitNoPart"
+    {
+        "#format"   "{1:N},{2:s},{3:N},{4:d}"
+        "chi"       "{green}[黑枪播报]{default} {olive}{1}{default} 用 {green}[{2}]{default} 误伤了 {olive}{3}{default}，造成 {team}{4}{default} 点伤害！"
+        "zho"       "{green}[黑槍播報]{default} {olive}{1}{default} 用 {green}[{2}]{default} 誤傷了 {olive}{3}{default}，造成 {team}{4}{default} 點傷害！"
+        "en"        "{green}[FF]{default} {olive}{1}{default} hit {olive}{3}{default} with {green}[{2}]{default} for {team}{4}{default} dmg!"
+    }
+    "FF_NoActivity"
+    {
+        "chi"       "本局大家都很友爱，还没有产生黑枪记录！"
+        "zho"       "本局大家都很友愛，還沒有產生黑槍紀錄！"
+        "en"        "No friendly fire recorded yet this campaign!"
+    }
+    "FF_ConsoleHint"
+    {
+        "chi"       "详细黑枪数据已输出至控制台（按 ~ 查看）。"
+        "zho"       "詳細黑槍數據已輸出至主控台（按 ~ 查看）。"
+        "en"        "Detailed friendly fire stats printed to console (press ~)."
+    }
+    "FF_Award_Shooter"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}头号黑枪王{default}: {olive}{1}{default} (打出友伤 {team}{2}{default} 点 / {3} 次)"
+        "zho"       " * {green}頭號黑槍王{default}: {olive}{1}{default} (打出友傷 {team}{2}{default} 點 / {3} 次)"
+        "en"        " * {green}Top FF Dealer{default}: {olive}{1}{default} ({team}{2}{default} dmg / {3} hits)"
+    }
+    "FF_Award_Victim"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}头号受害者{default}: {olive}{1}{default} (承受友伤 {team}{2}{default} 点 / 被黑 {3} 次)"
+        "zho"       " * {green}頭號受害者{default}: {olive}{1}{default} (承受友傷 {team}{2}{default} 點 / 被黑 {3} 次)"
+        "en"        " * {green}Top FF Victim{default}: {olive}{1}{default} ({team}{2}{default} dmg taken / {3} hits)"
+    }
+    "FF_Award_Headshot"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}队友爆头王{default}: {olive}{1}{default} (精准爆队友头 {team}{2}{default} 次)"
+        "zho"       " * {green}隊友爆頭王{default}: {olive}{1}{default} (精準爆隊友頭 {team}{2}{default} 次)"
+        "en"        " * {green}FF Headshot King{default}: {olive}{1}{default} ({team}{2}{default} headshots)"
+    }
+    "FF_Award_TK"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}团队误杀王{default}: {olive}{1}{default} (误杀队友 {team}{2}{default} 次)"
+        "zho"       " * {green}團隊誤殺王{default}: {olive}{1}{default} (誤殺隊友 {team}{2}{default} 次)"
+        "en"        " * {green}Team Killer{default}: {olive}{1}{default} ({team}{2}{default} team kills)"
+    }
+    "FF_Short_Shooter"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}头号黑枪王{default}: {olive}{1}{default} ({2}伤 / {3}次)"
+        "zho"       " * {green}頭號黑槍王{default}: {olive}{1}{default} ({2}傷 / {3}次)"
+        "en"        " * {green}Top FF Dealer{default}: {olive}{1}{default} ({2} dmg / {3} hits)"
+    }
+    "FF_Short_Victim"
+    {
+        "#format"   "{1:s},{2:d},{3:d}"
+        "chi"       " * {green}头号受害者{default}: {olive}{1}{default} (承受{2}伤 / {3}次)"
+        "zho"       " * {green}頭號受害者{default}: {olive}{1}{default} (承受{2}傷 / {3}次)"
+        "en"        " * {green}Top FF Victim{default}: {olive}{1}{default} ({2} taken / {3} hits)"
+    }
+    "FF_Short_Headshot"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}队友爆头王{default}: {olive}{1}{default} ({2}次爆头)"
+        "zho"       " * {green}隊友爆頭王{default}: {olive}{1}{default} ({2}次爆頭)"
+        "en"        " * {green}FF Headshots{default}: {olive}{1}{default} ({2} HS)"
+    }
+    "FF_Short_TK"
+    {
+        "#format"   "{1:s},{2:d}"
+        "chi"       " * {green}团队误杀王{default}: {olive}{1}{default} (误杀{2}次)"
+        "zho"       " * {green}團隊誤殺王{default}: {olive}{1}{default} (誤殺{2}次)"
+        "en"        " * {green}Team Kills{default}: {olive}{1}{default} ({2} TKs)"
+    }
+    "FF_SelfStats"
+    {
+        "#format"   "{1:d},{2:d},{3:d},{4:d}"
+        "chi"       " * 你的记录: 打出 {team}{1}{default} 伤({2}次/{3}爆头) | 承受 {team}{4}{default} 伤"
+        "zho"       " * 你的紀錄: 打出 {team}{1}{default} 傷({2}次/{3}爆頭) | 承受 {team}{4}{default} 傷"
+        "en"        " * Your FF: Dealt {team}{1}{default} ({2} hits/{3} HS) | Taken {team}{4}{default}"
+    }
+    "FF_Console_Header"
+    {
+        "chi"       "玩家名                  | 状态   | 打出黑枪 | 次数 | 爆头 | 挨黑枪 | 误杀"
+        "zho"       "玩家名                  | 狀態   | 打出黑槍 | 次數 | 爆頭 | 挨黑槍 | 誤殺"
+        "en"        "Player                  | Status | FF Dealt | Hits |   HS |  Taken |   TK"
+    }
+    "HG_Burn"
+    {
+        "chi"       "全身(灼烧)"
+        "zho"       "全身(灼燒)"
+        "en"        "Body (Fire)"
+    }
+    "HG_Blast"
+    {
+        "chi"       "全身(爆炸)"
+        "zho"       "全身(爆炸)"
+        "en"        "Body (Blast)"
+    }
+    "HG_Head"
+    {
+        "chi"       "头部"
+        "zho"       "頭部"
+        "en"        "Head"
+    }
+    "HG_Chest"
+    {
+        "chi"       "胸部"
+        "zho"       "胸部"
+        "en"        "Chest"
+    }
+    "HG_Stomach"
+    {
+        "chi"       "腹部"
+        "zho"       "腹部"
+        "en"        "Stomach"
+    }
+    "HG_LeftArm"
+    {
+        "chi"       "左臂"
+        "zho"       "左臂"
+        "en"        "Left Arm"
+    }
+    "HG_RightArm"
+    {
+        "chi"       "右臂"
+        "zho"       "右臂"
+        "en"        "Right Arm"
+    }
+    "HG_LeftLeg"
+    {
+        "chi"       "左腿"
+        "zho"       "左腿"
+        "en"        "Left Leg"
+    }
+    "HG_RightLeg"
+    {
+        "chi"       "右腿"
+        "zho"       "右腿"
+        "en"        "Right Leg"
+    }
+    "HG_Body"
+    {
+        "chi"       "身体"
+        "zho"       "身體"
+        "en"        "Body"
+    }
+    "Wep_Fire"
+    {
+        "chi"       "燃烧瓶/火焰"
+        "zho"       "燃燒瓶/火焰"
+        "en"        "Molotov / Fire"
+    }
+    "Wep_GrenadeLauncher"
+    {
+        "chi"       "榴弹发射器"
+        "zho"       "榴彈發射器"
+        "en"        "Grenade Launcher"
+    }
+    "Wep_Blast"
+    {
+        "chi"       "爆炸物"
+        "zho"       "爆炸物"
+        "en"        "Explosive"
+    }
+    "Wep_Katana"
+    {
+        "chi"       "武士刀"
+        "zho"       "武士刀"
+        "en"        "Katana"
+    }
+    "Wep_Fireaxe"
+    {
+        "chi"       "消防斧"
+        "zho"       "消防斧"
+        "en"        "Fire Axe"
+    }
+    "Wep_Machete"
+    {
+        "chi"       "砍刀"
+        "zho"       "砍刀"
+        "en"        "Machete"
+    }
+    "Wep_Crowbar"
+    {
+        "chi"       "撬棍"
+        "zho"       "撬棍"
+        "en"        "Crowbar"
+    }
+    "Wep_FryingPan"
+    {
+        "chi"       "平底锅"
+        "zho"       "平底鍋"
+        "en"        "Frying Pan"
+    }
+    "Wep_Guitar"
+    {
+        "chi"       "电吉他"
+        "zho"       "電吉他"
+        "en"        "Electric Guitar"
+    }
+    "Wep_BaseballBat"
+    {
+        "chi"       "棒球棍"
+        "zho"       "棒球棍"
+        "en"        "Baseball Bat"
+    }
+    "Wep_CricketBat"
+    {
+        "chi"       "板球拍"
+        "zho"       "板球拍"
+        "en"        "Cricket Bat"
+    }
+    "Wep_GolfClub"
+    {
+        "chi"       "高尔夫球杆"
+        "zho"       "高爾夫球桿"
+        "en"        "Golf Club"
+    }
+    "Wep_Tonfa"
+    {
+        "chi"       "警棍"
+        "zho"       "警棍"
+        "en"        "Nightstick"
+    }
+    "Wep_Knife"
+    {
+        "chi"       "小刀"
+        "zho"       "小刀"
+        "en"        "Knife"
+    }
+    "Wep_Shovel"
+    {
+        "chi"       "铁铲"
+        "zho"       "鐵鏟"
+        "en"        "Shovel"
+    }
+    "Wep_Pitchfork"
+    {
+        "chi"       "草叉"
+        "zho"       "草叉"
+        "en"        "Pitchfork"
+    }
+    "Wep_Melee"
+    {
+        "chi"       "近战武器"
+        "zho"       "近戰武器"
+        "en"        "Melee"
+    }
+    "Wep_AK47"
+    {
+        "chi"       "AK-47"
+        "zho"       "AK-47"
+        "en"        "AK-47"
+    }
+    "Wep_M16"
+    {
+        "chi"       "M16步枪"
+        "zho"       "M16步槍"
+        "en"        "M16"
+    }
+    "Wep_SCAR"
+    {
+        "chi"       "SCAR步枪"
+        "zho"       "SCAR步槍"
+        "en"        "Combat Rifle"
+    }
+    "Wep_SG552"
+    {
+        "chi"       "SG552步枪"
+        "zho"       "SG552步槍"
+        "en"        "SG 552"
+    }
+    "Wep_M60"
+    {
+        "chi"       "M60机枪"
+        "zho"       "M60機槍"
+        "en"        "M60"
+    }
+    "Wep_UZI"
+    {
+        "chi"       "UZI冲锋枪"
+        "zho"       "UZI衝鋒槍"
+        "en"        "Submachine Gun"
+    }
+    "Wep_Mac10"
+    {
+        "chi"       "消音冲锋枪"
+        "zho"       "消音衝鋒槍"
+        "en"        "Silenced SMG"
+    }
+    "Wep_MP5"
+    {
+        "chi"       "MP5冲锋枪"
+        "zho"       "MP5衝鋒槍"
+        "en"        "MP5"
+    }
+    "Wep_PumpShotgun"
+    {
+        "chi"       "木喷"
+        "zho"       "木噴"
+        "en"        "Pump Shotgun"
+    }
+    "Wep_ChromeShotgun"
+    {
+        "chi"       "铁喷"
+        "zho"       "鐵噴"
+        "en"        "Chrome Shotgun"
+    }
+    "Wep_AutoShotgun"
+    {
+        "chi"       "连喷M1014"
+        "zho"       "連噴M1014"
+        "en"        "Tactical Shotgun"
+    }
+    "Wep_SPAS12"
+    {
+        "chi"       "SPAS-12连喷"
+        "zho"       "SPAS-12連噴"
+        "en"        "Combat Shotgun"
+    }
+    "Wep_HuntingRifle"
+    {
+        "chi"       "木狙"
+        "zho"       "木狙"
+        "en"        "Hunting Rifle"
+    }
+    "Wep_MilitarySniper"
+    {
+        "chi"       "连狙G3SG1"
+        "zho"       "連狙G3SG1"
+        "en"        "Military Sniper"
+    }
+    "Wep_AWP"
+    {
+        "chi"       "AWP狙击枪"
+        "zho"       "AWP狙擊槍"
+        "en"        "AWP"
+    }
+    "Wep_Scout"
+    {
+        "chi"       "鸟狙Scout"
+        "zho"       "鳥狙Scout"
+        "en"        "Scout"
+    }
+    "Wep_Magnum"
+    {
+        "chi"       "马格南手枪"
+        "zho"       "馬格南手槍"
+        "en"        "Magnum"
+    }
+    "Wep_Pistol"
+    {
+        "chi"       "手枪"
+        "zho"       "手槍"
+        "en"        "Pistol"
+    }
+    "Wep_Chainsaw"
+    {
+        "chi"       "电锯"
+        "zho"       "電鋸"
+        "en"        "Chainsaw"
+    }
+    "Wep_Minigun"
+    {
+        "chi"       "固定机枪"
+        "zho"       "固定機槍"
+        "en"        "Minigun"
+    }
+    "Wep_Unknown"
+    {
+        "chi"       "未知武器"
+        "zho"       "未知武器"
+        "en"        "Unknown Weapon"
+    }
+    "Help_Cmd_Vote"
+    {
+        "chi"       "发起投票临时暂停或恢复本关反水功能"
+        "zho"       "發起投票臨時暫停或恢復本關反水功能"
+        "en"        "Start a vote to pause or resume mutiny this chapter"
+    }
+    "MainMenu_VotePause"
+    {
+        "chi"       "[投票] 投票本关暂停反水 (!mvotemutiny)"
+        "zho"       "[投票] 投票本關暫停反水 (!mvotemutiny)"
+        "en"        "[Vote] Pause Mutiny This Chapter (!mvotemutiny)"
+    }
+    "MainMenu_VoteResume"
+    {
+        "chi"       "[投票] 投票本关恢复反水 (!mvotemutiny)"
+        "zho"       "[投票] 投票本關恢復反水 (!mvotemutiny)"
+        "en"        "[Vote] Resume Mutiny This Chapter (!mvotemutiny)"
+    }
+    "Deny_VotePaused"
+    {
+        "chi"       "本关已通过玩家投票临时暂停反水功能，输入 !mvotemutiny 可投票恢复。"
+        "zho"       "本關已透過玩家投票臨時暫停反水功能，輸入 !mvotemutiny 可投票恢復。"
+        "en"        "Mutiny is paused for this chapter by player vote (type !mvotemutiny to resume)."
+    }
+    "Vote_Disabled"
+    {
+        "chi"       "玩家投票开关功能当前已关闭。"
+        "zho"       "玩家投票開關功能目前已關閉。"
+        "en"        "Player vote toggle is currently disabled."
+    }
+    "Vote_InProgress"
+    {
+        "chi"       "当前已有正在进行的投票，请稍后再试。"
+        "zho"       "目前已有正在進行的投票，請稍後再試。"
+        "en"        "Another vote is already in progress; please wait."
+    }
+    "Vote_Cooldown"
+    {
+        "#format"   "{1:d}"
+        "chi"       "投票冷却中，请等待 {1} 秒后再发起。"
+        "zho"       "投票冷卻中，請等待 {1} 秒後再發起。"
+        "en"        "Vote is on cooldown ({1}s remaining)."
+    }
+    "Vote_Menu_TitlePause"
+    {
+        "chi"       "是否临时暂停本关反水功能？"
+        "zho"       "是否臨時暫停本關反水功能？"
+        "en"        "Pause Left4Mutiny for this chapter?"
+    }
+    "Vote_Menu_TitleResume"
+    {
+        "chi"       "是否恢复本关反水功能？"
+        "zho"       "是否恢復本關反水功能？"
+        "en"        "Resume Left4Mutiny for this chapter?"
+    }
+    "Vote_Choice_Yes"
+    {
+        "chi"       "同意"
+        "zho"       "同意"
+        "en"        "Yes"
+    }
+    "Vote_Choice_No"
+    {
+        "chi"       "反对"
+        "zho"       "反對"
+        "en"        "No"
+    }
+    "Vote_StartedPause"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{olive}{1}{default} 发起了投票：临时暂停本关反水功能。"
+        "zho"       "{olive}{1}{default} 發起了投票：臨時暫停本關反水功能。"
+        "en"        "{olive}{1}{default} started a vote to pause Left4Mutiny for this chapter."
+    }
+    "Vote_StartedResume"
+    {
+        "#format"   "{1:N}"
+        "chi"       "{olive}{1}{default} 发起了投票：恢复本关反水功能。"
+        "zho"       "{olive}{1}{default} 發起了投票：恢復本關反水功能。"
+        "en"        "{olive}{1}{default} started a vote to resume Left4Mutiny for this chapter."
+    }
+    "Vote_PassedPause"
+    {
+        "#format"   "{1:d}"
+        "chi"       "投票通过 ({1}%)：本关已临时暂停反水功能，下一关将自动恢复。"
+        "zho"       "投票通過 ({1}%)：本關已臨時暫停反水功能，下一關將自動恢復。"
+        "en"        "Vote passed ({1}%): Left4Mutiny paused for this chapter (resumes next chapter)."
+    }
+    "Vote_PassedResume"
+    {
+        "#format"   "{1:d}"
+        "chi"       "投票通过 ({1}%)：本关已恢复反水功能！"
+        "zho"       "投票通過 ({1}%)：本關已恢復反水功能！"
+        "en"        "Vote passed ({1}%): Left4Mutiny resumed for this chapter!"
+    }
+    "Vote_Failed"
+    {
+        "chi"       "投票未通过，反水功能状态保持不变。"
+        "zho"       "投票未通過，反水功能狀態保持不變。"
+        "en"        "Vote failed; Left4Mutiny status unchanged."
+    }
+    "AdminMenu_CategoryName"
+    {
+        "chi"       "反水娱乐管理 (Left4Mutiny)"
+        "zho"       "反水娛樂管理 (Left4Mutiny)"
+        "en"        "Left4Mutiny Admin"
+    }
+    "AdminMenu_CategoryTitle"
+    {
+        "chi"       "Left4Mutiny 反水娱乐管理："
+        "zho"       "Left4Mutiny 反水娛樂管理："
+        "en"        "Left4Mutiny Admin:"
+    }
+    "Core_UpdateAvailable"
+    {
+        "#format"   "{1:s},{2:s},{3:s}"
+        "chi"       "检测到新版本 {green}{1}{default}（当前 {team}{2}{default}），下载地址：{3}"
+        "zho"       "偵測到新版本 {green}{1}{default}（目前 {team}{2}{default}），下載地址：{3}"
+        "en"        "Update available: {green}{1}{default} (current {team}{2}{default}) — {3}"
+    }
+    "FF_Revenge_PromptChat"
+    {
+        "#format"   "{1:d}"
+        "chi"       "你本局已承受队友 {team}{1}{default} 点友伤，已为你弹出反击变身邀请！"
+        "zho"       "你本局已承受隊友 {team}{1}{default} 點友傷，已為你彈出反擊變身邀請！"
+        "en"        "You took {team}{1}{default} friendly-fire damage — counter-mutiny invite opened!"
+    }
+    "FF_Revenge_MenuTitle"
+    {
+        "#format"   "{1:d}"
+        "chi"       "你已累计承受队友 {1} 点友伤！\n是否临时化身特感反击？"
+        "zho"       "你已累計承受隊友 {1} 點友傷！\n是否臨時化身特感反擊？"
+        "en"        "You took {1} friendly-fire damage!\nTurn into a Special Infected to retaliate?"
+    }
+    "FF_Revenge_MenuRandom"
+    {
+        "chi"       "[随机] 随机特感立即反击"
+        "zho"       "[隨機] 隨機特感立即反擊"
+        "en"        "[Random] Retaliate as Random SI"
+    }
+    "FF_Revenge_MenuDecline"
+    {
+        "chi"       "不了，继续当幸存者"
+        "zho"       "不了，繼續當倖存者"
+        "en"        "No thanks, stay Survivor"
+    }
+    "FF_Revenge_Declined"
+    {
+        "chi"       "你已拒绝本次黑枪反击邀请，继续留在幸存者阵营。"
+        "zho"       "你已拒絕本次黑槍反擊邀請，繼續留在倖存者陣營。"
+        "en"        "You declined the counter-mutiny invite."
+    }
+    "FF_Revenge_Success"
+    {
+        "#format"   "{1:s}"
+        "chi"       "反击变身成功！你已成为 {team}{1}{default}（灵魂状态可按左键复活）。"
+        "zho"       "反擊變身成功！你已成為 {team}{1}{default}（靈魂狀態可按左鍵復活）。"
+        "en"        "Counter-mutiny succeeded! You are now a {team}{1}{default} (LMB to spawn)."
+    }
+    "FF_Revenge_Failed"
+    {
+        "#format"   "{1:s}"
+        "chi"       "本次黑枪反击变身未成功：{1}"
+        "zho"       "本次黑槍反擊變身未成功：{1}"
+        "en"        "Counter-mutiny unavailable: {1}"
+    }
+    "FF_Revenge_FailedGeneric"
+    {
+        "chi"       "本次黑枪反击变身失败，请稍后再试。"
+        "zho"       "本次黑槍反擊變身失敗，請稍後再試。"
+        "en"        "Counter-mutiny failed; please try again later."
     }
 }

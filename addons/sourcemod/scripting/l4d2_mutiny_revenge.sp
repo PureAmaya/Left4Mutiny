@@ -131,12 +131,12 @@ public Action Timer_NotifyWaitingDeadPlayers(Handle timer)
 
         if (g_cvAutoPrompt.BoolValue)
         {
-            PrintToChat(i, "%T \x04特感名额已空出！\x01已为你弹出客串菜单，也可直接输入 \x04!mrevenge\x01 补位！", "Tag", i);
+            Mutiny_PrintToChatTag(i, "%t", "Rev_SlotOpenMenu");
             ShowDeathInfectedMenu(i);
         }
         else
         {
-            PrintToChat(i, "%T \x04特感名额已空出！\x01输入 \x04!mrevenge\x01 即可补位客串特感！", "Tag", i);
+            Mutiny_PrintToChatTag(i, "%t", "Rev_SlotOpenCmd");
         }
     }
     return Plugin_Stop;
@@ -247,7 +247,7 @@ public void Event_PlayerDeath(Event event, const char[] name, bool dontBroadcast
     }
     else
     {
-        PrintToChat(victim, "%T 你已阵亡！在被队友救活前可输入 \x04!mrevenge\x01 客串特感玩耍！", "Tag", victim);
+        Mutiny_PrintToChatTag(victim, "%t", "Rev_DeadPrompt");
     }
 }
 
@@ -263,10 +263,10 @@ public Action Timer_PromptDeathMenu(Handle timer, any userid)
         return Plugin_Stop;
     }
 
-    char deny[64];
+    char deny[128];
     if (!Mutiny_CanTurn(client, MutinyReason_DeathRevenge, 0, deny, sizeof(deny), false, true))
     {
-        PrintToChat(client, "%T %s（有空位时将自动提醒，也可随时输入 !mrevenge 重试）", "Tag", client, deny);
+        Mutiny_PrintToChatTag(client, "%t", "Rev_WaitingForSlot", deny);
         return Plugin_Stop;
     }
 
@@ -280,20 +280,20 @@ void ShowDeathInfectedMenu(int client)
     Menu menu = new Menu(MenuHandler_DeathMenu);
     if (Mutiny_IsValidHuman(killer))
     {
-        menu.SetTitle("你被 %N 误杀/致死了！\n是否化身特感客串复仇？(救活前可无限续命)", killer);
+        menu.SetTitle("%T", "Rev_Menu_TitleTK", client, killer);
     }
     else
     {
-        menu.SetTitle("你已阵亡，观战太无聊？\n是否化身特感客串捣乱？(救活前可无限续命)");
+        menu.SetTitle("%T", "Rev_Menu_TitleAny", client);
     }
-    menu.AddItem("0", "[随机] 随机特感立即客串！");
-    menu.AddItem("3", "Hunter (飞扑复仇)");
-    menu.AddItem("5", "Jockey (骑头捣乱)");
-    menu.AddItem("6", "Charger (牛牛冲锋)");
-    menu.AddItem("1", "Smoker (长舌拉人)");
-    menu.AddItem("2", "Boomer (喷胆干扰)");
-    menu.AddItem("4", "Spitter (吐痰封路)");
-    menu.AddItem("no", "不了，安静躺平等救援");
+    Mutiny_AddMenuItemT(menu, "0",  client, "%t", "Rev_Menu_Random");
+    Mutiny_AddMenuItemT(menu, "3",  client, "%t", "Class_Hunter");
+    Mutiny_AddMenuItemT(menu, "5",  client, "%t", "Class_Jockey");
+    Mutiny_AddMenuItemT(menu, "6",  client, "%t", "Class_Charger");
+    Mutiny_AddMenuItemT(menu, "1",  client, "%t", "Class_Smoker");
+    Mutiny_AddMenuItemT(menu, "2",  client, "%t", "Class_Boomer");
+    Mutiny_AddMenuItemT(menu, "4",  client, "%t", "Class_Spitter");
+    Mutiny_AddMenuItemT(menu, "no", client, "%t", "Rev_Menu_Decline");
     menu.ExitButton = true;
     menu.Display(client, 20);
 }
@@ -329,17 +329,17 @@ public Action Cmd_Revenge(int client, int args)
     if (!Mutiny_IsValidHuman(client)) return Plugin_Handled;
     if (!Mutiny_IsCoreAvailable() || !g_cvEnable.BoolValue)
     {
-        PrintToChat(client, "%T 死后特感客串功能当前已关闭。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Rev_Disabled");
         return Plugin_Handled;
     }
     if (GetClientTeam(client) != MUTINY_TEAM_SURVIVOR || IsPlayerAlive(client))
     {
-        PrintToChat(client, "%T 只有已阵亡的幸存者可以使用 !mrevenge 客串特感。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Rev_DeadOnly");
         return Plugin_Handled;
     }
     if (g_cvTkOnly.BoolValue && !g_bEligible[client])
     {
-        PrintToChat(client, "%T 当前仅限被队友误杀后使用客串功能。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Rev_TkOnly");
         return Plugin_Handled;
     }
 

@@ -157,7 +157,7 @@ public void Event_MissionLost(Event event, const char[] name, bool dontBroadcast
     float delay = g_cvDelay.FloatValue;
     if (delay <= 0.05)
     {
-        BroadcastBlameCeremony("团灭甩锅大会：本局回顾");
+        BroadcastBlameCeremony("Blame_Title_Wipe");
     }
     else
     {
@@ -167,7 +167,7 @@ public void Event_MissionLost(Event event, const char[] name, bool dontBroadcast
 
 public Action Timer_ShowWipeBlame(Handle timer)
 {
-    BroadcastBlameCeremony("团灭甩锅大会：本局回顾");
+    BroadcastBlameCeremony("Blame_Title_Wipe");
     return Plugin_Stop;
 }
 
@@ -250,7 +250,7 @@ bool IsBlameKeyOnline(const char[] key)
     return false;
 }
 
-void FormatBlameDisplayName(const char[] key, const char[] name, char[] out, int maxlen)
+void FormatBlameDisplayName(int langClient, const char[] key, const char[] name, char[] out, int maxlen)
 {
     if (IsBlameKeyOnline(key))
     {
@@ -258,7 +258,7 @@ void FormatBlameDisplayName(const char[] key, const char[] name, char[] out, int
     }
     else
     {
-        FormatEx(out, maxlen, "%s(已退出)", name);
+        FormatEx(out, maxlen, "%T", "Status_NameLeft", langClient, name);
     }
 }
 
@@ -518,13 +518,13 @@ public Action Cmd_Blame(int client, int args)
 {
     if (!g_cvEnable.BoolValue)
     {
-        if (client > 0) PrintToChat(client, "%T 甩锅功能当前已关闭。", "Tag", client);
+        if (client > 0) Mutiny_PrintToChatTag(client, "%t", "Blame_Disabled");
         return Plugin_Handled;
     }
 
     if (client == 0 || GetCmdReplySource() == SM_REPLY_TO_CONSOLE)
     {
-        PrintBlameTableToConsole(client, "本局甩锅大会详细锅值表");
+        PrintBlameTableToConsole(client, "Blame_Title_Table");
         return Plugin_Handled;
     }
     if (!Mutiny_IsValidHuman(client)) return Plugin_Handled;
@@ -535,7 +535,7 @@ public Action Cmd_Blame(int client, int args)
         float cd = g_fNextBlameCmd[client] - GetGameTime();
         if (cd > 0.0)
         {
-            PrintToChat(client, "%T 甩锅太快啦，请 %.0f 秒后再甩！", "Tag", client, cd);
+            Mutiny_PrintToChatTag(client, "%t", "Blame_Cooldown", RoundToCeil(cd));
             return Plugin_Handled;
         }
 
@@ -558,24 +558,24 @@ public Action Cmd_Blame(int client, int args)
         }
         if (target == client)
         {
-            PrintToChatAll("\x04[甩锅大会]\x01 \x05%N\x01 勇敢地把黑锅背在了自己身上！（当前锅值: \x03%.0f\x01）", client, score);
+            Mutiny_PrintToChatAll("%t", "Blame_TossSelf", client, RoundToNearest(score));
         }
         else
         {
-            PrintToChatAll("\x04[甩锅大会]\x01 \x05%N\x01 毫不犹豫地把一口大黑锅扣在了 \x05%N\x01 头上！（%N 当前锅值: \x03%.0f\x01）", client, target, target, score);
+            Mutiny_PrintToChatAll("%t", "Blame_TossOther", client, target, target, RoundToNearest(score));
         }
         return Plugin_Handled;
     }
 
     if (!HasAnyActivity())
     {
-        PrintToChat(client, "%T 本局大家表现都还很稳健，暂时没人需要背锅！", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Blame_NoActivity");
         return Plugin_Handled;
     }
 
-    PrintBlameSummaryToClient(client, "当前本局甩锅大会榜单");
-    PrintBlameTableToConsole(client, "本局甩锅大会详细锅值表");
-    PrintToChat(client, "%T 详细锅值表已输出至控制台（输入 \x04!mblame 玩家名\x01 或 \x04!mmenu\x01 可向队友甩锅）。", "Tag", client);
+    PrintBlameSummaryToClient(client, "Blame_Title_Current");
+    PrintBlameTableToConsole(client, "Blame_Title_Table");
+    Mutiny_PrintToChatTag(client, "%t", "Blame_ConsoleHint");
     return Plugin_Handled;
 }
 
@@ -600,7 +600,7 @@ float CalcBlameScore(const BlameStatRecord rec)
     return score;
 }
 
-void BroadcastBlameCeremony(const char[] title)
+void BroadcastBlameCeremony(const char[] titlePhrase)
 {
     if (!HasAnyActivity())
     {
@@ -614,46 +614,50 @@ void BroadcastBlameCeremony(const char[] title)
     int topSaint    = FindTopSaint();
 
     BlameStatRecord rec;
-    char dispName[80];
-    PrintToChatAll("\x04================ %s ================\x01", title);
-    if (topBlame != -1)
-    {
-        g_hBlameList.GetArray(topBlame, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        char reason[128];
-        FormatBlameHighlights(rec, reason, sizeof(reason));
-        PrintToChatAll(" * \x03头号背锅侠\x01: \x05%s\x01 (锅值 \x03%.0f\x01 | %s)", dispName, CalcBlameScore(rec), reason);
-    }
-    if (topTraitor != -1)
-    {
-        g_hBlameList.GetArray(topTraitor, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04团灭推进器(内鬼)\x01: \x05%s\x01 (反水造成 \x03%d\x01 伤 / 击倒 %d 人)", dispName, rec.mutinyDmg, rec.mutinyIncaps);
-    }
-    if (topFF != -1)
-    {
-        g_hBlameList.GetArray(topFF, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04友军刺客\x01: \x05%s\x01 (本局黑枪 \x03%d\x01 伤%s)", dispName, rec.ffDealt, (rec.teamKills > 0) ? "，含误杀！" : "");
-    }
-    if (topTrouble != -1)
-    {
-        g_hBlameList.GetArray(topTrouble, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04天选惹事精\x01: \x05%s\x01 (惊扰女巫 \x03%d\x01 次 / 警报车 \x03%d\x01 次)", dispName, rec.witchStartles, rec.carAlarms);
-    }
-    if (topSaint != -1 && topSaint != topBlame)
-    {
-        g_hBlameList.GetArray(topSaint, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChatAll(" * \x04孤勇大善人\x01: \x05%s\x01 (扶人 %d 次 / 帮打包 %d 次，这局真不怪 Ta！)", dispName, rec.revives, rec.healsOther);
-    }
-    PrintToChatAll("\x04====================================================\x01");
+    char dispName[80], title[96], reason[128], tkSuffix[32];
 
     for (int i = 1; i <= MaxClients; i++)
     {
         if (!Mutiny_IsValidHuman(i)) continue;
-        PrintBlameTableToConsole(i, title);
+
+        FormatEx(title, sizeof(title), "%T", titlePhrase, i);
+        Mutiny_PrintToChat(i, "{green}================ %s ================{default}", title);
+        if (topBlame != -1)
+        {
+            g_hBlameList.GetArray(topBlame, rec);
+            FormatBlameDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            FormatBlameHighlights(i, rec, reason, sizeof(reason));
+            Mutiny_PrintToChat(i, "%t", "Blame_Award_Top", dispName, RoundToNearest(CalcBlameScore(rec)), reason);
+        }
+        if (topTraitor != -1)
+        {
+            g_hBlameList.GetArray(topTraitor, rec);
+            FormatBlameDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Blame_Award_Traitor", dispName, rec.mutinyDmg, rec.mutinyIncaps);
+        }
+        if (topFF != -1)
+        {
+            g_hBlameList.GetArray(topFF, rec);
+            FormatBlameDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            if (rec.teamKills > 0) FormatEx(tkSuffix, sizeof(tkSuffix), "%T", "Blame_Award_FFWithTK", i);
+            else tkSuffix[0] = '\0';
+            Mutiny_PrintToChat(i, "%t", "Blame_Award_FF", dispName, rec.ffDealt, tkSuffix);
+        }
+        if (topTrouble != -1)
+        {
+            g_hBlameList.GetArray(topTrouble, rec);
+            FormatBlameDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Blame_Award_Trouble", dispName, rec.witchStartles, rec.carAlarms);
+        }
+        if (topSaint != -1 && topSaint != topBlame)
+        {
+            g_hBlameList.GetArray(topSaint, rec);
+            FormatBlameDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            Mutiny_PrintToChat(i, "%t", "Blame_Award_Saint", dispName, rec.revives, rec.healsOther);
+        }
+        Mutiny_PrintToChat(i, "{green}===================================================={default}");
+
+        PrintBlameTableToConsole(i, titlePhrase);
         if (g_cvSound.BoolValue)
         {
             EmitSoundToClient(i, SOUND_BLAME);
@@ -661,7 +665,7 @@ void BroadcastBlameCeremony(const char[] title)
     }
 }
 
-void PrintBlameSummaryToClient(int client, const char[] title)
+void PrintBlameSummaryToClient(int client, const char[] titlePhrase)
 {
     int topBlame   = FindTopBlamePlayer();
     int topTraitor = FindTopIntPlayer(BlameField_MutinyDmg);
@@ -670,57 +674,65 @@ void PrintBlameSummaryToClient(int client, const char[] title)
     int topSaint   = FindTopSaint();
 
     BlameStatRecord rec;
-    char dispName[80];
-    PrintToChat(client, "\x04=== %s ===\x01", title);
+    char dispName[80], title[96];
+    FormatEx(title, sizeof(title), "%T", titlePhrase, client);
+    Mutiny_PrintToChat(client, "{green}=== %s ==={default}", title);
     if (topBlame != -1)
     {
         g_hBlameList.GetArray(topBlame, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x03头号背锅侠\x01: \x05%s\x01 (锅值 \x03%.0f\x01)", dispName, CalcBlameScore(rec));
+        FormatBlameDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Blame_Short_Top", dispName, RoundToNearest(CalcBlameScore(rec)));
     }
     if (topTraitor != -1)
     {
         g_hBlameList.GetArray(topTraitor, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04团灭内鬼\x01: \x05%s\x01 (反水%d伤/%d击倒)", dispName, rec.mutinyDmg, rec.mutinyIncaps);
+        FormatBlameDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Blame_Short_Traitor", dispName, rec.mutinyDmg, rec.mutinyIncaps);
     }
     if (topFF != -1)
     {
         g_hBlameList.GetArray(topFF, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04友军刺客\x01: \x05%s\x01 (黑枪%d伤)", dispName, rec.ffDealt);
+        FormatBlameDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Blame_Short_FF", dispName, rec.ffDealt);
     }
     if (topTrouble != -1)
     {
         g_hBlameList.GetArray(topTrouble, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04惹事精\x01: \x05%s\x01 (女巫%d/警报%d)", dispName, rec.witchStartles, rec.carAlarms);
+        FormatBlameDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Blame_Short_Trouble", dispName, rec.witchStartles, rec.carAlarms);
     }
     if (topSaint != -1 && topSaint != topBlame)
     {
         g_hBlameList.GetArray(topSaint, rec);
-        FormatBlameDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        PrintToChat(client, " * \x04孤勇大善人\x01: \x05%s\x01 (扶%d/打包%d)", dispName, rec.revives, rec.healsOther);
+        FormatBlameDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
+        Mutiny_PrintToChat(client, "%t", "Blame_Short_Saint", dispName, rec.revives, rec.healsOther);
     }
 
     int myIdx = GetOrCreateBlameIndex(client, false);
     if (myIdx != -1)
     {
         g_hBlameList.GetArray(myIdx, rec);
-        PrintToChat(client, " * 你的锅值: \x03%.0f\x01 (倒%d 死%d 黑枪%d 扶%d)",
-            CalcBlameScore(rec), rec.incaps, rec.deaths, rec.ffDealt, rec.revives);
+        Mutiny_PrintToChat(client, "%t", "Blame_SelfScore",
+            RoundToNearest(CalcBlameScore(rec)), rec.incaps, rec.deaths, rec.ffDealt, rec.revives);
     }
     else
     {
-        PrintToChat(client, " * 你的锅值: \x030\x01 (倒0 死0 黑枪0 扶0)");
+        Mutiny_PrintToChat(client, "%t", "Blame_SelfScore", 0, 0, 0, 0, 0);
     }
 }
 
-void PrintBlameTableToConsole(int client, const char[] title)
+void PrintBlameTableToConsole(int client, const char[] titlePhrase)
 {
+    int lang = (client > 0) ? client : LANG_SERVER;
+    char title[96], header[128], stOnline[24], stLeft[24];
+    FormatEx(title, sizeof(title), "%T", titlePhrase, lang);
+    FormatEx(header, sizeof(header), "%T", "Blame_Console_Header", lang);
+    FormatEx(stOnline, sizeof(stOnline), "%T", "Status_Online", lang);
+    FormatEx(stLeft, sizeof(stLeft), "%T", "Status_Left", lang);
+
     PrintLine(client, "========================================================================================");
     PrintLine(client, " %s", title);
-    PrintLine(client, " 玩家名                  | 状态   | 锅值 | 倒地 | 阵亡 | 黑枪 | 惹事 | 内鬼伤 | 扶/包");
+    PrintLine(client, " %s", header);
     PrintLine(client, "----------------------------------------------------------------------------------------");
     int len = g_hBlameList.Length;
     BlameStatRecord rec;
@@ -730,7 +742,7 @@ void PrintBlameTableToConsole(int client, const char[] title)
         if (rec.name[0] == '\0') continue;
         if (!HasPlayerActivity(rec)) continue;
         PrintLine(client, " %-22s | %-6s | %4.0f | %4d | %4d | %4d | %4d | %6d | %2d/%-2d",
-            rec.name, IsBlameKeyOnline(rec.key) ? "在线" : "已退出",
+            rec.name, IsBlameKeyOnline(rec.key) ? stOnline : stLeft,
             CalcBlameScore(rec), rec.incaps, rec.deaths, rec.ffDealt,
             rec.witchStartles + rec.carAlarms, rec.mutinyDmg, rec.revives, rec.healsOther);
     }
@@ -745,43 +757,43 @@ void PrintLine(int client, const char[] fmt, any ...)
     else PrintToConsole(client, "%s", buf);
 }
 
-void FormatBlameHighlights(const BlameStatRecord rec, char[] buf, int maxlen)
+void FormatBlameHighlights(int langClient, const BlameStatRecord rec, char[] buf, int maxlen)
 {
     buf[0] = '\0';
     char part[48];
     if (rec.incaps > 0)
     {
-        FormatEx(part, sizeof(part), "倒地%d次 ", rec.incaps);
+        FormatEx(part, sizeof(part), "%T ", "Blame_HL_Incap", langClient, rec.incaps);
         StrCat(buf, maxlen, part);
     }
     if (rec.deaths > 0)
     {
-        FormatEx(part, sizeof(part), "阵亡%d次 ", rec.deaths);
+        FormatEx(part, sizeof(part), "%T ", "Blame_HL_Death", langClient, rec.deaths);
         StrCat(buf, maxlen, part);
     }
     if (rec.ffDealt > 0)
     {
-        FormatEx(part, sizeof(part), "黑枪%d伤 ", rec.ffDealt);
+        FormatEx(part, sizeof(part), "%T ", "Blame_HL_FF", langClient, rec.ffDealt);
         StrCat(buf, maxlen, part);
     }
     if (rec.witchStartles > 0)
     {
-        FormatEx(part, sizeof(part), "惊女巫%d次 ", rec.witchStartles);
+        FormatEx(part, sizeof(part), "%T ", "Blame_HL_Witch", langClient, rec.witchStartles);
         StrCat(buf, maxlen, part);
     }
     if (rec.carAlarms > 0)
     {
-        FormatEx(part, sizeof(part), "警报车%d次 ", rec.carAlarms);
+        FormatEx(part, sizeof(part), "%T ", "Blame_HL_Alarm", langClient, rec.carAlarms);
         StrCat(buf, maxlen, part);
     }
     if (rec.mutinyDmg > 0)
     {
-        FormatEx(part, sizeof(part), "内鬼%d伤 ", rec.mutinyDmg);
+        FormatEx(part, sizeof(part), "%T ", "Blame_HL_Mutiny", langClient, rec.mutinyDmg);
         StrCat(buf, maxlen, part);
     }
     if (buf[0] == '\0')
     {
-        strcopy(buf, maxlen, "全凭直觉背锅");
+        FormatEx(buf, maxlen, "%T", "Blame_HL_None", langClient);
     }
     else
     {

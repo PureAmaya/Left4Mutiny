@@ -55,10 +55,20 @@ ConVar g_cvCountFire;
 ConVar g_cvCountBlast;
 ConVar g_cvSummaryMode;
 ConVar g_cvChapterReset;
+ConVar g_cvRevengeEnable;
+ConVar g_cvRevengeThreshold;
+ConVar g_cvRevengeCooldown;
+ConVar g_cvRevengeDuration;
+ConVar g_cvRevengeMaxSpawns;
 
 // Campaign-wide & per-chapter FF statistics keyed by Steam AccountID / SteamID
 ArrayList g_hFFList = null;
 StringMap g_hFFMap  = null;
+
+// Friendly-fire counter-mutiny invite state per victim
+int    g_iFFRevengeAccum[MAXPLAYERS + 1];
+float  g_fFFRevengeNextTime[MAXPLAYERS + 1];
+bool   g_bFFRevengePromptOpen[MAXPLAYERS + 1];
 
 // Short-window aggregation per (attacker, victim) pair to prevent shotgun/fire spam
 int    g_iPendingDmg[MAXPLAYERS + 1][MAXPLAYERS + 1];
@@ -88,6 +98,11 @@ public void OnPluginStart()
     g_cvCountBlast       = CreateConVar("l4d2_mutiny_ff_count_blast", "1", "是否播报/统计爆炸物友伤 (0=忽略爆炸, 1=计入爆炸)", FCVAR_NOTIFY, true, 0.0, true, 1.0);
     g_cvSummaryMode      = CreateConVar("l4d2_mutiny_ff_summary_mode", "2", "黑枪汇总报告模式 (0=关闭自动汇总, 1=仅整章战役救援通关汇总, 2=每一小关过关及救援结局都汇总[默认])", FCVAR_NOTIFY, true, 0.0, true, 2.0);
     g_cvChapterReset     = CreateConVar("l4d2_mutiny_ff_chapter_reset", "1", "当 summary_mode=2 时，每小关播报内容 (0=跨关累计整章, 1=每小关单独统计且救援结局仍展示整章总汇总[默认])", FCVAR_NOTIFY, true, 0.0, true, 1.0);
+    g_cvRevengeEnable    = CreateConVar("l4d2_mutiny_ff_revenge_enable", "1", "是否启用被队友黑枪累计超阈值时的反击变身邀请 (0=关闭, 1=开启)", FCVAR_NOTIFY, true, 0.0, true, 1.0);
+    g_cvRevengeThreshold = CreateConVar("l4d2_mutiny_ff_revenge_threshold", "50", "本局累计承受队友友伤达到多少点时触发一次反击变身邀请 (10~500，默认50)", FCVAR_NOTIFY, true, 10.0, true, 500.0);
+    g_cvRevengeCooldown  = CreateConVar("l4d2_mutiny_ff_revenge_cooldown", "180.0", "同一玩家两次触发黑枪反击邀请的最小间隔秒数 (0~600，默认180)", FCVAR_NOTIFY, true, 0.0, true, 600.0);
+    g_cvRevengeDuration  = CreateConVar("l4d2_mutiny_ff_revenge_duration", "0.0", "黑枪反击变身的最长持续秒数 (0=使用Core默认值)", FCVAR_NOTIFY, true, 0.0, true, 600.0);
+    g_cvRevengeMaxSpawns = CreateConVar("l4d2_mutiny_ff_revenge_max_spawns", "0", "黑枪反击变身的最大特感阵亡次数 (0=使用Core默认值)", FCVAR_NOTIFY, true, 0.0, true, 20.0);
 
     AutoExecConfig(true, "l4d2_mutiny_ffking");
 
@@ -135,6 +150,9 @@ public void OnClientAuthorized(int client, const char[] auth)
 
 public void OnClientDisconnect(int client)
 {
+    g_iFFRevengeAccum[client] = 0;
+    g_fFFRevengeNextTime[client] = 0.0;
+    g_bFFRevengePromptOpen[client] = false;
     for (int i = 1; i <= MaxClients; i++)
     {
         delete g_hPendingTimer[client][i];
@@ -144,10 +162,29 @@ public void OnClientDisconnect(int client)
     }
 }
 
+public void Mutiny_OnEnableChanged(bool enabled)
+{
+    if (!enabled)
+    {
+        ResetFFRevengeStates();
+    }
+}
+
+void ResetFFRevengeStates()
+{
+    for (int i = 1; i <= MaxClients; i++)
+    {
+        g_iFFRevengeAccum[i] = 0;
+        g_fFFRevengeNextTime[i] = 0.0;
+        g_bFFRevengePromptOpen[i] = false;
+    }
+}
+
 public void Event_RoundStart(Event event, const char[] name, bool dontBroadcast)
 {
     g_bFinaleSummaryShown = false;
     ClearAllPendingTimers();
+    ResetFFRevengeStates();
 }
 
 public void Event_MapTransition(Event event, const char[] name, bool dontBroadcast)
@@ -160,16 +197,17 @@ public void Event_MapTransition(Event event, const char[] name, bool dontBroadca
             // Per-chapter standalone report (does NOT wipe campaign totals for finale!)
             if (HasAnyFFActivity(true))
             {
-                BroadcastFFSummary("本关黑枪战报", true);
+                BroadcastFFSummary("FF_Title_Chapter", true);
             }
         }
         else if (HasAnyFFActivity(false))
         {
-            BroadcastFFSummary("本战役累计黑枪战报", false);
+            BroadcastFFSummary("FF_Title_Campaign", false);
         }
     }
     // Always reset per-chapter counters for the next chapter while keeping campaign totals intact
     ResetChapterFFStats();
+    ResetFFRevengeStates();
 }
 
 public void Event_FinaleWin(Event event, const char[] name, bool dontBroadcast)
@@ -189,7 +227,7 @@ public void Event_FinaleWin(Event event, const char[] name, bool dontBroadcast)
 
 public Action Timer_ShowFinaleFFSummary(Handle timer)
 {
-    BroadcastFFSummary("本战役黑枪总战报", false);
+    BroadcastFFSummary("FF_Title_Finale", false);
     ResetAllFFStats();
     return Plugin_Stop;
 }
@@ -273,7 +311,7 @@ bool IsFFKeyOnline(const char[] key)
     return false;
 }
 
-void FormatFFDisplayName(const char[] key, const char[] name, char[] out, int maxlen)
+void FormatFFDisplayName(int langClient, const char[] key, const char[] name, char[] out, int maxlen)
 {
     if (IsFFKeyOnline(key))
     {
@@ -281,7 +319,7 @@ void FormatFFDisplayName(const char[] key, const char[] name, char[] out, int ma
     }
     else
     {
-        FormatEx(out, maxlen, "%s(已退出)", name);
+        FormatEx(out, maxlen, "%T", "Status_NameLeft", langClient, name);
     }
 }
 
@@ -363,6 +401,9 @@ public void Event_PlayerHurt(Event event, const char[] name, bool dontBroadcast)
         g_hFFList.SetArray(vIdx, rec);
     }
 
+    // Check optional FF counter-mutiny invite for human victim
+    TryTriggerFFRevengeInvite(victim, dmg);
+
     if (!g_cvAnnounce.BoolValue)
     {
         return;
@@ -443,16 +484,16 @@ public void Event_PlayerDeath(Event event, const char[] name, bool dontBroadcast
         {
             if (Mutiny_IsValidHuman(attacker))
             {
-                PrintToChat(attacker, "%T \x03[误杀惨案] \x05%N\x01 竟然亲手黑死了队友 \x05%N\x01！", "Tag", attacker, attacker, victim);
+                Mutiny_PrintToChatTag(attacker, "%t", "FF_TeamKill", attacker, victim);
             }
             if (Mutiny_IsValidHuman(victim) && victim != attacker)
             {
-                PrintToChat(victim, "%T \x03[误杀惨案] \x05%N\x01 竟然亲手黑死了队友 \x05%N\x01！", "Tag", victim, attacker, victim);
+                Mutiny_PrintToChatTag(victim, "%t", "FF_TeamKill", attacker, victim);
             }
         }
         else
         {
-            PrintToChatAll("%T \x03[误杀惨案] \x05%N\x01 竟然亲手黑死了队友 \x05%N\x01！", "Tag", LANG_SERVER, attacker, victim);
+            Mutiny_PrintToChatAllTag("%t", "FF_TeamKill", attacker, victim);
         }
     }
 }
@@ -489,40 +530,47 @@ public Action Timer_FlushPendingFF(Handle timer, DataPack dp)
     return Plugin_Stop;
 }
 
-void PrintFFChatLine(int attacker, int victim, const char[] weaponName, int hitgroup, int dmgType, int dmg)
+void PrintFFChatLineToClient(int receiver, int attacker, int victim, const char[] weaponKey, int hitgroup, int dmgType, int dmg)
 {
-    char msg[256];
+    if (!Mutiny_IsValidHuman(receiver)) return;
+
+    char wepName[48];
+    ResolveWeaponDisplayName(receiver, weaponKey, wepName, sizeof(wepName));
+
     if (g_cvShowHitgroup.BoolValue)
     {
-        char hgName[24];
-        GetHitgroupName(hitgroup, dmgType, hgName, sizeof(hgName));
-        FormatEx(msg, sizeof(msg),
-            "\x04[黑枪播报]\x01 \x05%N\x01 用 \x04[%s]\x01 击中了 \x05%N\x01 的 \x03[%s]\x01，造成 \x03%d\x01 点伤害！",
-            attacker, weaponName, victim, hgName, dmg
-        );
+        char hgName[32];
+        GetHitgroupName(receiver, hitgroup, dmgType, hgName, sizeof(hgName));
+        Mutiny_PrintToChat(receiver, "%t", "FF_HitWithPart", attacker, wepName, victim, hgName, dmg);
     }
     else
     {
-        FormatEx(msg, sizeof(msg),
-            "\x04[黑枪播报]\x01 \x05%N\x01 用 \x04[%s]\x01 误伤了 \x05%N\x01，造成 \x03%d\x01 点伤害！",
-            attacker, weaponName, victim, dmg
-        );
+        Mutiny_PrintToChat(receiver, "%t", "FF_HitNoPart", attacker, wepName, victim, dmg);
     }
+}
 
+void PrintFFChatLine(int attacker, int victim, const char[] weaponKey, int hitgroup, int dmgType, int dmg)
+{
     if (g_cvAnnounceTarget.IntValue == 1)
     {
         if (Mutiny_IsValidHuman(attacker))
         {
-            PrintToChat(attacker, "%s", msg);
+            PrintFFChatLineToClient(attacker, attacker, victim, weaponKey, hitgroup, dmgType, dmg);
         }
         if (Mutiny_IsValidHuman(victim) && victim != attacker)
         {
-            PrintToChat(victim, "%s", msg);
+            PrintFFChatLineToClient(victim, attacker, victim, weaponKey, hitgroup, dmgType, dmg);
         }
     }
     else
     {
-        PrintToChatAll("%s", msg);
+        for (int i = 1; i <= MaxClients; i++)
+        {
+            if (Mutiny_IsValidHuman(i))
+            {
+                PrintFFChatLineToClient(i, attacker, victim, weaponKey, hitgroup, dmgType, dmg);
+            }
+        }
     }
 }
 
@@ -578,24 +626,24 @@ public Action Cmd_ShowFFStats(int client, int args)
 {
     if (client == 0 || GetCmdReplySource() == SM_REPLY_TO_CONSOLE)
     {
-        PrintFFTableToConsole(client, "本战役黑枪战绩统计", false);
+        PrintFFTableToConsole(client, "FF_Title_Table", false);
         return Plugin_Handled;
     }
     if (!Mutiny_IsValidHuman(client)) return Plugin_Handled;
 
     if (!HasAnyFFActivity(false))
     {
-        PrintToChat(client, "%T 本局大家都很友爱，还没有产生黑枪记录！", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "FF_NoActivity");
         return Plugin_Handled;
     }
 
-    PrintFFSummaryToClient(client, "本战役黑枪战绩排行", false);
-    PrintFFTableToConsole(client, "本战役黑枪战绩统计", false);
-    PrintToChat(client, "%T 详细黑枪数据已输出至控制台（按 ~ 查看）。", "Tag", client);
+    PrintFFSummaryToClient(client, "FF_Title_Rank", false);
+    PrintFFTableToConsole(client, "FF_Title_Table", false);
+    Mutiny_PrintToChatTag(client, "%t", "FF_ConsoleHint");
     return Plugin_Handled;
 }
 
-void BroadcastFFSummary(const char[] title, bool chapterOnly)
+void BroadcastFFSummary(const char[] titlePhrase, bool chapterOnly)
 {
     int topShooter  = FindTopIndex(FFField_Dealt, chapterOnly);
     int topVictim   = FindTopIndex(FFField_Taken, chapterOnly);
@@ -603,48 +651,50 @@ void BroadcastFFSummary(const char[] title, bool chapterOnly)
     int topTK       = FindTopIndex(FFField_TeamKills, chapterOnly);
 
     FFStatRecord rec;
-    char dispName[80];
-    PrintToChatAll("\x04================ %s ================\x01", title);
-    if (topShooter != -1)
-    {
-        g_hFFList.GetArray(topShooter, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        int d = chapterOnly ? rec.chapDealt : rec.dealt;
-        int h = chapterOnly ? rec.chapDealtHits : rec.dealtHits;
-        PrintToChatAll(" * \x04头号黑枪王\x01: \x05%s\x01 (打出友伤 \x03%d\x01 点 / %d 次)", dispName, d, h);
-    }
-    if (topVictim != -1)
-    {
-        g_hFFList.GetArray(topVictim, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        int t = chapterOnly ? rec.chapTaken : rec.taken;
-        int th = chapterOnly ? rec.chapTakenHits : rec.takenHits;
-        PrintToChatAll(" * \x04头号受害者\x01: \x05%s\x01 (承受友伤 \x03%d\x01 点 / 被黑 %d 次)", dispName, t, th);
-    }
-    if (topHeadshot != -1)
-    {
-        g_hFFList.GetArray(topHeadshot, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        int hs = chapterOnly ? rec.chapHeadshots : rec.headshots;
-        PrintToChatAll(" * \x04队友爆头王\x01: \x05%s\x01 (精准爆队友头 \x03%d\x01 次)", dispName, hs);
-    }
-    if (topTK != -1)
-    {
-        g_hFFList.GetArray(topTK, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
-        int tk = chapterOnly ? rec.chapTeamKills : rec.teamKills;
-        PrintToChatAll(" * \x04真·团队杀手\x01: \x05%s\x01 (亲手黑死队友 \x03%d\x01 次)", dispName, tk);
-    }
-    PrintToChatAll("\x04====================================================\x01");
+    char dispName[80], title[96];
 
     for (int i = 1; i <= MaxClients; i++)
     {
         if (!Mutiny_IsValidHuman(i)) continue;
-        PrintFFTableToConsole(i, title, chapterOnly);
+
+        FormatEx(title, sizeof(title), "%T", titlePhrase, i);
+        Mutiny_PrintToChat(i, "{green}================ %s ================{default}", title);
+        if (topShooter != -1)
+        {
+            g_hFFList.GetArray(topShooter, rec);
+            FormatFFDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            int d = chapterOnly ? rec.chapDealt : rec.dealt;
+            int h = chapterOnly ? rec.chapDealtHits : rec.dealtHits;
+            Mutiny_PrintToChat(i, "%t", "FF_Award_Shooter", dispName, d, h);
+        }
+        if (topVictim != -1)
+        {
+            g_hFFList.GetArray(topVictim, rec);
+            FormatFFDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            int t = chapterOnly ? rec.chapTaken : rec.taken;
+            int th = chapterOnly ? rec.chapTakenHits : rec.takenHits;
+            Mutiny_PrintToChat(i, "%t", "FF_Award_Victim", dispName, t, th);
+        }
+        if (topHeadshot != -1)
+        {
+            g_hFFList.GetArray(topHeadshot, rec);
+            FormatFFDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            int hs = chapterOnly ? rec.chapHeadshots : rec.headshots;
+            Mutiny_PrintToChat(i, "%t", "FF_Award_Headshot", dispName, hs);
+        }
+        if (topTK != -1)
+        {
+            g_hFFList.GetArray(topTK, rec);
+            FormatFFDisplayName(i, rec.key, rec.name, dispName, sizeof(dispName));
+            int tk = chapterOnly ? rec.chapTeamKills : rec.teamKills;
+            Mutiny_PrintToChat(i, "%t", "FF_Award_TK", dispName, tk);
+        }
+        Mutiny_PrintToChat(i, "{green}===================================================={default}");
+        PrintFFTableToConsole(i, titlePhrase, chapterOnly);
     }
 }
 
-void PrintFFSummaryToClient(int client, const char[] title, bool chapterOnly)
+void PrintFFSummaryToClient(int client, const char[] titlePhrase, bool chapterOnly)
 {
     int topShooter  = FindTopIndex(FFField_Dealt, chapterOnly);
     int topVictim   = FindTopIndex(FFField_Taken, chapterOnly);
@@ -652,37 +702,38 @@ void PrintFFSummaryToClient(int client, const char[] title, bool chapterOnly)
     int topTK       = FindTopIndex(FFField_TeamKills, chapterOnly);
 
     FFStatRecord rec;
-    char dispName[80];
-    PrintToChat(client, "\x04=== %s ===\x01", title);
+    char dispName[80], title[96];
+    FormatEx(title, sizeof(title), "%T", titlePhrase, client);
+    Mutiny_PrintToChat(client, "{green}=== %s ==={default}", title);
     if (topShooter != -1)
     {
         g_hFFList.GetArray(topShooter, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
+        FormatFFDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
         int d = chapterOnly ? rec.chapDealt : rec.dealt;
         int h = chapterOnly ? rec.chapDealtHits : rec.dealtHits;
-        PrintToChat(client, " * \x04头号黑枪王\x01: \x05%s\x01 (%d伤 / %d次)", dispName, d, h);
+        Mutiny_PrintToChat(client, "%t", "FF_Short_Shooter", dispName, d, h);
     }
     if (topVictim != -1)
     {
         g_hFFList.GetArray(topVictim, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
+        FormatFFDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
         int t = chapterOnly ? rec.chapTaken : rec.taken;
         int th = chapterOnly ? rec.chapTakenHits : rec.takenHits;
-        PrintToChat(client, " * \x04头号受害者\x01: \x05%s\x01 (挨了%d伤 / %d次)", dispName, t, th);
+        Mutiny_PrintToChat(client, "%t", "FF_Short_Victim", dispName, t, th);
     }
     if (topHeadshot != -1)
     {
         g_hFFList.GetArray(topHeadshot, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
+        FormatFFDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
         int hs = chapterOnly ? rec.chapHeadshots : rec.headshots;
-        PrintToChat(client, " * \x04队友爆头王\x01: \x05%s\x01 (%d次爆头)", dispName, hs);
+        Mutiny_PrintToChat(client, "%t", "FF_Short_Headshot", dispName, hs);
     }
     if (topTK != -1)
     {
         g_hFFList.GetArray(topTK, rec);
-        FormatFFDisplayName(rec.key, rec.name, dispName, sizeof(dispName));
+        FormatFFDisplayName(client, rec.key, rec.name, dispName, sizeof(dispName));
         int tk = chapterOnly ? rec.chapTeamKills : rec.teamKills;
-        PrintToChat(client, " * \x04团队杀手\x01: \x05%s\x01 (误杀%d次)", dispName, tk);
+        Mutiny_PrintToChat(client, "%t", "FF_Short_TK", dispName, tk);
     }
 
     int myIdx = GetOrCreateFFIndex(client, false);
@@ -693,19 +744,26 @@ void PrintFFSummaryToClient(int client, const char[] title, bool chapterOnly)
         int myH  = chapterOnly ? rec.chapDealtHits : rec.dealtHits;
         int myHS = chapterOnly ? rec.chapHeadshots : rec.headshots;
         int myT  = chapterOnly ? rec.chapTaken     : rec.taken;
-        PrintToChat(client, " * 你的记录: 打出 \x03%d\x01 伤(%d次/%d爆头) | 挨黑 \x03%d\x01 伤", myD, myH, myHS, myT);
+        Mutiny_PrintToChat(client, "%t", "FF_SelfStats", myD, myH, myHS, myT);
     }
     else
     {
-        PrintToChat(client, " * 你的记录: 打出 \x030\x01 伤(0次/0爆头) | 挨黑 \x030\x01 伤");
+        Mutiny_PrintToChat(client, "%t", "FF_SelfStats", 0, 0, 0, 0);
     }
 }
 
-void PrintFFTableToConsole(int client, const char[] title, bool chapterOnly)
+void PrintFFTableToConsole(int client, const char[] titlePhrase, bool chapterOnly)
 {
+    int lang = (client > 0) ? client : LANG_SERVER;
+    char title[96], header[128], stOnline[24], stLeft[24];
+    FormatEx(title, sizeof(title), "%T", titlePhrase, lang);
+    FormatEx(header, sizeof(header), "%T", "FF_Console_Header", lang);
+    FormatEx(stOnline, sizeof(stOnline), "%T", "Status_Online", lang);
+    FormatEx(stLeft, sizeof(stLeft), "%T", "Status_Left", lang);
+
     PrintLine(client, "==============================================================================");
     PrintLine(client, " %s", title);
-    PrintLine(client, " 玩家名                  | 状态   | 打出黑枪 | 次数 | 爆头 | 挨黑枪 | 误杀");
+    PrintLine(client, " %s", header);
     PrintLine(client, "------------------------------------------------------------------------------");
     int len = g_hFFList.Length;
     FFStatRecord rec;
@@ -720,7 +778,7 @@ void PrintFFTableToConsole(int client, const char[] title, bool chapterOnly)
         int tk = chapterOnly ? rec.chapTeamKills : rec.teamKills;
         if (d == 0 && t == 0 && tk == 0) continue;
         PrintLine(client, " %-22s | %-6s | %8d | %4d | %4d | %6d | %4d",
-            rec.name, IsFFKeyOnline(rec.key) ? "在线" : "已退出", d, h, hs, t, tk);
+            rec.name, IsFFKeyOnline(rec.key) ? stOnline : stLeft, d, h, hs, t, tk);
     }
     PrintLine(client, "==============================================================================");
 }
@@ -734,31 +792,47 @@ void PrintLine(int client, const char[] fmt, any ...)
 }
 
 // ============================================================================
-// Weapon & Hitgroup Friendly Names
+// Weapon & Hitgroup Friendly Names (Localized per receiver)
 // ============================================================================
-void GetHitgroupName(int hitgroup, int dmgType, char[] buf, int maxlen)
+void GetHitgroupName(int langClient, int hitgroup, int dmgType, char[] buf, int maxlen)
 {
     if ((dmgType & DMG_BURN) != 0 || (dmgType & DMG_IGNITE) != 0)
     {
-        strcopy(buf, maxlen, "全身(灼烧)");
+        FormatEx(buf, maxlen, "%T", "HG_Burn", langClient);
         return;
     }
     if ((dmgType & DMG_BLAST) != 0 || (dmgType & DMG_BLAST_SURFACE) != 0)
     {
-        strcopy(buf, maxlen, "全身(爆炸)");
+        FormatEx(buf, maxlen, "%T", "HG_Blast", langClient);
         return;
     }
 
     switch (hitgroup)
     {
-        case 1:  strcopy(buf, maxlen, "头部");
-        case 2:  strcopy(buf, maxlen, "胸部");
-        case 3:  strcopy(buf, maxlen, "腹部");
-        case 4:  strcopy(buf, maxlen, "左臂");
-        case 5:  strcopy(buf, maxlen, "右臂");
-        case 6:  strcopy(buf, maxlen, "左腿");
-        case 7:  strcopy(buf, maxlen, "右腿");
-        default: strcopy(buf, maxlen, "身体");
+        case 1:  FormatEx(buf, maxlen, "%T", "HG_Head", langClient);
+        case 2:  FormatEx(buf, maxlen, "%T", "HG_Chest", langClient);
+        case 3:  FormatEx(buf, maxlen, "%T", "HG_Stomach", langClient);
+        case 4:  FormatEx(buf, maxlen, "%T", "HG_LeftArm", langClient);
+        case 5:  FormatEx(buf, maxlen, "%T", "HG_RightArm", langClient);
+        case 6:  FormatEx(buf, maxlen, "%T", "HG_LeftLeg", langClient);
+        case 7:  FormatEx(buf, maxlen, "%T", "HG_RightLeg", langClient);
+        default: FormatEx(buf, maxlen, "%T", "HG_Body", langClient);
+    }
+}
+
+void ResolveWeaponDisplayName(int langClient, const char[] weaponKey, char[] buf, int maxlen)
+{
+    if (StrContains(weaponKey, "Wep_") == 0)
+    {
+        FormatEx(buf, maxlen, "%T", weaponKey, langClient);
+    }
+    else if (weaponKey[0] != '\0')
+    {
+        strcopy(buf, maxlen, weaponKey);
+    }
+    else
+    {
+        FormatEx(buf, maxlen, "%T", "Wep_Unknown", langClient);
     }
 }
 
@@ -766,17 +840,17 @@ void FormatFriendlyWeaponName(int attacker, const char[] rawWeapon, int dmgType,
 {
     if ((dmgType & DMG_BURN) != 0 || (dmgType & DMG_IGNITE) != 0 || StrEqual(rawWeapon, "inferno", false) || StrEqual(rawWeapon, "entityflame", false) || StrEqual(rawWeapon, "molotov", false))
     {
-        strcopy(buf, maxlen, "燃烧瓶/火焰");
+        strcopy(buf, maxlen, "Wep_Fire");
         return;
     }
     if (StrEqual(rawWeapon, "grenade_launcher_projectile", false) || StrEqual(rawWeapon, "grenade_launcher", false))
     {
-        strcopy(buf, maxlen, "榴弹发射器");
+        strcopy(buf, maxlen, "Wep_GrenadeLauncher");
         return;
     }
     if ((dmgType & DMG_BLAST) != 0 || (dmgType & DMG_BLAST_SURFACE) != 0 || StrEqual(rawWeapon, "pipe_bomb", false))
     {
-        strcopy(buf, maxlen, "爆炸物");
+        strcopy(buf, maxlen, "Wep_Blast");
         return;
     }
 
@@ -787,46 +861,46 @@ void FormatFriendlyWeaponName(int attacker, const char[] rawWeapon, int dmgType,
         {
             char meleeName[32];
             GetEntPropString(activeWep, Prop_Data, "m_strMapSetScriptName", meleeName, sizeof(meleeName));
-            if (StrEqual(meleeName, "katana", false))            { strcopy(buf, maxlen, "武士刀"); return; }
-            if (StrEqual(meleeName, "fireaxe", false))           { strcopy(buf, maxlen, "消防斧"); return; }
-            if (StrEqual(meleeName, "machete", false))           { strcopy(buf, maxlen, "砍刀"); return; }
-            if (StrEqual(meleeName, "crowbar", false))           { strcopy(buf, maxlen, "撬棍"); return; }
-            if (StrEqual(meleeName, "frying_pan", false))        { strcopy(buf, maxlen, "平底锅"); return; }
-            if (StrEqual(meleeName, "electric_guitar", false))   { strcopy(buf, maxlen, "电吉他"); return; }
-            if (StrEqual(meleeName, "baseball_bat", false))      { strcopy(buf, maxlen, "棒球棍"); return; }
-            if (StrEqual(meleeName, "cricket_bat", false))       { strcopy(buf, maxlen, "板球拍"); return; }
-            if (StrEqual(meleeName, "golfclub", false))          { strcopy(buf, maxlen, "高尔夫球杆"); return; }
-            if (StrEqual(meleeName, "tonfa", false))             { strcopy(buf, maxlen, "警棍"); return; }
-            if (StrEqual(meleeName, "knife", false))             { strcopy(buf, maxlen, "小刀"); return; }
-            if (StrEqual(meleeName, "shovel", false))            { strcopy(buf, maxlen, "铁铲"); return; }
-            if (StrEqual(meleeName, "pitchfork", false))         { strcopy(buf, maxlen, "草叉"); return; }
+            if (StrEqual(meleeName, "katana", false))            { strcopy(buf, maxlen, "Wep_Katana"); return; }
+            if (StrEqual(meleeName, "fireaxe", false))           { strcopy(buf, maxlen, "Wep_Fireaxe"); return; }
+            if (StrEqual(meleeName, "machete", false))           { strcopy(buf, maxlen, "Wep_Machete"); return; }
+            if (StrEqual(meleeName, "crowbar", false))           { strcopy(buf, maxlen, "Wep_Crowbar"); return; }
+            if (StrEqual(meleeName, "frying_pan", false))        { strcopy(buf, maxlen, "Wep_FryingPan"); return; }
+            if (StrEqual(meleeName, "electric_guitar", false))   { strcopy(buf, maxlen, "Wep_Guitar"); return; }
+            if (StrEqual(meleeName, "baseball_bat", false))      { strcopy(buf, maxlen, "Wep_BaseballBat"); return; }
+            if (StrEqual(meleeName, "cricket_bat", false))       { strcopy(buf, maxlen, "Wep_CricketBat"); return; }
+            if (StrEqual(meleeName, "golfclub", false))          { strcopy(buf, maxlen, "Wep_GolfClub"); return; }
+            if (StrEqual(meleeName, "tonfa", false))             { strcopy(buf, maxlen, "Wep_Tonfa"); return; }
+            if (StrEqual(meleeName, "knife", false))             { strcopy(buf, maxlen, "Wep_Knife"); return; }
+            if (StrEqual(meleeName, "shovel", false))            { strcopy(buf, maxlen, "Wep_Shovel"); return; }
+            if (StrEqual(meleeName, "pitchfork", false))         { strcopy(buf, maxlen, "Wep_Pitchfork"); return; }
         }
-        strcopy(buf, maxlen, "近战武器");
+        strcopy(buf, maxlen, "Wep_Melee");
         return;
     }
 
-    if (StrEqual(rawWeapon, "rifle_ak47", false))        { strcopy(buf, maxlen, "AK-47"); return; }
-    if (StrEqual(rawWeapon, "rifle", false))             { strcopy(buf, maxlen, "M16步枪"); return; }
-    if (StrEqual(rawWeapon, "rifle_desert", false))      { strcopy(buf, maxlen, "三连发SCAR"); return; }
-    if (StrEqual(rawWeapon, "rifle_sg552", false))       { strcopy(buf, maxlen, "SG552步枪"); return; }
-    if (StrEqual(rawWeapon, "rifle_m60", false))         { strcopy(buf, maxlen, "M60机枪"); return; }
-    if (StrEqual(rawWeapon, "smg", false))               { strcopy(buf, maxlen, "UZI冲锋枪"); return; }
-    if (StrEqual(rawWeapon, "smg_silenced", false))      { strcopy(buf, maxlen, "消音冲锋枪"); return; }
-    if (StrEqual(rawWeapon, "smg_mp5", false))           { strcopy(buf, maxlen, "MP5冲锋枪"); return; }
-    if (StrEqual(rawWeapon, "pumpshotgun", false))       { strcopy(buf, maxlen, "木喷"); return; }
-    if (StrEqual(rawWeapon, "shotgun_chrome", false))    { strcopy(buf, maxlen, "铁喷"); return; }
-    if (StrEqual(rawWeapon, "autoshotgun", false))       { strcopy(buf, maxlen, "连喷M1014"); return; }
-    if (StrEqual(rawWeapon, "shotgun_spas", false))      { strcopy(buf, maxlen, "SPAS-12连喷"); return; }
-    if (StrEqual(rawWeapon, "hunting_rifle", false))     { strcopy(buf, maxlen, "木狙"); return; }
-    if (StrEqual(rawWeapon, "sniper_military", false))   { strcopy(buf, maxlen, "连狙G3SG1"); return; }
-    if (StrEqual(rawWeapon, "sniper_awp", false))        { strcopy(buf, maxlen, "AWP狙击枪"); return; }
-    if (StrEqual(rawWeapon, "sniper_scout", false))      { strcopy(buf, maxlen, "鸟狙Scout"); return; }
-    if (StrEqual(rawWeapon, "pistol_magnum", false))     { strcopy(buf, maxlen, "马格南手枪"); return; }
-    if (StrEqual(rawWeapon, "pistol", false))            { strcopy(buf, maxlen, "手枪"); return; }
-    if (StrEqual(rawWeapon, "chainsaw", false))          { strcopy(buf, maxlen, "电锯"); return; }
+    if (StrEqual(rawWeapon, "rifle_ak47", false))        { strcopy(buf, maxlen, "Wep_AK47"); return; }
+    if (StrEqual(rawWeapon, "rifle", false))             { strcopy(buf, maxlen, "Wep_M16"); return; }
+    if (StrEqual(rawWeapon, "rifle_desert", false))      { strcopy(buf, maxlen, "Wep_SCAR"); return; }
+    if (StrEqual(rawWeapon, "rifle_sg552", false))       { strcopy(buf, maxlen, "Wep_SG552"); return; }
+    if (StrEqual(rawWeapon, "rifle_m60", false))         { strcopy(buf, maxlen, "Wep_M60"); return; }
+    if (StrEqual(rawWeapon, "smg", false))               { strcopy(buf, maxlen, "Wep_UZI"); return; }
+    if (StrEqual(rawWeapon, "smg_silenced", false))      { strcopy(buf, maxlen, "Wep_Mac10"); return; }
+    if (StrEqual(rawWeapon, "smg_mp5", false))           { strcopy(buf, maxlen, "Wep_MP5"); return; }
+    if (StrEqual(rawWeapon, "pumpshotgun", false))       { strcopy(buf, maxlen, "Wep_PumpShotgun"); return; }
+    if (StrEqual(rawWeapon, "shotgun_chrome", false))    { strcopy(buf, maxlen, "Wep_ChromeShotgun"); return; }
+    if (StrEqual(rawWeapon, "autoshotgun", false))       { strcopy(buf, maxlen, "Wep_AutoShotgun"); return; }
+    if (StrEqual(rawWeapon, "shotgun_spas", false))      { strcopy(buf, maxlen, "Wep_SPAS12"); return; }
+    if (StrEqual(rawWeapon, "hunting_rifle", false))     { strcopy(buf, maxlen, "Wep_HuntingRifle"); return; }
+    if (StrEqual(rawWeapon, "sniper_military", false))   { strcopy(buf, maxlen, "Wep_MilitarySniper"); return; }
+    if (StrEqual(rawWeapon, "sniper_awp", false))        { strcopy(buf, maxlen, "Wep_AWP"); return; }
+    if (StrEqual(rawWeapon, "sniper_scout", false))      { strcopy(buf, maxlen, "Wep_Scout"); return; }
+    if (StrEqual(rawWeapon, "pistol_magnum", false))     { strcopy(buf, maxlen, "Wep_Magnum"); return; }
+    if (StrEqual(rawWeapon, "pistol", false))            { strcopy(buf, maxlen, "Wep_Pistol"); return; }
+    if (StrEqual(rawWeapon, "chainsaw", false))          { strcopy(buf, maxlen, "Wep_Chainsaw"); return; }
     if (StrEqual(rawWeapon, "prop_minigun", false) || StrEqual(rawWeapon, "prop_minigun_l4d1", false))
     {
-        strcopy(buf, maxlen, "固定机枪");
+        strcopy(buf, maxlen, "Wep_Minigun");
         return;
     }
 
@@ -836,7 +910,7 @@ void FormatFriendlyWeaponName(int attacker, const char[] rawWeapon, int dmgType,
     }
     else
     {
-        strcopy(buf, maxlen, "未知武器");
+        strcopy(buf, maxlen, "Wep_Unknown");
     }
 }
 
@@ -921,4 +995,139 @@ void ResetAllFFStats()
 {
     g_hFFList.Clear();
     g_hFFMap.Clear();
+}
+
+// ============================================================================
+// Friendly Fire Counter-Mutiny Invite (Optional, respects Core slot limits)
+// ============================================================================
+void TryTriggerFFRevengeInvite(int victim, int dmg)
+{
+    if (!g_cvRevengeEnable.BoolValue || !Mutiny_IsCoreAvailable())
+    {
+        return;
+    }
+    if (!Mutiny_IsValidHuman(victim) || GetClientTeam(victim) != MUTINY_TEAM_SURVIVOR || !IsPlayerAlive(victim))
+    {
+        return;
+    }
+    if (Mutiny_IsMutinied(victim) || !Mutiny_GetClientOptIn(victim))
+    {
+        return;
+    }
+
+    g_iFFRevengeAccum[victim] += dmg;
+    int threshold = g_cvRevengeThreshold.IntValue;
+    if (g_iFFRevengeAccum[victim] < threshold)
+    {
+        return;
+    }
+
+    float now = GetGameTime();
+    if (now < g_fFFRevengeNextTime[victim] || g_bFFRevengePromptOpen[victim])
+    {
+        return;
+    }
+
+    int totalTaken = g_iFFRevengeAccum[victim];
+    g_iFFRevengeAccum[victim] = 0;
+    g_fFFRevengeNextTime[victim] = now + g_cvRevengeCooldown.FloatValue;
+
+    char deny[128];
+    if (!Mutiny_CanTurn(victim, MutinyReason_FFKing, 0, deny, sizeof(deny), false, false))
+    {
+        Mutiny_PrintToChatTag(victim, "%t", "FF_Revenge_Failed", deny);
+        return;
+    }
+
+    g_bFFRevengePromptOpen[victim] = true;
+    Mutiny_PrintToChatTag(victim, "%t", "FF_Revenge_PromptChat", totalTaken);
+    ShowFFRevengeMenu(victim, totalTaken);
+}
+
+void ShowFFRevengeMenu(int client, int totalTaken)
+{
+    Menu menu = new Menu(MenuHandler_FFRevenge);
+    menu.SetTitle("%T", "FF_Revenge_MenuTitle", client, totalTaken);
+    Mutiny_AddMenuItemT(menu, "0",  client, "%t", "FF_Revenge_MenuRandom");
+    Mutiny_AddMenuItemT(menu, "3",  client, "%t", "Class_Hunter");
+    Mutiny_AddMenuItemT(menu, "5",  client, "%t", "Class_Jockey");
+    Mutiny_AddMenuItemT(menu, "6",  client, "%t", "Class_Charger");
+    Mutiny_AddMenuItemT(menu, "1",  client, "%t", "Class_Smoker");
+    Mutiny_AddMenuItemT(menu, "2",  client, "%t", "Class_Boomer");
+    Mutiny_AddMenuItemT(menu, "4",  client, "%t", "Class_Spitter");
+    Mutiny_AddMenuItemT(menu, "no", client, "%t", "FF_Revenge_MenuDecline");
+    menu.ExitButton = true;
+    if (!menu.Display(client, 15))
+    {
+        g_bFFRevengePromptOpen[client] = false;
+    }
+}
+
+public int MenuHandler_FFRevenge(Menu menu, MenuAction action, int client, int item)
+{
+    if (action == MenuAction_End)
+    {
+        delete menu;
+    }
+    else if (action == MenuAction_Cancel)
+    {
+        if (client > 0 && client <= MaxClients)
+        {
+            g_bFFRevengePromptOpen[client] = false;
+        }
+    }
+    else if (action == MenuAction_Select && Mutiny_IsValidHuman(client))
+    {
+        g_bFFRevengePromptOpen[client] = false;
+
+        char info[8];
+        menu.GetItem(item, info, sizeof(info));
+        if (StrEqual(info, "no"))
+        {
+            Mutiny_PrintToChatTag(client, "%t", "FF_Revenge_Declined");
+            return 0;
+        }
+
+        if (!Mutiny_IsCoreAvailable() || !g_cvEnable.BoolValue || !g_cvRevengeEnable.BoolValue)
+        {
+            Mutiny_PrintToChatTag(client, "%t", "FF_Revenge_FailedGeneric");
+            return 0;
+        }
+
+        int zc = StringToInt(info);
+        if (zc < MUTINY_ZC_SMOKER || zc > MUTINY_ZC_CHARGER)
+        {
+            zc = GetRandomInt(MUTINY_ZC_SMOKER, MUTINY_ZC_CHARGER);
+        }
+
+        char deny[128];
+        if (!Mutiny_CanTurn(client, MutinyReason_FFKing, zc, deny, sizeof(deny), false, false))
+        {
+            Mutiny_PrintToChatTag(client, "%t", "FF_Revenge_Failed", deny);
+            return 0;
+        }
+
+        bool ok = Mutiny_RequestTurn(
+            client,
+            MutinyReason_FFKing,
+            MutinySpawn_Ghost,
+            zc,
+            g_cvRevengeDuration.FloatValue,
+            0,
+            false,
+            false,
+            g_cvRevengeMaxSpawns.IntValue
+        );
+        if (ok)
+        {
+            char zName[32];
+            Mutiny_GetZombieName(zc, zName, sizeof(zName));
+            Mutiny_PrintToChatTag(client, "%t", "FF_Revenge_Success", zName);
+        }
+        else
+        {
+            Mutiny_PrintToChatTag(client, "%t", "FF_Revenge_FailedGeneric");
+        }
+    }
+    return 0;
 }

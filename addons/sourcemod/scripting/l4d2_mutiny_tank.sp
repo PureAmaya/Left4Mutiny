@@ -231,12 +231,12 @@ public Action Timer_TankFrustrationTick(Handle timer)
 
         if (remain <= 5.0)
         {
-            PrintCenterText(i, "坦克控制权即将丢失: %d 秒 (攻击生还者可重置)", RoundToCeil(remain));
+            PrintCenterText(i, "%T", "Tank_FrustCenter", i, RoundToCeil(remain));
         }
         else if (remain <= 10.0 && g_iTankWarnedStage[i] == 0)
         {
             g_iTankWarnedStage[i] = 1;
-            PrintHintText(i, "警告：请尽快攻击生还者！还有 %.0f 秒未命中将自动交还坦克给 AI！", remain);
+            Mutiny_PrintHintText(i, "%t", "Tank_FrustHint", RoundToCeil(remain));
         }
     }
 
@@ -256,8 +256,8 @@ public Action Timer_ShowTankControlPrompt(Handle timer, any userid)
         return Plugin_Stop;
     }
 
-    PrintToChat(client, "%T 你正在控制 \x03Tank\x01！输入 \x04!mpasstank\x01 可转交给队友或交给 AI。", "Tag", client);
-    PrintHintText(client, "你正在控制 Tank！输入 !mpasstank 可转交队友或交给 AI");
+    Mutiny_PrintToChatTag(client, "%t", "Tank_ControlChat");
+    Mutiny_PrintHintText(client, "%t", "Tank_ControlHint");
 
     if (g_cvAutoPromptMenu.BoolValue)
     {
@@ -425,7 +425,7 @@ public Action Timer_HandleNewAITank(Handle timer, any tankUserId)
     {
         BroadcastTankIncomingWarning(0, 0.0);
     }
-    PrintToChatAll("%T 场上出现了一只 \x03Tank\x01！输入 \x04!mtank\x01 申请接管！", "Tag", LANG_SERVER);
+    Mutiny_PrintToChatAllTag("%t", "Tank_OfferBroadcast");
     g_hOfferTimer = CreateTimer(g_cvOfferDuration.FloatValue, Timer_OfferExpired, _, TIMER_FLAG_NO_MAPCHANGE);
     return Plugin_Stop;
 }
@@ -474,22 +474,22 @@ void BroadcastTankIncomingWarning(int upcomingPlayer, float delaySecs)
         int secs = RoundToCeil(delaySecs);
         if (secs > 0)
         {
-            PrintToChatAll("%T \x03[警告] Tank 来袭！\x01 \x05%N\x01 将在 \x04%d 秒后\x01成为 \x03Tank\x01，全员注意迎战！", "Tag", LANG_SERVER, upcomingPlayer, secs);
-            PrintCenterTextAll("[警告] Tank 来袭！%N 将在 %d 秒后成为 Tank！", upcomingPlayer, secs);
-            PrintHintTextToAll("[警告] Tank 即将到来！%N 即将变身为 Tank (%d秒)...", upcomingPlayer, secs);
+            Mutiny_PrintToChatAllTag("%t", "Tank_WarnDelayChat", upcomingPlayer, secs);
+            Mutiny_PrintCenterTextAll("%t", "Tank_WarnDelayCenter", upcomingPlayer, secs);
+            Mutiny_PrintHintTextToAll("%t", "Tank_WarnDelayHint", upcomingPlayer, secs);
         }
         else
         {
-            PrintToChatAll("%T \x03[警告] Tank 来袭！\x01 \x05%N\x01 即将驾驶 \x03Tank\x01 登场，全员注意迎战！", "Tag", LANG_SERVER, upcomingPlayer);
-            PrintCenterTextAll("[警告] Tank 来袭！%N 即将成为 Tank！", upcomingPlayer);
-            PrintHintTextToAll("[警告] Tank 即将到来！%N 即将变身为 Tank！", upcomingPlayer);
+            Mutiny_PrintToChatAllTag("%t", "Tank_WarnNowChat", upcomingPlayer);
+            Mutiny_PrintCenterTextAll("%t", "Tank_WarnNowCenter", upcomingPlayer);
+            Mutiny_PrintHintTextToAll("%t", "Tank_WarnNowHint", upcomingPlayer);
         }
     }
     else
     {
-        PrintToChatAll("%T \x03[警告] Tank 来袭！\x01 前方检测到 \x03Tank\x01 正在接近，全员做好战斗准备！", "Tag", LANG_SERVER);
-        PrintCenterTextAll("[警告] Tank 来袭！全员做好战斗准备！");
-        PrintHintTextToAll("[警告] 前方出现 Tank，注意走位与集火！");
+        Mutiny_PrintToChatAllTag("%t", "Tank_WarnGenericChat");
+        Mutiny_PrintCenterTextAll("%t", "Tank_WarnGenericCenter");
+        Mutiny_PrintHintTextToAll("%t", "Tank_WarnGenericHint");
     }
 
     if (g_cvWarnSound.BoolValue)
@@ -512,7 +512,7 @@ public Action Cmd_TankMenuOrApply(int client, int args)
     if (!Mutiny_IsValidHuman(client)) return Plugin_Handled;
     if (!Mutiny_IsCoreAvailable() || !g_cvEnable.BoolValue)
     {
-        PrintToChat(client, "%T 接管坦克功能当前已关闭。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_Disabled");
         return Plugin_Handled;
     }
 
@@ -521,7 +521,7 @@ public Action Cmd_TankMenuOrApply(int client, int args)
     {
         if (!g_cvAllowPass.BoolValue && !g_cvAllowReturnAI.BoolValue)
         {
-            PrintToChat(client, "%T 当前未开启坦克转交功能。", "Tag", client);
+            Mutiny_PrintToChatTag(client, "%t", "Tank_PassDisabled");
             return Plugin_Handled;
         }
         ShowTankControlMenu(client, 20, false);
@@ -538,13 +538,13 @@ public Action Cmd_TankMenuOrApply(int client, int args)
         }
         else
         {
-            PrintToChat(client, "%T 这只坦克已无法接管。", "Tag", client);
+            Mutiny_PrintToChatTag(client, "%t", "Tank_OfferUnavailable");
             CloseOffer();
         }
         return Plugin_Handled;
     }
 
-    PrintToChat(client, "%T 当前没有可操作的坦克（控制坦克时可输入 !mpasstank 转交队友或交给 AI）。", "Tag", client);
+    Mutiny_PrintToChatTag(client, "%t", "Tank_NoActiveTank");
     return Plugin_Handled;
 }
 
@@ -553,17 +553,17 @@ public Action Cmd_PassTankMenu(int client, int args)
     if (!Mutiny_IsValidHuman(client)) return Plugin_Handled;
     if (!Mutiny_IsCoreAvailable() || !g_cvEnable.BoolValue)
     {
-        PrintToChat(client, "%T 接管坦克功能当前已关闭。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_Disabled");
         return Plugin_Handled;
     }
     if (!g_cvAllowPass.BoolValue && !g_cvAllowReturnAI.BoolValue)
     {
-        PrintToChat(client, "%T 当前未开启坦克转交功能。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_PassDisabled");
         return Plugin_Handled;
     }
     if (!IsClientControllingTank(client))
     {
-        PrintToChat(client, "%T 只有正在控制 Tank 的玩家才能使用 !mpasstank。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_NotControlling");
         return Plugin_Handled;
     }
 
@@ -584,23 +584,23 @@ void ShowTankControlMenu(int client, int displayTime = 20, bool isAutoPopup = fa
     Menu menu = new Menu(MenuHandler_TankControl);
     if (isAutoPopup)
     {
-        menu.SetTitle("你已成为 Tank！请选择转交方式（%d秒无操作自动关闭）：", displayTime);
+        menu.SetTitle("%T", "Tank_Menu_AutoTitle", client, displayTime);
     }
     else
     {
-        menu.SetTitle("Tank 控制权转交（!mpasstank）：");
+        menu.SetTitle("%T", "Tank_Menu_Title", client);
     }
 
     if (g_cvAllowPass.BoolValue)
     {
-        menu.AddItem("pass_pick",   "指定玩家 — 选择一名队友转交");
-        menu.AddItem("pass_random", "随机玩家 — 随机转交给一名队友");
+        Mutiny_AddMenuItemT(menu, "pass_pick",   client, "%t", "Tank_Menu_PickPlayer");
+        Mutiny_AddMenuItemT(menu, "pass_random", client, "%t", "Tank_Menu_RandomPlayer");
     }
     if (g_cvAllowReturnAI.BoolValue)
     {
-        menu.AddItem("ai", "交给 AI — 交还给 AI 并返回幸存者");
+        Mutiny_AddMenuItemT(menu, "ai", client, "%t", "Tank_Menu_HandAI");
     }
-    menu.AddItem("keep", "继续驾驶 — 关闭菜单");
+    Mutiny_AddMenuItemT(menu, "keep", client, "%t", "Tank_Menu_Keep");
     menu.ExitButton = true;
     menu.Display(client, displayTime);
 }
@@ -621,15 +621,15 @@ public int MenuHandler_TankControl(Menu menu, MenuAction action, int client, int
             if (!g_cvAllowPass.BoolValue) return 0;
             if (!IsTankHpAboveMinPassPct(client))
             {
-                PrintToChat(client, "%T 当前 Tank 血量过低，无法转交给队友（可输入 !mpasstank 选择交给 AI）。", "Tag", client);
+                Mutiny_PrintToChatTag(client, "%t", "Tank_PassLowHp");
                 return 0;
             }
             if (Mutiny_IsInSafeRoomBlockZone())
             {
-                PrintToChat(client, "%T 队伍已接近终点安全屋，无法转交给队友（可输入 !mpasstank 选择交给 AI）。", "Tag", client);
+                Mutiny_PrintToChatTag(client, "%t", "Tank_PassSafeRoom");
                 return 0;
             }
-            RequestFrame(Frame_OpenPassTankPickMenu, GetClientUserId(client));
+            CreateTimer(0.1, Timer_OpenPassTankPickMenu, GetClientUserId(client), TIMER_FLAG_NO_MAPCHANGE);
         }
         else if (StrEqual(info, "pass_random"))
         {
@@ -645,28 +645,20 @@ public int MenuHandler_TankControl(Menu menu, MenuAction action, int client, int
     return 0;
 }
 
-public void Frame_OpenTankControlMenu(any userid)
-{
-    int client = GetClientOfUserId(userid);
-    if (IsClientControllingTank(client))
-    {
-        ShowTankControlMenu(client, 20, false);
-    }
-}
-
-public void Frame_OpenPassTankPickMenu(any userid)
+public Action Timer_OpenPassTankPickMenu(Handle timer, any userid)
 {
     int client = GetClientOfUserId(userid);
     if (IsClientControllingTank(client))
     {
         ShowPassTankPickMenu(client);
     }
+    return Plugin_Stop;
 }
 
 void ShowPassTankPickMenu(int client)
 {
     Menu menu = new Menu(MenuHandler_PassTankPick);
-    menu.SetTitle("选择要转让坦克的生还者玩家：");
+    menu.SetTitle("%T", "Tank_Menu_PickTitle", client);
 
     int added = 0;
     char uidStr[16], label[64];
@@ -687,11 +679,11 @@ void ShowPassTankPickMenu(int client)
     if (added == 0)
     {
         delete menu;
-        PrintToChat(client, "%T 当前没有其他可转交的队友（可输入 !mpasstank 选择交给 AI）。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_PassNoTarget");
         return;
     }
 
-    menu.ExitBackButton = true;
+    Mutiny_AddMenuItemT(menu, "back", client, "%t", "Menu_Back");
     menu.ExitButton = true;
     menu.Display(client, 15);
 }
@@ -702,14 +694,15 @@ public int MenuHandler_PassTankPick(Menu menu, MenuAction action, int client, in
     {
         delete menu;
     }
-    else if (action == MenuAction_Cancel && item == MenuCancel_ExitBack && IsClientControllingTank(client))
-    {
-        RequestFrame(Frame_OpenTankControlMenu, GetClientUserId(client));
-    }
     else if (action == MenuAction_Select && IsClientControllingTank(client))
     {
         char uidStr[16];
         menu.GetItem(item, uidStr, sizeof(uidStr));
+        if (StrEqual(uidStr, "back"))
+        {
+            ShowTankControlMenu(client, 20, false);
+            return 0;
+        }
         int target = GetClientOfUserId(StringToInt(uidStr));
         if (!Mutiny_IsValidHuman(target) || GetClientTeam(target) != MUTINY_TEAM_SURVIVOR || !IsPlayerAlive(target)
             || GetEntProp(target, Prop_Send, "m_isIncapacitated") == 1 || GetEntProp(target, Prop_Send, "m_isHangingFromLedge") == 1
@@ -717,7 +710,7 @@ public int MenuHandler_PassTankPick(Menu menu, MenuAction action, int client, in
             || Mutiny_GetRemainingCooldown(target) > 0.0 || Mutiny_IsInSafeRoomBlockZone()
             || !IsTankHpAboveMinPassPct(client))
         {
-            PrintToChat(client, "%T 当前无法转交给该玩家，请重新选择或输入 !mpasstank 选择交给 AI。", "Tag", client);
+            Mutiny_PrintToChatTag(client, "%t", "Tank_PassTargetInvalid");
             return 0;
         }
         ExecutePassTankToTarget(client, target);
@@ -738,12 +731,12 @@ void ExecuteReturnTankToAIWithReason(int client, bool isFrustrationTimeout)
 
     if (isFrustrationTimeout)
     {
-        PrintToChatAll("%T \x05%N\x01 长时间未攻击到生还者，坦克控制权已自动交还给 \x03AI\x01！", "Tag", LANG_SERVER, client);
-        PrintHintText(client, "你长时间未攻击生还者，坦克已自动交还给 AI，你已回归幸存者！");
+        Mutiny_PrintToChatAllTag("%t", "Tank_FrustLostAll", client);
+        Mutiny_PrintHintText(client, "%t", "Tank_FrustLostHint");
     }
     else
     {
-        PrintToChatAll("%T \x05%N\x01 放弃了坦克控制权，已将坦克交还给 \x03AI\x01！", "Tag", LANG_SERVER, client);
+        Mutiny_PrintToChatAllTag("%t", "Tank_HandedToAIAll", client);
     }
     Mutiny_ForceReturn(client, MutinyReturn_TankHandToAI);
 }
@@ -752,19 +745,19 @@ void ExecutePassTankToRandomSurvivor(int client)
 {
     if (!IsTankHpAboveMinPassPct(client))
     {
-        PrintToChat(client, "%T 当前 Tank 血量过低，无法转交给队友（可输入 !mpasstank 选择交给 AI）。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_PassLowHp");
         return;
     }
     if (Mutiny_IsInSafeRoomBlockZone())
     {
-        PrintToChat(client, "%T 队伍已接近终点安全屋，无法转交给队友（可输入 !mpasstank 选择交给 AI）。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_PassSafeRoom");
         return;
     }
 
     int nextPlayer = PickRandomEligibleSurvivor(client);
     if (nextPlayer <= 0)
     {
-        PrintToChat(client, "%T 当前没有其他可转交的队友（可输入 !mpasstank 选择交给 AI）。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Tank_PassNoTarget");
         return;
     }
 
@@ -780,7 +773,7 @@ void ExecutePassTankToTarget(int client, int nextPlayer)
     g_bSuppressNextTankSpawn = true;
     g_fSuppressUntil = GetGameTime() + 2.5;
 
-    PrintToChatAll("%T \x05%N\x01 将 \x03Tank\x01 控制权转交给了 \x05%N\x01！", "Tag", LANG_SERVER, client, nextPlayer);
+    Mutiny_PrintToChatAllTag("%t", "Tank_PassedAll", client, nextPlayer);
     Mutiny_ForceReturn(client, MutinyReturn_TankHandToAI);
 
     // Step 2: After AI Tank stabilizes and restores original maxHP (0.30s), hand it cleanly to nextPlayer
@@ -885,11 +878,11 @@ void AssignTankToClient(int client, int tank, bool isPass)
         g_iTankPlayedCount[client]++;
         if (isPass)
         {
-            PrintHintText(client, "你接过了转交的 Tank！输入 !mpasstank 可转交队友或交给 AI");
+            Mutiny_PrintHintText(client, "%t", "Tank_ReceivedPassHint");
         }
         else
         {
-            PrintHintText(client, "你已被选中控制 Tank！输入 !mpasstank 可转交队友或交给 AI");
+            Mutiny_PrintHintText(client, "%t", "Tank_AssignedHint");
         }
     }
 }
@@ -897,9 +890,9 @@ void AssignTankToClient(int client, int tank, bool isPass)
 void ShowTankOfferMenu(int client)
 {
     Menu menu = new Menu(MenuHandler_TankOffer);
-    menu.SetTitle("场上出现了一只 Tank，是否申请接管？");
-    menu.AddItem("yes", "[接管] 申请接管坦克！");
-    menu.AddItem("no",  "不了，我专心当幸存者");
+    menu.SetTitle("%T", "Tank_OfferMenu_Title", client);
+    Mutiny_AddMenuItemT(menu, "yes", client, "%t", "Tank_OfferMenu_Yes");
+    Mutiny_AddMenuItemT(menu, "no",  client, "%t", "Tank_OfferMenu_No");
     menu.ExitButton = true;
     menu.Display(client, RoundToFloor(g_cvOfferDuration.FloatValue));
 }

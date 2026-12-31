@@ -29,7 +29,7 @@ jobs:
                    /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/translations \
                    /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/scripting \
                    /tmp/l4m_pkg/Left4Mutiny/left4dead2/cfg/sourcemod
-          cp README.md LICENSE CHANGELOG.md /tmp/l4m_pkg/Left4Mutiny/
+          cp README.md README_EN.md LICENSE CHANGELOG.md /tmp/l4m_pkg/Left4Mutiny/
           cp build/plugins/*.smx /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/plugins/
           cp addons/sourcemod/translations/l4d2_mutiny.phrases.txt /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/translations/
           cp -r addons/sourcemod/scripting/* /tmp/l4m_pkg/Left4Mutiny/left4dead2/addons/sourcemod/scripting/

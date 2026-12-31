@@ -96,7 +96,7 @@ public Action Cmd_CancelPending(int client, int args)
     if (g_bPendingTurn[client])
     {
         CancelPending(client, true);
-        PrintToChatAll("%T \x05%N\x01 临时反悔，取消了叛变计划！", "Tag", LANG_SERVER, client);
+        Mutiny_PrintToChatAllTag("%t", "Vol_CancelledAll", client);
         return Plugin_Handled;
     }
 
@@ -106,7 +106,7 @@ public Action Cmd_CancelPending(int client, int args)
         return Plugin_Handled;
     }
 
-    PrintToChat(client, "%T 你当前不在反水状态或倒计时中。", "Tag", client);
+    Mutiny_PrintToChatTag(client, "%t", "Vol_NotInMutiny");
     return Plugin_Handled;
 }
 
@@ -116,26 +116,26 @@ public Action Cmd_VoluntaryMutiny(int client, int args)
 
     if (!Mutiny_IsCoreAvailable() || !g_cvEnable.BoolValue)
     {
-        PrintToChat(client, "%T 主动反水功能当前已关闭。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Vol_Disabled");
         return Plugin_Handled;
     }
     if (g_bPendingTurn[client])
     {
-        PrintToChat(client, "%T 你已经在叛变倒计时中，请稍候（输入 !mcancel 可取消）。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Vol_AlreadyPending");
         return Plugin_Handled;
     }
 
     float cd = g_fNextUse[client] - GetGameTime();
     if (cd > 0.0)
     {
-        PrintToChat(client, "%T 主动反水冷却中，还需等待 %.0f 秒。", "Tag", client, cd);
+        Mutiny_PrintToChatTag(client, "%t", "Vol_Cooldown", RoundToCeil(cd));
         return Plugin_Handled;
     }
 
     char deny[128];
     if (!Mutiny_CanTurn(client, MutinyReason_Voluntary, 0, deny, sizeof(deny), true, false))
     {
-        PrintToChat(client, "%T %s", "Tag", client, deny);
+        Mutiny_PrintToChatTag(client, "%s", deny);
         return Plugin_Handled;
     }
 
@@ -175,14 +175,14 @@ public Action Cmd_VoluntaryMutiny(int client, int args)
 void ShowClassMenu(int client)
 {
     Menu menu = new Menu(MenuHandler_Class);
-    menu.SetTitle("选择你要叛变扮演的特感 (申请后将全房预警)：");
-    menu.AddItem("0", "[随机] 随机盲盒特感 (刺激推荐)");
-    menu.AddItem("3", "Hunter (飞扑刺客)");
-    menu.AddItem("5", "Jockey (骑头恶霸)");
-    menu.AddItem("6", "Charger (牛牛冲锋)");
-    menu.AddItem("1", "Smoker (长舌拉人)");
-    menu.AddItem("2", "Boomer (泼胆胖子)");
-    menu.AddItem("4", "Spitter (口水酸液)");
+    menu.SetTitle("%T", "Vol_Menu_Title", client);
+    Mutiny_AddMenuItemT(menu, "0", client, "%t", "Vol_Menu_Random");
+    Mutiny_AddMenuItemT(menu, "3", client, "%t", "Class_Hunter");
+    Mutiny_AddMenuItemT(menu, "5", client, "%t", "Class_Jockey");
+    Mutiny_AddMenuItemT(menu, "6", client, "%t", "Class_Charger");
+    Mutiny_AddMenuItemT(menu, "1", client, "%t", "Class_Smoker");
+    Mutiny_AddMenuItemT(menu, "2", client, "%t", "Class_Boomer");
+    Mutiny_AddMenuItemT(menu, "4", client, "%t", "Class_Spitter");
     menu.ExitButton = true;
     menu.Display(client, 15);
 }
@@ -214,7 +214,7 @@ void StartPendingMutiny(int client, int zombieClass)
     char deny[128];
     if (!Mutiny_CanTurn(client, MutinyReason_Voluntary, zombieClass, deny, sizeof(deny), true, false))
     {
-        PrintToChat(client, "%T %s", "Tag", client, deny);
+        Mutiny_PrintToChatTag(client, "%s", deny);
         return;
     }
 
@@ -233,7 +233,7 @@ void StartPendingMutiny(int client, int zombieClass)
 
     char zName[32];
     Mutiny_GetZombieName(zombieClass, zName, sizeof(zName));
-    PrintHintText(client, "叛变已启动！%.0f 秒后你将化身 %s（输入 !mcancel 可取消）", delay, zName);
+    Mutiny_PrintHintText(client, "%t", "Vol_CountdownHint", RoundToCeil(delay), zName);
 
     delete g_hDelayTimer[client];
     g_hDelayTimer[client] = CreateTimer(delay, Timer_CompleteTurn, GetClientUserId(client), TIMER_FLAG_NO_MAPCHANGE);
@@ -259,7 +259,7 @@ public Action Timer_CompleteTurn(Handle timer, any userid)
 
     if (!Mutiny_IsCoreAvailable() || Mutiny_IsInSafeRoomBlockZone() || !IsPlayerAlive(client))
     {
-        PrintToChat(client, "%T 队伍已接近终点安全屋或你已阵亡，本次叛变已取消。", "Tag", client);
+        Mutiny_PrintToChatTag(client, "%t", "Vol_CancelledSafeOrDead");
         return Plugin_Stop;
     }
 
@@ -291,7 +291,7 @@ void CancelPending(int client, bool notifyClient)
     delete g_hDelayTimer[client];
     if (g_bPendingTurn[client] && notifyClient && Mutiny_IsValidHuman(client))
     {
-        PrintHintText(client, "你的反水倒计时已取消。");
+        Mutiny_PrintHintText(client, "%t", "Vol_CountdownCancelledHint");
     }
     g_bPendingTurn[client] = false;
     g_iPendingClass[client] = 0;
