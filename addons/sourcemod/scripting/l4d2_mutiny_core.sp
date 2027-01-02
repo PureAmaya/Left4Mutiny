@@ -896,13 +896,10 @@ void ShowRespawnCountdownText(int client, int secsLeft)
 {
     if (g_bWasDeadUnrescued[client] && g_cvInfiniteDeadBeforeRescue.BoolValue)
     {
-        PrintCenterText(client, "%T", "Core_RespawnCenterDead", client, secsLeft, g_iDeathCount[client]);
         Mutiny_PrintHintText(client, "%t", "Core_RespawnHintDead", secsLeft);
     }
     else
     {
-        int left = g_iMaxSpawns[client] - g_iDeathCount[client];
-        PrintCenterText(client, "%T", "Core_RespawnCenterLeft", client, secsLeft, left);
         Mutiny_PrintHintText(client, "%t", "Core_RespawnHintLeft", g_iDeathCount[client], g_iMaxSpawns[client], secsLeft);
     }
 }

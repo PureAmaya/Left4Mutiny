@@ -275,13 +275,11 @@ public void Mutiny_OnPreAnnounce(int client, MutinyReason reason, int zombieClas
     if (secs > 0)
     {
         Mutiny_PrintToChatAllTag("%t", "PreAnnounce_Voluntary", client, zName, secs);
-        Mutiny_PrintCenterTextAll("%t", "Ann_PreWarn_DelayCenter", client, secs, zName);
         Mutiny_PrintHintTextToAll("%t", "Ann_PreWarn_DelayHint", client, zName, secs);
     }
     else
     {
         Mutiny_PrintToChatAllTag("%t", "Ann_PreWarn_NowChat", client, zName);
-        Mutiny_PrintCenterTextAll("%t", "Ann_PreWarn_NowCenter", client, zName);
         Mutiny_PrintHintTextToAll("%t", "Ann_PreWarn_NowHint", client, zName);
     }
     PlayFunSound(SOUND_WARN);
@@ -314,13 +312,11 @@ public void Mutiny_OnStartPost(int client, MutinyReason reason, int zombieClass,
         case MutinyReason_Voluntary:
         {
             Mutiny_PrintToChatAllTag("%t", "Start_Voluntary", client, zName);
-            Mutiny_PrintCenterTextAll("%t", "Ann_Start_VolCenter", client, zName);
             Mutiny_PrintHintTextToAll("%t", "Ann_Start_VolHint", client, zName);
         }
         case MutinyReason_TankTakeOver:
         {
             Mutiny_PrintToChatAllTag("%t", "Start_Tank", client);
-            Mutiny_PrintCenterTextAll("%t", "Ann_Start_TankCenter", client);
             Mutiny_PrintHintTextToAll("%t", "Ann_Start_TankHint", client);
         }
         case MutinyReason_DeathRevenge:
@@ -329,26 +325,22 @@ public void Mutiny_OnStartPost(int client, MutinyReason reason, int zombieClass,
             if (Mutiny_IsValidHuman(killer))
             {
                 Mutiny_PrintToChatAllTag("%t", "Start_Revenge_TK", client, killer, zName);
-                Mutiny_PrintCenterTextAll("%t", "Ann_Start_RevTKCenter", client, zName);
                 Mutiny_PrintHintTextToAll("%t", "Ann_Start_RevTKHint", client, zName);
             }
             else
             {
                 Mutiny_PrintToChatAllTag("%t", "Start_Revenge_Any", client, zName);
-                Mutiny_PrintCenterTextAll("%t", "Ann_Start_RevAnyCenter", client, zName);
                 Mutiny_PrintHintTextToAll("%t", "Ann_Start_RevAnyHint", client, zName);
             }
         }
         case MutinyReason_FFKing:
         {
             Mutiny_PrintToChatAllTag("%t", "Start_FFKing", client, zName);
-            Mutiny_PrintCenterTextAll("%t", "Ann_Start_FFCenter", client, zName);
             Mutiny_PrintHintTextToAll("%t", "Ann_Start_FFHint", client, zName);
         }
         default:
         {
             Mutiny_PrintToChatAllTag("%t", "Ann_Start_DefaultChat", client, zName);
-            Mutiny_PrintCenterTextAll("%t", "Ann_Start_VolCenter", client, zName);
             Mutiny_PrintHintTextToAll("%t", "Ann_Start_VolHint", client, zName);
         }
     }

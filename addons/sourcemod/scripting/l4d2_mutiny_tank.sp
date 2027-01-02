@@ -231,7 +231,7 @@ public Action Timer_TankFrustrationTick(Handle timer)
 
         if (remain <= 5.0)
         {
-            PrintCenterText(i, "%T", "Tank_FrustCenter", i, RoundToCeil(remain));
+            Mutiny_PrintHintText(i, "%t", "Tank_FrustCenter", RoundToCeil(remain));
         }
         else if (remain <= 10.0 && g_iTankWarnedStage[i] == 0)
         {
@@ -475,20 +475,17 @@ void BroadcastTankIncomingWarning(int upcomingPlayer, float delaySecs)
         if (secs > 0)
         {
             Mutiny_PrintToChatAllTag("%t", "Tank_WarnDelayChat", upcomingPlayer, secs);
-            Mutiny_PrintCenterTextAll("%t", "Tank_WarnDelayCenter", upcomingPlayer, secs);
             Mutiny_PrintHintTextToAll("%t", "Tank_WarnDelayHint", upcomingPlayer, secs);
         }
         else
         {
             Mutiny_PrintToChatAllTag("%t", "Tank_WarnNowChat", upcomingPlayer);
-            Mutiny_PrintCenterTextAll("%t", "Tank_WarnNowCenter", upcomingPlayer);
             Mutiny_PrintHintTextToAll("%t", "Tank_WarnNowHint", upcomingPlayer);
         }
     }
     else
     {
         Mutiny_PrintToChatAllTag("%t", "Tank_WarnGenericChat");
-        Mutiny_PrintCenterTextAll("%t", "Tank_WarnGenericCenter");
         Mutiny_PrintHintTextToAll("%t", "Tank_WarnGenericHint");
     }
 

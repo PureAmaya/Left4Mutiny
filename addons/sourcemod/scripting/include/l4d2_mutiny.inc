@@ -3,7 +3,7 @@
 #endif
 #define _l4d2_mutiny_included
 
-#define L4D2_MUTINY_VERSION "1.0.0-pre.2"
+#define L4D2_MUTINY_VERSION "1.0.0"
 
 // Team constants
 #define MUTINY_TEAM_SPECTATOR 1
